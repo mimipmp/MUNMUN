@@ -1,0 +1,10 @@
+{
+  "name": "freshher-prelaunch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test --test-isolation=none",
+    "check:content": "node scripts/check-content.mjs"
+  }
+}

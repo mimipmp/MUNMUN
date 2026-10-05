@@ -1,0 +1,5 @@
+output/playwright/
+.superpowers/
+.DS_Store
+Thumbs.db
+node_modules/

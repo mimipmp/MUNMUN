@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+test('every visible translation hook has a nonempty English and Thai translation', async () => {
+  const { translations } = await import('../assets/js/content.js');
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.deepEqual(validateContent(html, translations), []);
+  assert.deepEqual(Object.keys(translations.en).sort(), Object.keys(translations.th).sort());
+});
+
+test('content validation catches missing accessible labels and empty Thai translations', async () => {
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  const errors = validateContent('<p data-i18n="body"></p><button data-i18n-aria-label="label"></button>', {
+    en: { body: 'Hello', label: 'Open' }, th: { body: '' },
+  });
+  assert.ok(errors.includes('th: empty translation body'));
+  assert.ok(errors.includes('th: missing translation label'));
+});
+
+test('content validation rejects an unknown hook instead of allowing a partially translated page', async () => {
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  assert.deepEqual(validateContent('<span data-i18n="missing"></span>', { en: {}, th: {} }), [
+    'en: missing translation missing', 'th: missing translation missing',
+  ]);
+});
