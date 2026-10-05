@@ -1,6 +1,6 @@
 # FreshHer Pre-launch Website Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task, or superpowers:subagent-driven-development if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking. This request is for a plan only; do not begin implementation or publish the site without a subsequent instruction.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task, or superpowers:subagent-driven-development if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking. The user authorized Parts 1–5 on 5 October 2026. Parts 6–8 and public deployment require a subsequent instruction.
 
 **Goal:** Build a bilingual, eight-section FreshHer pre-launch landing page that explains everyday use and directs visitors to an existing signup form.
 
@@ -9,6 +9,8 @@
 **Tech Stack:** HTML5, CSS, vanilla JavaScript ES modules; Node.js built-in HTTP and test modules for development only. Local Node.js was verified as `v24.19.0`; no npm packages are required for the site or unit checks.
 
 **Spec:** [FreshHer Pre-launch Website Design Brief](../specs/2026-10-05-freshher-prelaunch-design.md). Read it before executing this plan; it contains the exact bilingual copy, visual tokens, fragment IDs, and asset-slot contract.
+
+**Current status:** Parts 1–5 code implemented. Twelve automated checks pass, and both languages were checked in the in-app browser at 320/390/768/1440px. Native browser zoom / OS reduced-motion checks remain unverified; see [the scoped QA record](../../qa/freshher-parts-1-to-5.md). Parts 6–8 have not been started. The test command on this Windows sandbox is `node --test --test-isolation=none` because the default runner's worker processes receive EPERM.
 
 ## Global Constraints
 
@@ -44,6 +46,7 @@ assets/js/content.js               Matching en/th dictionaries from the spec
 assets/js/site-config.js           Owner-provided destinations (initially null)
 assets/js/language.js              Locale choice and DOM translation
 assets/js/navigation.js            Mobile disclosure and Escape/resize behavior
+assets/js/scroll-reveal.js         Optional section-entry fade/upward movement
 assets/js/external-links.js        Destination validation and affordance states
 assets/js/main.js                  Initialization, with isolated error handling
 scripts/serve.mjs                  Local-only static HTTP preview
@@ -108,11 +111,11 @@ The external signup service handles signup collection. Coding here covers the la
 - Produces `#language-controls` (initially hidden), buttons `[data-language="en"]` / `[data-language="th"]`, `#menu-toggle`, `#primary-navigation`, and links `[data-external="waitlist|instagram|tiktok|contact"]`.
 - Produces `node scripts/serve.mjs`, serving workspace static files on `http://127.0.0.1:4173`; bind localhost, reject traversal, send correct HTML/CSS/JS MIME types, and report a clear error when the port is occupied.
 
-- [ ] Create the English HTML using the spec's copy, section composition, ten labeled figures, skip link, header/footer links, and metadata. Use one H1 and logical H2/H3 hierarchy. Keep external links without `href` and with `aria-disabled="true"` until configuration is applied.
-- [ ] Add the small local static server and ESM package marker. Add scripts `dev`, `test`, `check:content`, and `check:release` mapped to the commands defined in this plan. Ignore `output/playwright/`; do not add a build process.
-- [ ] Run `node scripts/serve.mjs`; expected output identifies `http://127.0.0.1:4173`. In a second terminal, run `Invoke-WebRequest -Uri 'http://127.0.0.1:4173/'`; expect HTTP 200 and the English H1. A missing file must return 404.
+- [x] Create the English HTML using the spec's copy, section composition, ten labeled figures, skip link, header/footer links, and metadata. Use one H1 and logical H2/H3 hierarchy. Keep external links without `href` and with `aria-disabled="true"` until configuration is applied.
+- [x] Add the small local static server and ESM package marker. Add scripts `dev`, `test`, `check:content`, and `check:release` mapped to the commands defined in this plan. Ignore `output/playwright/`; do not add a build process.
+- [x] Run `node scripts/serve.mjs`; expected output identifies `http://127.0.0.1:4173`. In a second terminal, run `Invoke-WebRequest -Uri 'http://127.0.0.1:4173/'`; expect HTTP 200 and the English H1. A missing file must return 404.
 - [ ] Open the preview in a real browser. With JavaScript disabled, verify all eight sections, native fragment links, visible image-placeholder labels, and the noscript limitation note are readable. No fake signup action should appear functional.
-- [ ] Review the section sequence against the spec; checkpoint the deliverable if Git is writable.
+- [x] Review the section sequence against the spec; checkpoint the deliverable if Git is writable.
 
 ### Task 2: Bilingual content and destination contracts
 
@@ -124,11 +127,11 @@ The external signup service handles signup collection. Coding here covers the la
 - `external-links.js` exports `isHttpsUrl(value: unknown): boolean`, `isContactEmail(value: unknown): boolean`, and `validateDestinations(config): string[]` (required missing/invalid field names).
 - `scripts/check-content.mjs` validates every HTML translation hook and dictionary parity, exiting nonzero on a missing key or empty value. It may use a narrow attribute scanner for this controlled source rather than introduce an HTML-parser dependency.
 
-- [ ] Write meaningful unit checks: identical English/Thai key sets; every source translation hook resolves; no empty strings; required How It Works wording exists in both languages; no external destination is implicitly fabricated.
-- [ ] Write validation tests. `isHttpsUrl(null)`, `isHttpsUrl('javascript:alert(1)')`, `isHttpsUrl('http://example.org')`, and an HTTPS URL containing user credentials must be false. `isHttpsUrl('https://example.org/signup')` must be true. Reject malformed email values and control characters; accept `team@example.org`. `validateDestinations` for the initial null config must name all four missing fields.
-- [ ] Run `node --test tests/content.test.mjs tests/links.test.mjs`; expect initial failures for missing modules or functions. Implement the exports and exact two-locale copy, then rerun until all cases pass.
-- [ ] Run `node scripts/check-content.mjs`; expect zero missing keys/empty values. If a key is absent, repair the dictionary or markup rather than silently showing English inside Thai.
-- [ ] Review the bilingual copy and placeholder labels; checkpoint the deliverable if Git is writable.
+- [x] Write meaningful unit checks: identical English/Thai key sets; every source translation hook resolves; no empty strings; required How It Works wording exists in both languages; no external destination is implicitly fabricated.
+- [x] Write validation tests. `isHttpsUrl(null)`, `isHttpsUrl('javascript:alert(1)')`, `isHttpsUrl('http://example.org')`, and an HTTPS URL containing user credentials must be false. `isHttpsUrl('https://example.org/signup')` must be true. Reject malformed email values and control characters; accept `team@example.org`. `validateDestinations` for the initial null config must name all four missing fields.
+- [x] Run `node --test tests/content.test.mjs tests/links.test.mjs`; expect initial failures for missing modules or functions. Implement the exports and exact two-locale copy, then rerun until all cases pass.
+- [x] Run `node scripts/check-content.mjs`; expect zero missing keys/empty values. If a key is absent, repair the dictionary or markup rather than silently showing English inside Thai.
+- [x] Review the bilingual copy and placeholder labels; checkpoint the deliverable if Git is writable.
 
 ### Task 3: Full-page language switching and remembered choice
 
@@ -142,12 +145,12 @@ The external signup service handles signup collection. Coding here covers the la
 - `initLanguage(root: Document): { getLanguage(): 'en'|'th' }` applies preference, exposes the controls, and dispatches `freshher:languagechange` with `{ language }` after explicit switches.
 - `main.js` initializes independent features; denied local storage must not prevent navigation or link initialization.
 
-- [ ] Add tests named `defaults_to_english`, `restores_thai_only_when_explicitly_saved`, `invalid_saved_value_defaults_to_english`, `denied_read_defaults_to_english`, and `denied_write_reports_failure_without_throwing`. Use an injected storage double that throws, rather than a DOM imitation.
-- [ ] Run `node --test tests/language.test.mjs`; expect missing-module/function failures. Implement the named exports, then rerun until all cases pass.
-- [ ] Add `<script type="module" src="assets/js/main.js"></script>` and wire the buttons. Add a complete translated accessible label to the language group. Initialize English before exposing the control; saved Thai is then applied safely.
-- [ ] Browser check: clear language preference, reload → English; click TH → complete Thai page and `lang="th"`; reload → Thai; click EN → complete English. Repeat while storage is blocked; buttons must still work during that visit.
-- [ ] Verify title/description, nav, footer, disabled-link explanation, and all ten placeholder labels change. Switching at `#how-it-works` keeps that fragment and keyboard focus. No automatic navigation occurs.
-- [ ] Run `node --test tests/language.test.mjs` and `node scripts/check-content.mjs`; expect success. Checkpoint the deliverable if Git is writable.
+- [x] Add tests named `defaults_to_english`, `restores_thai_only_when_explicitly_saved`, `invalid_saved_value_defaults_to_english`, `denied_read_defaults_to_english`, and `denied_write_reports_failure_without_throwing`. Use an injected storage double that throws, rather than a DOM imitation.
+- [x] Run `node --test tests/language.test.mjs`; expect missing-module/function failures. Implement the named exports, then rerun until all cases pass.
+- [x] Add `<script type="module" src="assets/js/main.js"></script>` and wire the buttons. Add a complete translated accessible label to the language group. Initialize English before exposing the control; saved Thai is then applied safely.
+- [x] Browser check: clear language preference, reload → English; click TH → complete Thai page and `lang="th"`; reload → Thai; click EN → complete English. Repeat while storage is blocked; buttons must still work during that visit.
+- [x] Verify title/description, nav, footer, disabled-link explanation, and all ten placeholder labels change. Switching at `#how-it-works` keeps that fragment and keyboard focus. No automatic navigation occurs.
+- [x] Run `node --test tests/language.test.mjs` and `node scripts/check-content.mjs`; expect success. Checkpoint the deliverable if Git is writable.
 
 ### Task 4: Accessible desktop and mobile navigation
 
@@ -158,11 +161,11 @@ The external signup service handles signup collection. Coding here covers the la
 - Menu labels use `a11y.menuOpen`/`a11y.menuClose` from the active locale and update on `freshher:languagechange`.
 - All internal targets remain native anchors; no scroll framework or custom history manager.
 
-- [ ] Wire the disclosure button so click, Enter, and Space toggle the menu; Escape closes it and returns focus; selecting a header anchor closes it. Returning to desktop resets the mobile disclosure state while keeping desktop links visible.
-- [ ] Keep EN/TH visible outside the menu at all widths. Provide a no-JavaScript layout in which navigation stays visible; collapse only after successful initialization.
-- [ ] Browser check at 390 pixels: open/close by keyboard; use Escape; choose each target; switch language with the menu open; resize to desktop and back. Focus must never disappear into hidden navigation.
-- [ ] Browser check: directly open `/#our-story` and use every header/footer fragment link. Each targeted heading must sit below the sticky header after layout/asset space settles.
-- [ ] Checkpoint the deliverable if Git is writable. Do not add unit tests that merely mirror DOM event wiring; the real-browser checks verify the interaction.
+- [x] Wire the disclosure button so click, Enter, and Space toggle the menu; Escape closes it and returns focus; selecting a header anchor closes it. Returning to desktop resets the mobile disclosure state while keeping desktop links visible.
+- [x] Keep EN/TH visible outside the menu at all widths. Provide a no-JavaScript layout in which navigation stays visible; collapse only after successful initialization.
+- [x] Browser check at 390 pixels: open/close by keyboard; use Escape; choose each target; switch language with the menu open; resize to desktop and back. Focus must never disappear into hidden navigation.
+- [x] Browser check: directly open `/#our-story` and use every header/footer fragment link. Each targeted heading must sit below the sticky header after layout/asset space settles.
+- [x] Checkpoint the deliverable if Git is writable. Do not add unit tests that merely mirror DOM event wiring; the real-browser checks verify the interaction.
 
 ### Task 5: Responsive visual system and honest placeholders
 
@@ -170,16 +173,17 @@ The external signup service handles signup collection. Coding here covers the la
 
 **Interfaces:**
 - Brand tokens, dimensions, and responsive breakpoints are exactly those in the spec.
+- Follow-up user choice adds `initScrollReveal(root: Document): void` in `assets/js/scroll-reveal.js`: seven non-hero section containers fade in over 600ms and rise 20px, once on entry; keep normal scrolling. Reduced-motion, no-script, missing-observer, observer errors, and keyboard-focus states must keep content readable.
 - Each of the ten figures keeps its `data-asset-slot`, ratio, visible localized label, and caption. Replacement images later reuse that container.
 - Navigation classes/state from Task 4 define visible/hidden mobile links. All sections are visible without animation.
 
-- [ ] Implement cream surfaces, olive text/buttons, pink decoration, the temporary font stack, spacing scale, maximum width, and focus styles. Use cream text panels over pink where normal-size text is needed.
-- [ ] Implement section-specific hierarchy: product-first hero/reveal, readable problem/story paragraphs, three ordered usage steps, three reasons, and four everyday moments. Apply the exact responsive column transitions in the spec.
-- [ ] Give placeholder figures reserved dimensions and explicit translated labels. Keep artwork empty/neutral rather than inventing a product appearance. Add image-replacement classes without requiring missing image files.
-- [ ] Add `scroll-margin-top`, visible keyboard focus, minimum hit areas, natural Thai wrapping, and reduced-motion overrides. Never set fixed card heights that clip Thai copy.
-- [ ] Browser check both languages at widths 320, 390, 768, and 1440 CSS pixels. Expected: no horizontal page overflow, no clipped CTA/heading, language switch remains top right, and placeholders have stable ratios.
+- [x] Implement cream surfaces, olive text/buttons, pink decoration, the temporary font stack, spacing scale, maximum width, and focus styles. Use cream text panels over pink where normal-size text is needed.
+- [x] Implement section-specific hierarchy: product-first hero/reveal, readable problem/story paragraphs, three ordered usage steps, three reasons, and four everyday moments. Apply the exact responsive column transitions in the spec.
+- [x] Give placeholder figures reserved dimensions and explicit translated labels. Keep artwork empty/neutral rather than inventing a product appearance. Add image-replacement classes without requiring missing image files.
+- [x] Add `scroll-margin-top`, visible keyboard focus, minimum hit areas, natural Thai wrapping, and reduced-motion overrides. Never set fixed card heights that clip Thai copy.
+- [x] Browser check both languages at widths 320, 390, 768, and 1440 CSS pixels. Expected: no horizontal page overflow, no clipped CTA/heading, language switch remains top right, and placeholders have stable ratios.
 - [ ] Check 200% zoom and reduced motion; all content remains reachable and no essential information depends on motion. Verify normal text uses the olive/cream pairing.
-- [ ] Capture desktop and narrow-screen screenshots in both languages to `output/playwright/`; checkpoint the deliverable if Git is writable.
+- [x] Capture desktop and narrow-screen screenshots in both languages to `output/playwright/`; checkpoint the deliverable if Git is writable.
 
 ### Task 6: External waitlist and footer destinations
 
@@ -239,3 +243,4 @@ The external signup service handles signup collection. Coding here covers the la
 - Review focus: each listed failure mode has an owning task and concrete verification.
 - Scope: this plan contains decisions and checkable deliverables, not product implementation bodies. It adds no commerce, signup backend, or speculative engineering visualization.
 - Owner inputs: missing URLs and assets are explicit preview/release states rather than guessed values or hidden assumptions.
+

@@ -25,3 +25,12 @@ test('content validation rejects an unknown hook instead of allowing a partially
     'en: missing translation missing', 'th: missing translation missing',
   ]);
 });
+
+test('a page with metadata requires translated title and description even when both dictionaries omit them', async () => {
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  const errors = validateContent('<title>FreshHer</title><meta name="description" content="FreshHer">', { en: {}, th: {} });
+  assert.deepEqual(errors, [
+    'en: missing translation meta.title', 'th: missing translation meta.title',
+    'en: missing translation meta.description', 'th: missing translation meta.description',
+  ]);
+});

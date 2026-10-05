@@ -4,12 +4,10 @@ import { translations } from '../assets/js/content.js';
 
 export function validateContent(html, dictionaries) {
   const hooks = [...html.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)].map(match => match[1]);
-  const keys = new Set([...hooks, ...Object.keys(dictionaries.en), ...Object.keys(dictionaries.th), 'meta.title', 'meta.description']);
+  const keys = new Set([...hooks, ...Object.keys(dictionaries.en), ...Object.keys(dictionaries.th)]);
   const errors = [];
-  // Metadata is required for real site dictionaries, not reduced validator fixtures.
-  if (!('meta.title' in dictionaries.en) && !('meta.title' in dictionaries.th)) {
-    keys.delete('meta.title'); keys.delete('meta.description');
-  }
+  if (/<title[\s>]/i.test(html)) keys.add('meta.title');
+  if (/<meta\s+[^>]*name="description"/i.test(html)) keys.add('meta.description');
   for (const key of keys) {
     for (const locale of ['en', 'th']) {
       if (!(key in dictionaries[locale])) errors.push(`${locale}: missing translation ${key}`);

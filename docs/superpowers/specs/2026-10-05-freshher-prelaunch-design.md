@@ -23,6 +23,7 @@ The source is the requirements in this chat and the referenced conversation, **B
 - Initial colors: `#f2bbb8`, `#70702e`, `#fff4e7`.
 - Logo, final colors, and fonts are being decided and will be supplied later.
 - All unavailable product and lifestyle images use clearly marked placeholders until real images are ready.
+- Follow-up animation choice: subtle fade and upward movement as sections enter view, retaining normal scrolling. No full-screen snapping.
 
 ## Recommended architecture and boundaries
 
@@ -80,7 +81,7 @@ Do not add extra top-level sections from the reference, such as an exploded engi
 - Heading sizes use CSS `clamp()`; body text at least `1rem`, line-height `1.7`. Preserve natural Thai wrapping without letter-spacing on Thai copy.
 - Hero/reveal: two columns from `64rem`. Steps: three columns from `48rem`. Lifestyle: two columns from `48rem`, four from `64rem`. All collapse into one column on narrow screens.
 - Controls have at least `44 × 44` CSS-pixel hit areas; focus outline `3px solid var(--color-olive)` with `3px` offset.
-- Use whitespace and restrained shapes instead of ornamental effects. Motion is limited to short color/opacity transitions and native smooth scrolling. Respect `prefers-reduced-motion`; do not gate content behind reveal animations.
+- Use whitespace and restrained shapes instead of ornamental effects. The user subsequently requested section-entry reveals: a 600ms fade from opacity 0 to 1 with 20px upward movement, once per section, alongside native smooth scrolling. Respect `prefers-reduced-motion`. Reveal styling is a progressive enhancement only: content already in view, focused content, and content without scripts/IntersectionObserver stays visible.
 - No carousel, autoplay, parallax, 3D model, or canvas animation is needed to explain the product.
 
 ## Proposed bilingual copy
