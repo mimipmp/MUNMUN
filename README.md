@@ -1,0 +1,63 @@
+# FreshHer pre-launch website
+
+A static eight-section landing page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+
+Parts 1–8 are implemented for local preview. Final images, branding, destination URLs, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference.
+
+## Preview and checks
+
+Use Node.js 24 or later from this folder. No install or build step is required.
+
+```powershell
+node scripts/serve.mjs
+```
+
+Open `http://127.0.0.1:4173/`. Keep the terminal running; Ctrl+C stops it. Use HTTP rather than double-clicking the HTML file, because browsers restrict ES modules on `file:` URLs. The preview server binds localhost and serves only the page and assets.
+
+```powershell
+node --test --test-isolation=none
+node scripts/check-content.mjs
+node scripts/check-release.mjs
+```
+
+The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **14 expected issues**: four missing destinations and ten placeholder figures. Unit/content checks may pass while release checks remain blocked.
+
+## Add destinations
+
+Edit `assets/js/site-config.js` and replace each `null` with the supplied string:
+
+| Field | Required value |
+|---|---|
+| `waitlistUrl` | Public HTTPS URL of the existing signup form |
+| `contactEmail` | One public contact email address, without `mailto:` or query parameters |
+| `instagramUrl` | Actual HTTPS profile URL |
+| `tiktokUrl` | Actual HTTPS profile URL |
+
+Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
+
+## Edit copy and branding
+
+- `assets/js/content.js`: matching English/Thai keys. Add new keys in both dictionaries, including image alt text. Keep English text and metadata in `index.html` synchronized so the script-failure fallback remains current.
+- `assets/css/tokens.css`: provisional palette `#f2bbb8`, `#70702e`, `#fff4e7`, system font stack, spacing, and maximum width.
+- `index.html`: section structure, anchor IDs, image slots, header and footer wordmarks.
+- [Asset replacement guide](docs/assets/freshher-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
+- [Full QA record](docs/qa/freshher-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-freshher-prelaunch-design.md) contains the draft bilingual copy.
+
+The site uses one URL with a client-side language switch. English is the initial HTML and primary indexing content. Dedicated indexed Thai/English URLs and `hreflang` would require a separate scope decision.
+
+## Static hosting handoff
+
+The deployment payload is **`index.html` and the entire `assets/` directory**, preserving relative paths. No Node runtime is needed on the host. Exclude `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
+
+Choose a static host and domain when ready. There is no deployment account, domain, or publication configured. On staging, verify the root page, every local asset, anchors, language persistence, and each actual external destination. Avoid long-lived caching of HTML/configuration during pre-launch updates; version changed asset filenames if the host caches them aggressively.
+
+## Before publication
+
+- [ ] Supply and open all four actual destinations; check signup form access from an unsigned-in browser.
+- [ ] Approve English/Thai copy and confirm Our Story reflects the founder's actual story and product status.
+- [ ] Apply final logo, palette, fonts with Thai coverage, and favicon; recheck text contrast.
+- [ ] Replace all ten placeholders with supplied images and bilingual alt text; check cropping, dimensions, loading, and page performance with real files.
+- [ ] Run tests, content check, and release check successfully. The automated release checker inspects this project's figure structure, alt hooks, local image-file existence, and destination syntax; it cannot approve image content, brand facts, or account ownership.
+- [ ] Verify native 200% zoom, reduced-motion preference, JavaScript disabled, keyboard/screen-reader use, and iOS Safari / Android browser behavior.
+- [ ] Select host/domain and set approved canonical/share metadata and social preview image in `index.html`; verify on staging.
+- [ ] Authorize publication as a separate action.

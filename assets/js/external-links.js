@@ -1,6 +1,7 @@
-// Validation contract only. Live link binding belongs to Part 6.
+import { translations } from './content.js';
+
 export function isHttpsUrl(value) {
-  if (typeof value !== 'string' || !value || /[\s\u0000-\u001f\u007f]/.test(value)) return false;
+  if (typeof value !== 'string' || !/^https:\/\/[^/\\?#]/i.test(value) || /[\\\s\u0000-\u001f\u007f]/.test(value)) return false;
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password;
@@ -8,7 +9,48 @@ export function isHttpsUrl(value) {
 }
 
 export function isContactEmail(value) {
-  return typeof value === 'string' && /^[^\s@\u0000-\u001f\u007f]+@[^\s@\u0000-\u001f\u007f]+\.[^\s@\u0000-\u001f\u007f]+$/.test(value);
+  if (typeof value !== 'string' || value.length > 254) return false;
+  const parts = value.split('@');
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  return local.length <= 64 && /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/.test(local)
+    && domain.includes('.') && domain.split('.').every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label));
+}
+
+export function initExternalLinks(root, config) {
+  const destinations = {
+    waitlist: isHttpsUrl(config.waitlistUrl) ? config.waitlistUrl : null,
+    contact: isContactEmail(config.contactEmail) ? `mailto:${encodeURIComponent(config.contactEmail)}` : null,
+    instagram: isHttpsUrl(config.instagramUrl) ? config.instagramUrl : null,
+    tiktok: isHttpsUrl(config.tiktokUrl) ? config.tiktokUrl : null,
+  };
+  root.querySelectorAll('[data-external]').forEach(link => {
+    const destination = destinations[link.dataset.external];
+    link.classList.toggle('is-unavailable', !destination);
+    if (destination) {
+      link.setAttribute('href', destination);
+      link.removeAttribute('aria-disabled');
+      if (link.dataset.external !== 'contact') {
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    } else {
+      for (const attribute of ['href', 'target', 'rel']) link.removeAttribute(attribute);
+      link.setAttribute('aria-disabled', 'true');
+    }
+    const footerNotice = link.closest('.footer-link-slot')?.querySelector('small');
+    if (footerNotice) footerNotice.hidden = Boolean(destination);
+  });
+  const updateNotices = () => {
+    const key = destinations.waitlist ? 'soon.external' : 'soon.unavailable';
+    const copy = translations[root.documentElement.lang === 'th' ? 'th' : 'en'];
+    root.querySelectorAll('[data-waitlist-notice]').forEach(notice => {
+      notice.dataset.i18n = key;
+      notice.textContent = copy[key];
+    });
+  };
+  updateNotices();
+  root.addEventListener('freshher:languagechange', updateNotices);
 }
 
 export function validateDestinations(config) {

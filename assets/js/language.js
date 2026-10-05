@@ -26,6 +26,11 @@ export function applyLanguage(language, root) {
   root.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
     element.setAttribute('aria-label', copy[element.dataset.i18nAriaLabel]);
   });
+  root.querySelectorAll('[data-i18n-alt]').forEach(element => {
+    const key = element.dataset.i18nAlt;
+    if (typeof copy[key] !== 'string') throw new Error(`Missing ${locale} translation: ${key}`);
+    element.setAttribute('alt', copy[key]);
+  });
   root.documentElement.lang = locale;
   root.title = copy['meta.title'];
   root.querySelector('meta[name="description"]').content = copy['meta.description'];

@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { translations } from '../assets/js/content.js';
 
 export function validateContent(html, dictionaries) {
-  const hooks = [...html.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)].map(match => match[1]);
+  const hooks = [...html.matchAll(/data-i18n(?:-aria-label|-alt)?=["']([^"']+)["']/g)].map(match => match[1]);
   const keys = new Set([...hooks, ...Object.keys(dictionaries.en), ...Object.keys(dictionaries.th)]);
   const errors = [];
   if (/<title[\s>]/i.test(html)) keys.add('meta.title');

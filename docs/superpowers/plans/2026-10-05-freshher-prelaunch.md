@@ -1,6 +1,6 @@
 # FreshHer Pre-launch Website Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task, or superpowers:subagent-driven-development if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking. The user authorized Parts 1–5 on 5 October 2026. Parts 6–8 and public deployment require a subsequent instruction.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task, or superpowers:subagent-driven-development if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking. The user authorized Parts 1–5, then Parts 6–8 on 5 October 2026. Public deployment remains a separate instruction.
 
 **Goal:** Build a bilingual, eight-section FreshHer pre-launch landing page that explains everyday use and directs visitors to an existing signup form.
 
@@ -10,7 +10,7 @@
 
 **Spec:** [FreshHer Pre-launch Website Design Brief](../specs/2026-10-05-freshher-prelaunch-design.md). Read it before executing this plan; it contains the exact bilingual copy, visual tokens, fragment IDs, and asset-slot contract.
 
-**Current status:** Parts 1–5 code implemented. Twelve automated checks pass, and both languages were checked in the in-app browser at 320/390/768/1440px. Native browser zoom / OS reduced-motion checks remain unverified; see [the scoped QA record](../../qa/freshher-parts-1-to-5.md). Parts 6–8 have not been started. The test command on this Windows sandbox is `node --test --test-isolation=none` because the default runner's worker processes receive EPERM.
+**Current status:** Parts 1–8 are implemented for local preview. Twenty automated tests pass; content hooks resolve in both languages; the release checker intentionally flags four missing destinations and ten placeholders. See [full QA](../../qa/freshher-prelaunch.md) for evidence and manual verification limits. Test command: `node --test --test-isolation=none`.
 
 ## Global Constraints
 
@@ -165,7 +165,7 @@ The external signup service handles signup collection. Coding here covers the la
 - [x] Keep EN/TH visible outside the menu at all widths. Provide a no-JavaScript layout in which navigation stays visible; collapse only after successful initialization.
 - [x] Browser check at 390 pixels: open/close by keyboard; use Escape; choose each target; switch language with the menu open; resize to desktop and back. Focus must never disappear into hidden navigation.
 - [x] Browser check: directly open `/#our-story` and use every header/footer fragment link. Each targeted heading must sit below the sticky header after layout/asset space settles.
-- [x] Checkpoint the deliverable if Git is writable. Do not add unit tests that merely mirror DOM event wiring; the real-browser checks verify the interaction.
+- [x] Save the deliverable. Git is read-only and has no HEAD; no commit was attempted. Do not add unit tests that merely mirror DOM event wiring; the real-browser checks verify the interaction.
 
 ### Task 5: Responsive visual system and honest placeholders
 
@@ -190,17 +190,17 @@ The external signup service handles signup collection. Coding here covers the la
 **Files:** Modify `assets/js/external-links.js`, `assets/js/main.js`, `index.html`; create `scripts/check-release.mjs`; extend `tests/links.test.mjs`.
 
 **Interfaces:**
-- `initExternalLinks(root: Document, config: typeof siteConfig, getLanguage: () => 'en'|'th'): void` binds the hero/final waitlist affordances and footer destinations.
+- `initExternalLinks(root: Document, config: typeof siteConfig): void` binds the hero/final waitlist affordances and footer destinations.
 - Valid HTTPS destinations become anchors with `target="_blank"` and `rel="noopener noreferrer"`. Contact becomes `mailto:` without a forced new tab.
 - Missing/invalid destinations have no `href`, retain a localized explanation, and do not react as a successful signup. Reapply localized state text on language change.
 - `node scripts/check-release.mjs` exits nonzero if required destinations are missing/invalid or placeholder slots are unreplaced; it prints actionable field/slot names. This is a release gate, separate from preview/unit-check success.
 
-- [ ] Extend tests for a fully valid config, each individual missing field, and malformed destinations. Test that the initial null config is accepted as an intentionally incomplete preview but fails required release validation.
-- [ ] Run `node --test tests/links.test.mjs`; expect the new cases to fail before implementing the missing behavior. Implement link binding and the release script, then rerun until unit cases pass.
-- [ ] Browser check with the committed null config: neither waitlist CTA nor unavailable footer item navigates; English/Thai explanations are complete. There is no email input, local stored email, or fake success toast.
-- [ ] In a temporary local QA config, set the waitlist URL to `https://example.org/signup`. Intercept or inspect its destination without submitting data; both CTAs must open exactly that configured destination in a new tab. Restore the null config afterward; do not commit test destinations.
-- [ ] Run `node scripts/check-release.mjs`; for this placeholder preview, expect a nonzero exit naming the four missing destinations and ten unreplaced image slots. Document this intentional release block, not as a site test failure.
-- [ ] Checkpoint the deliverable if Git is writable.
+- [x] Extend tests for a fully valid config, each individual missing field, and malformed destinations. Test that the initial null config is accepted as an intentionally incomplete preview but fails required release validation.
+- [x] Run `node --test --test-isolation=none tests/links.test.mjs`; expect the new cases to fail before implementing the missing behavior. Implement link binding and the release script, then rerun until unit cases pass.
+- [x] Browser check with the actual null config: neither waitlist CTA nor unavailable footer item navigates; English/Thai explanations are complete. There is no email input, local stored email, or fake success toast.
+- [x] In a temporary local QA config, set the waitlist URL to `https://example.org/signup`. Intercept or inspect its destination without submitting data; both CTAs must open exactly that configured destination in a new tab. Restore the null config afterward; do not commit test destinations.
+- [x] Run `node scripts/check-release.mjs`; for this placeholder preview, expect a nonzero exit naming the four missing destinations and ten unreplaced image slots. Document this intentional release block, not as a site test failure.
+- [x] Save the deliverable. Git is read-only and has no HEAD; no commit was attempted.
 
 ### Task 7: Whole-site verification and evidence
 
@@ -208,15 +208,15 @@ The external signup service handles signup collection. Coding here covers the la
 
 **Interfaces:** QA record lists environment, checks performed, evidence paths, observed failures/fixes, and preview-ready versus release-ready status.
 
-- [ ] Run `node --test`; expected: all content, language, and destination tests pass. Run `node scripts/check-content.mjs`; expected: complete hook/dictionary coverage. Run the release check separately and record its expected owner-input failures.
-- [ ] Start `node scripts/serve.mjs` and test the live page in a real browser. Use the installed Playwright skill if its CLI prerequisites exist at execution time, otherwise an available browser-control tool. Node is present now, but `npx` was not found; do not claim the CLI is ready or install dependencies just to write this plan.
-- [ ] Verify the exact eight-section order, complete English/Thai copy, one H1, all requested header/footer entries, ten placeholder labels, external-form disclosure, and visible development status.
-- [ ] Exercise first visit, saved Thai, invalid language storage, blocked storage, repeated toggles, hash preservation, mobile menu Escape, direct deep links, missing destinations, configured destinations, no-JavaScript fallback, and reduced motion.
-- [ ] Check both languages at 320/390/768/1440 pixels and 200% zoom. Inspect accessible names and keyboard order: skip link → header links/menu → language controls → section links → waitlist/footer. Tab must not land on unavailable anchor destinations.
-- [ ] Record console/network errors; expected: no application errors or missing local assets. English and Thai rendering must remain readable with the temporary fonts.
-- [ ] Save four required overview screenshots: English desktop, Thai desktop, English mobile, Thai mobile; also capture close-ups of the header, How It Works, and unavailable waitlist state if overview images do not make them legible.
-- [ ] Fix defects found, then repeat only affected checks plus the unit/content suite. Record native iOS Safari and Android smoke tests as pending release checks if real devices are unavailable; do not claim emulation is a native-device test.
-- [ ] Mark the page preview-ready only when implemented checks pass. Do not mark it release-ready while required external destinations, imagery, or owner copy review remain incomplete.
+- [x] Run `node --test --test-isolation=none`; expected: all content, language, and destination tests pass. Run `node scripts/check-content.mjs`; expected: complete hook/dictionary coverage. Run the release check separately and record its expected owner-input failures.
+- [x] Start `node scripts/serve.mjs` and test the live page in a real browser. Use the installed Playwright skill if its CLI prerequisites exist at execution time, otherwise an available browser-control tool. Node is present now, but `npx` was not found; do not claim the CLI is ready or install dependencies just to write this plan.
+- [x] Verify the exact eight-section order, complete English/Thai copy, one H1, all requested header/footer entries, ten placeholder labels, external-form disclosure, and visible development status.
+- [x] Exercise first visit, saved Thai, invalid language storage, blocked storage, repeated toggles, hash preservation, mobile menu Escape, direct deep links, missing destinations, configured destinations, no-JavaScript fallback, and reduced motion.
+- [ ] Native 200% zoom remains pending; both languages at 320/390/768/1440 pixels were checked. Inspect accessible names and keyboard order: skip link → header links/menu → language controls → section links → waitlist/footer. Tab must not land on unavailable anchor destinations.
+- [x] Record console/network errors; expected: no application errors or missing local assets. English and Thai rendering must remain readable with the temporary fonts.
+- [x] Save four required overview screenshots: English desktop, Thai desktop, English mobile, Thai mobile; also capture close-ups of the header, How It Works, and unavailable waitlist state if overview images do not make them legible.
+- [x] Fix defects found, then repeat only affected checks plus the unit/content suite. Record native iOS Safari and Android smoke tests as pending release checks if real devices are unavailable; do not claim emulation is a native-device test.
+- [x] Mark the page preview-ready only when implemented checks pass. Do not mark it release-ready while required external destinations, imagery, or owner copy review remain incomplete.
 
 ### Task 8: Asset replacement and release handoff
 
@@ -224,11 +224,11 @@ The external signup service handles signup collection. Coding here covers the la
 
 **Interfaces:** A future implementer can preview locally, change translations/brand tokens, replace each figure, configure destinations, and prepare portable static hosting without discovering hidden dependencies.
 
-- [ ] Document each of the ten asset slots, aspect ratio, intended subject, localized alt-text requirement, and replacement procedure. Include logo and final-font replacement locations; do not choose a logo or download fonts on the owner's behalf.
-- [ ] Document preview and verification commands, translation key rules, language persistence behavior, actual deployment payload, and configuration fields. Explain that the site links to an external signup service and stores no visitor signup data.
-- [ ] Add a release checklist: actual four destinations supplied and verified; founder story and bilingual copy reviewed; final logo/colors/fonts applied; all ten placeholders replaced; real-image performance/layout rechecked; native-device smoke checks; chosen host/domain; domain metadata/share image set when available; release check passes.
-- [ ] Explain the bilingual SEO boundary: one client-side-switch URL defaults to English; dedicated indexed locale URLs are a separate scope decision. Do not invent `freshher.com` ownership, canonical URLs, a host account, or a launch date.
-- [ ] Review the docs from a new implementer's perspective: all named modules/hooks/functions exist, commands match package scripts, and missing owner inputs are listed explicitly. Checkpoint the deliverable if Git is writable.
+- [x] Document each of the ten asset slots, aspect ratio, intended subject, localized alt-text requirement, and replacement procedure. Include logo and final-font replacement locations; do not choose a logo or download fonts on the owner's behalf.
+- [x] Document preview and verification commands, translation key rules, language persistence behavior, actual deployment payload, and configuration fields. Explain that the site links to an external signup service and stores no visitor signup data.
+- [x] Add a release checklist: actual four destinations supplied and verified; founder story and bilingual copy reviewed; final logo/colors/fonts applied; all ten placeholders replaced; real-image performance/layout rechecked; native-device smoke checks; chosen host/domain; domain metadata/share image set when available; release check passes.
+- [x] Explain the bilingual SEO boundary: one client-side-switch URL defaults to English; dedicated indexed locale URLs are a separate scope decision. Do not invent `freshher.com` ownership, canonical URLs, a host account, or a launch date.
+- [x] Review the docs from a new implementer's perspective: all named modules/hooks/functions exist, commands match package scripts, and missing owner inputs are listed explicitly. Checkpoint the deliverable if Git is writable.
 
 ## Definition of done
 

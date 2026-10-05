@@ -1,0 +1,60 @@
+import { readFile, stat } from 'node:fs/promises';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { resolve, extname, sep } from 'node:path';
+import { validateDestinations } from '../assets/js/external-links.js';
+import { siteConfig } from '../assets/js/site-config.js';
+import { translations } from '../assets/js/content.js';
+import { validateContent } from './check-content.mjs';
+
+export const requiredSlots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step-go', 'moment-commute', 'moment-classes', 'moment-presentation', 'moment-friends', 'story-team'];
+const attribute = (markup, name) => markup.match(new RegExp(`(?:^|\\s)${name}=["']([^"']*)["']`, 'i'))?.[1];
+
+// This inspects the project's controlled figure markup, not arbitrary HTML.
+export function collectReleaseIssues(html, config) {
+  const issues = validateDestinations(config).map(key => `Destination: ${key} is missing or invalid.`);
+  const figures = [...html.matchAll(/<figure\b([^>]*)>([\s\S]*?)<\/figure>/gi)];
+  for (const slot of requiredSlots) {
+    const matches = figures.filter(figure => attribute(figure[1], 'data-asset-slot') === slot);
+    if (matches.length !== 1) {
+      issues.push(`Image slot: ${slot} must appear exactly once (found ${matches.length}).`);
+      continue;
+    }
+    const [, attributes, body] = matches[0];
+    const image = body.match(/<img\b([^>]*)>/i)?.[1];
+    const placeholder = /\basset-placeholder\b/.test(attribute(attributes, 'class') || '') || /data-i18n=["']placeholder\./.test(body);
+    if (placeholder || !image || !attribute(image, 'src') || !attribute(image, 'alt')?.trim()
+      || !attribute(image, 'data-i18n-alt') || !(Number(attribute(image, 'width')) > 0) || !(Number(attribute(image, 'height')) > 0)) {
+      issues.push(`Image slot: ${slot} needs a real image, bilingual alt hook, and positive width/height; remove placeholder markup.`);
+    }
+  }
+  return issues;
+}
+
+export async function validateImageFile(source, projectRoot) {
+  const issue = `Image file: ${source || '(empty src)'} must be an existing image file inside assets/.`;
+  if (typeof source !== 'string' || !source.startsWith('assets/') || /[\\?#]/.test(source)) return issue;
+  let decoded;
+  try { decoded = decodeURIComponent(source); } catch { return issue; }
+  const assetsRoot = resolve(projectRoot, 'assets');
+  const target = resolve(projectRoot, decoded);
+  if (!target.startsWith(assetsRoot + sep) || !['.png', '.jpg', '.jpeg', '.webp', '.avif', '.svg', '.gif'].includes(extname(target).toLowerCase())) return issue;
+  try { return (await stat(target)).isFile() ? null : issue; }
+  catch { return issue; }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const issues = [...collectReleaseIssues(html, siteConfig), ...validateContent(html, translations)];
+  for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
+    const source = attribute(image[1], 'src');
+    if (!source) continue;
+    const issue = await validateImageFile(source, fileURLToPath(new URL('../', import.meta.url)));
+    if (issue) issues.push(issue);
+  }
+  if (issues.length) {
+    console.error(`Release check blocked (${issues.length} issues):\n${issues.join('\n')}`);
+    process.exitCode = 1;
+  } else {
+    console.log('Automated release checks passed. Complete the manual release checklist in README.md before publishing.');
+  }
+}

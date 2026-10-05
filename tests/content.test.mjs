@@ -34,3 +34,10 @@ test('a page with metadata requires translated title and description even when b
     'en: missing translation meta.description', 'th: missing translation meta.description',
   ]);
 });
+
+test('future image replacement alt text is included in bilingual hook validation', async () => {
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  assert.deepEqual(validateContent('<img data-i18n-alt="image.heroAlt">', { en: {}, th: {} }), [
+    'en: missing translation image.heroAlt', 'th: missing translation image.heroAlt',
+  ]);
+});
