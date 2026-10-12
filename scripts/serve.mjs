@@ -8,7 +8,7 @@ const types = {
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon',
-  '.woff': 'font/woff', '.woff2': 'font/woff2',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf',
 };
 const server = createServer(async (request, response) => {
   try {
@@ -28,4 +28,4 @@ const server = createServer(async (request, response) => {
   }
 });
 server.on('error', error => { console.error(`Preview server could not start: ${error.message}`); process.exitCode = 1; });
-server.listen(4173, '127.0.0.1', () => console.log('FreshHer preview: http://127.0.0.1:4173'));
+server.listen(4173, '127.0.0.1', () => console.log('MUNMUN preview: http://127.0.0.1:4173'));

@@ -1,4 +1,4 @@
-# FreshHer asset replacement guide
+# MUNMUN asset replacement guide
 
 All current image figures are deliberately labeled placeholders. Supply the final photographs/illustrations before replacing them; the current artwork does not represent a finalized product. Keep each `data-asset-slot` unique.
 
@@ -41,8 +41,10 @@ Add `image.heroProduct` to both `translations.en` and `translations.th`; replace
 
 ## Logo, fonts, and color
 
-The text FreshHer wordmark appears in both header and footer. Replace each `.wordmark` contents with the supplied logo, retaining the `href="#home"` and accessible FreshHer name. A meaningful logo image can use `alt="FreshHer"`; reserve its intrinsic dimensions and constrain its header size. Remove the decorative `.wordmark-dot` if the final logo includes its own punctuation. A logo is additional to the ten required section slots.
+The text MUNMUN wordmark appears in both header and footer. Replace each `.wordmark` contents with the supplied logo, retaining the `href="#home"` and accessible MUNMUN name. A meaningful logo image can use `alt="MUNMUN"`; reserve its intrinsic dimensions and constrain its header size. Remove the decorative `.wordmark-dot` if the final logo includes its own punctuation. A logo is additional to the ten required section slots.
 
-Update the three color tokens and `--font-body` in `assets/css/tokens.css`. Put supplied, licensed fonts in `assets/fonts/`, declare local `@font-face` with `font-display: swap`, and preserve system fallbacks. Verify that the font covers Thai and renders Thai marks without clipping. Do not download or select a replacement font until branding is decided.
+The owner selected cream `#fff5d0`, mint `#92b7a1`, and pink `#f490b1` on 12 October 2026. `--color-ink: #294337` provides readable text on these pastel surfaces. Update the tokens in `assets/css/tokens.css` for future palette changes, then recheck contrast.
+
+English uses locally served Montserrat; Thai uses locally served Itim through `html[lang="th"]`. Their `@font-face` declarations with `font-display: swap` are in `assets/css/site.css`; font-stack tokens are `--font-english` and `--font-thai`. The Latin brand wordmark and EN/TH controls retain Montserrat. The files and license copies are in `assets/fonts/`. Sources: [Montserrat](https://github.com/google/fonts/tree/main/ofl/montserrat) and [Itim](https://github.com/google/fonts/tree/main/ofl/itim). Keep those license files when hosting or replacing the fonts. Preserve system fallbacks and verify Thai marks after future font changes.
 
 Set the matching `meta[name="theme-color"]` in `index.html`, replace the temporary favicon, and rerun contrast/readability checks after changing the palette. Review the hero/header and both languages after any logo or font change. Domain/canonical/Open Graph metadata waits for a chosen domain and approved share image.

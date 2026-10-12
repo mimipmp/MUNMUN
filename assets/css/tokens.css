@@ -1,8 +1,11 @@
 :root {
-  --color-cream: #fff4e7;
-  --color-olive: #70702e;
-  --color-pink: #f2bbb8;
-  --font-body: system-ui, "Segoe UI", Tahoma, sans-serif;
+  --color-cream: #fff5d0;
+  --color-mint: #92b7a1;
+  --color-pink: #f490b1;
+  --color-ink: #294337;
+  --font-english: "Montserrat", system-ui, "Segoe UI", sans-serif;
+  --font-thai: "Itim", Tahoma, sans-serif;
+  --font-body: var(--font-english);
   --space-1: .5rem;
   --space-2: .75rem;
   --space-3: 1rem;

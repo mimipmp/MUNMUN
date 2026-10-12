@@ -9,12 +9,12 @@ const slots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step
 const config = { waitlistUrl: 'https://example.org/signup', contactEmail: 'team@example.org', instagramUrl: 'https://instagram.com/example/', tiktokUrl: 'https://tiktok.com/@example' };
 const imageMarkup = slots.map(slot => `<figure class="asset-media" data-asset-slot="${slot}"><img src="assets/images/${slot}.webp" alt="Approved photograph" data-i18n-alt="image.${slot}" width="800" height="1000"></figure>`).join('');
 
-test('the placeholder preview reports four missing destinations and ten unreplaced slots', async () => {
+test('the updated placeholder preview reports two missing destinations and ten unreplaced slots', async () => {
   const { collectReleaseIssues } = await import('../scripts/check-release.mjs');
   const { siteConfig } = await import('../assets/js/site-config.js');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const issues = collectReleaseIssues(html, siteConfig);
-  assert.equal(issues.filter(issue => issue.startsWith('Destination:')).length, 4);
+  assert.equal(issues.filter(issue => issue.startsWith('Destination:')).length, 2);
   assert.equal(issues.filter(issue => issue.startsWith('Image slot:')).length, 10);
 });
 

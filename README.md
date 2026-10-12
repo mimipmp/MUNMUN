@@ -1,8 +1,8 @@
-# FreshHer pre-launch website
+# MUNMUN pre-launch website
 
 A static eight-section landing page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
-Parts 1–8 are implemented for local preview. Final images, branding, destination URLs, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference.
+Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, signup form, and Instagram link. Final images/logo, contact email, TikTok URL, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
 
 ## Preview and checks
 
@@ -20,7 +20,7 @@ node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
 
-The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **14 expected issues**: four missing destinations and ten placeholder figures. Unit/content checks may pass while release checks remain blocked.
+The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **12 expected issues**: missing contact/TikTok destinations and ten placeholder figures. Unit/content checks may pass while release checks remain blocked.
 
 ## Add destinations
 
@@ -28,9 +28,9 @@ Edit `assets/js/site-config.js` and replace each `null` with the supplied string
 
 | Field | Required value |
 |---|---|
-| `waitlistUrl` | Public HTTPS URL of the existing signup form |
+| `waitlistUrl` | Supplied Google Form: `https://forms.gle/b1r7oMwq2Vp2qRbp6` |
 | `contactEmail` | One public contact email address, without `mailto:` or query parameters |
-| `instagramUrl` | Actual HTTPS profile URL |
+| `instagramUrl` | Supplied MUNMUN Instagram URL, including the owner's query string |
 | `tiktokUrl` | Actual HTTPS profile URL |
 
 Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
@@ -38,10 +38,12 @@ Missing or invalid fields keep their unavailable state without a clickable desti
 ## Edit copy and branding
 
 - `assets/js/content.js`: matching English/Thai keys. Add new keys in both dictionaries, including image alt text. Keep English text and metadata in `index.html` synchronized so the script-failure fallback remains current.
-- `assets/css/tokens.css`: provisional palette `#f2bbb8`, `#70702e`, `#fff4e7`, system font stack, spacing, and maximum width.
+- `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and Itim Thai font stacks, spacing, and maximum width.
+- `assets/fonts/`: locally served Montserrat/Itim files from the official Google Fonts repository, with their OFL licenses. No external font requests are needed. Preserve both licenses in the deployment payload.
 - `index.html`: section structure, anchor IDs, image slots, header and footer wordmarks.
 - [Asset replacement guide](docs/assets/freshher-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
 - [Full QA record](docs/qa/freshher-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-freshher-prelaunch-design.md) contains the draft bilingual copy.
+- [12 October MUNMUN update QA](docs/qa/2026-10-12-munmun-brand-update.md): current branding, fonts, supplied links, and verification; supersedes earlier branding/release-count notes.
 
 The site uses one URL with a client-side language switch. English is the initial HTML and primary indexing content. Dedicated indexed Thai/English URLs and `hreflang` would require a separate scope decision.
 
