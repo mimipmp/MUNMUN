@@ -2,7 +2,7 @@
 
 A static eight-section landing page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
-Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, signup form, and Instagram link. Final images/logo, contact email, TikTok URL, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
+Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final images/logo, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
 
 ## Preview and checks
 
@@ -20,7 +20,7 @@ node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
 
-The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **12 expected issues**: missing contact/TikTok destinations and ten placeholder figures. Unit/content checks may pass while release checks remain blocked.
+The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **10 expected issues**: ten placeholder figures. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
 
 ## Add destinations
 
@@ -29,9 +29,9 @@ Edit `assets/js/site-config.js` and replace each `null` with the supplied string
 | Field | Required value |
 |---|---|
 | `waitlistUrl` | Supplied Google Form: `https://forms.gle/b1r7oMwq2Vp2qRbp6` |
-| `contactEmail` | One public contact email address, without `mailto:` or query parameters |
+| `contactEmail` | Supplied contact address: `wearesheeo@gmail.com` |
 | `instagramUrl` | Supplied MUNMUN Instagram URL, including the owner's query string |
-| `tiktokUrl` | Actual HTTPS profile URL |
+| `tiktokUrl` | Supplied `sheeo55` TikTok URL, including the owner's query string |
 
 Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
 

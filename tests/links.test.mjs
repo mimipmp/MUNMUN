@@ -17,10 +17,10 @@ test('contact email rejects malformed or header-injection input', async () => {
   assert.equal(isContactEmail('team@example.org'), true);
 });
 
-test('owner signup and Instagram links are valid while contact and TikTok remain unavailable', async () => {
+test('all four owner-provided destinations are valid', async () => {
   const { validateDestinations } = await import('../assets/js/external-links.js');
   const { siteConfig } = await import('../assets/js/site-config.js');
-  assert.deepEqual(validateDestinations(siteConfig), ['contactEmail', 'tiktokUrl']);
+  assert.deepEqual(validateDestinations(siteConfig), []);
 });
 
 const validConfig = {

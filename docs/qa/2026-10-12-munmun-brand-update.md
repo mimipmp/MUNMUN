@@ -24,3 +24,9 @@ Owner request: rename FreshHer to MUNMUN; cream `#fff5d0`, mint `#92b7a1`, pink 
 Screenshots: `output/playwright/munmun-english-desktop.jpg`, `munmun-en-mobile.jpg`, and `munmun-th-mobile.jpg`. Earlier FreshHer screenshots/QA remain historical evidence, not the current branding.
 
 Native-device/200% zoom/OS motion/screen-reader checks from the original release checklist remain pending. Final logo/images, contact/TikTok, copy approval, and hosting/publication remain owner inputs. No website was published in this update.
+
+## Footer follow-up — contact and TikTok complete
+
+Owner supplied contact wearesheeo@gmail.com and TikTok https://www.tiktok.com/@sheeo55?_r=1&_t=ZS-9AUPJU3EV9U. All four destinations are now configured. Removed every footer Link coming soon label from the HTML; actual footer anchors also work in the English fallback before JavaScript loads.
+
+Verification:20tests pass;75-key content check passes; release checker now reports only10 image slots. Real browser inspected mailto contact, exact TikTok query string, active Instagram, no aria-disabled on these links, and zero footer.unavailable markup. No email was sent or social account changed. README current status updated.

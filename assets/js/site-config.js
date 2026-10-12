@@ -1,7 +1,7 @@
 // Public destinations supplied by the owner; null fields remain unavailable.
 export const siteConfig = Object.freeze({
   waitlistUrl: 'https://forms.gle/b1r7oMwq2Vp2qRbp6',
-  contactEmail: null,
+  contactEmail: 'wearesheeo@gmail.com',
   instagramUrl: 'https://www.instagram.com/munmun.girls?obrf=eXlpcmgzZGFlMTdu',
-  tiktokUrl: null,
+  tiktokUrl: 'https://www.tiktok.com/@sheeo55?_r=1&_t=ZS-9AUPJU3EV9U',
 });
