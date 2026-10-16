@@ -30,6 +30,8 @@ The original root-level `nongmunjai.png` is preserved and copied into deployed a
 
 Both pages are included in content checks. Release checks also inspect all catalog assets, including dynamically loaded layers. Keep the catalog's `artworkStatus` as `draft` until final art is approved. See [N'Munjai QA](docs/qa/2026-10-16-nmunjai-dress-up.md) for browser coverage and remaining device checks.
 
+Optional browser regression checks run with `node scripts/check-nmunjai-browser.mjs` using Playwright and installed Microsoft Edge. If Playwright is provided by an external tool bundle, set `MUNJAI_PLAYWRIGHT_MODULE` to its module directory; the QA document includes this machine's command. These tools are for development only and are excluded from the static deployment payload.
+
 ## Add destinations
 
 Edit `assets/js/site-config.js` and replace each `null` with the supplied string:

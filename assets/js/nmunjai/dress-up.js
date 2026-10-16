@@ -85,7 +85,9 @@ export function initDressUp(root) {
     const input = event.target;
     if (input.type !== 'radio' || !categories.includes(input.name)) return;
     const next = selectWardrobeItem(pending, input.name, input.value);
-    syncControls();
+    // Keep the requested radio checked while loading so selecting the prior
+    // look emits another change event and cancels the pending replacement.
+    // Failed requests restore the committed controls in showOutfit's finally.
     void showOutfit(next, 'munjai.changed', { category: input.name, item: input.value });
   });
   root.getElementById('reset-outfit').addEventListener('click', () => { void showOutfit(createDefaultOutfit(), 'munjai.resetStatus'); });

@@ -167,4 +167,6 @@ The HTTP tests assert 200 + `text/html` + mascot heading for all three mascot al
 
 ## Implementation result
 
-Native execution completed on `codex/nmunjai-dress-up`. Full suite: 32 passing Node tests; bilingual content: 2 pages / 111 keys; Edge browser acceptance: 12 groups including all 27 combinations. Release check has the expected 11 existing/draft-art issues. See `docs/qa/2026-10-16-nmunjai-dress-up.md`. Artwork exception: deterministic SVG overlays and a square generated raster fitted to the common 794×776 logical stage, preserving the original source.
+Native execution completed on `codex/nmunjai-dress-up`. Full suite: 32 passing Node tests; bilingual content: 2 pages / 111 keys; Edge browser acceptance: 13 groups including all 27 combinations and cancellation of pending selections. Release check has the expected 11 existing/draft-art issues. See `docs/qa/2026-10-16-nmunjai-dress-up.md`. Artwork exception: deterministic SVG overlays and a square generated raster fitted to the common 794×776 logical stage, preserving the original source.
+
+Final review found one pending-selection cancellation bug. Held-request regression failed before the fix and passed after it; final verification remains 32 Node tests plus 13 browser groups. The browser regression runner is retained in `scripts/check-nmunjai-browser.mjs`. No Critical/Important findings remain; no minors were deferred.
