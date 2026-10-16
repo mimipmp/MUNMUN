@@ -1,5 +1,14 @@
 import { translations } from './content.js';
 
+export function getLocalSectionId(href, currentHref) {
+  try {
+    const current = new URL(currentHref);
+    const target = new URL(href, current);
+    if (target.origin !== current.origin || target.pathname !== current.pathname || target.search !== current.search || !target.hash) return null;
+    return decodeURIComponent(target.hash.slice(1)) || null;
+  } catch { return null; }
+}
+
 export function initNavigation(root) {
   const button = root.querySelector('#menu-toggle');
   const nav = root.querySelector('#primary-navigation');
@@ -23,7 +32,8 @@ export function initNavigation(root) {
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
     if (!desktop.matches) {
-      const target = root.querySelector(link.hash);
+      const sectionId = getLocalSectionId(link.href, root.defaultView.location.href);
+      const target = sectionId ? root.getElementById(sectionId) : null;
       setOpen(false);
       // Keep focus on the section the visitor selected, not inside a hidden menu.
       target?.focus({ preventScroll: true });
