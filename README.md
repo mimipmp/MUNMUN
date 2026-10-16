@@ -1,6 +1,6 @@
 # MUNMUN pre-launch website
 
-A static eight-section landing page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+A static eight-section landing page and an N'Munjai dress-up page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
 Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final images/logo, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
 
@@ -20,7 +20,17 @@ node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
 
-The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. The release check currently exits 1 with **10 expected issues**: ten placeholder figures. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
+The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. HTTP integration tests need localhost loopback access. The release check currently exits 1 with **11 expected issues**: ten homepage placeholder figures plus temporary mascot artwork. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
+
+## N'Munjai dressing room
+
+Choose `N'Munjai` in either page's navigation or open `http://127.0.0.1:4173/nmunjai/` directly. The local preview also accepts `/nmunjai` and `/nmunjai/index.html`. Three hairstyles, three outfits, and three accessory choices (including None) make 27 combinations. Native radio controls support keyboard arrows and Space; Start fresh restores the original look. Outfit choices stay in memory for this visit and reset when the page reloads. EN/TH switching keeps the current outfit.
+
+The original root-level `nongmunjai.png` is preserved and copied into deployed assets as the draft reference. The game uses a generated transparent body base and aligned SVG prototype overlays. See [mascot artwork handoff](docs/assets/nmunjai-assets.md) for catalog paths, the 794×776 logical canvas, layer order, and replacing the temporary art with final PNGs. The game needs no account, backend, build step, or runtime dependencies. Without JavaScript, visitors can still view the supplied draft illustration.
+
+Both pages are included in content checks. Release checks also inspect all catalog assets, including dynamically loaded layers. Keep the catalog's `artworkStatus` as `draft` until final art is approved. See [N'Munjai QA](docs/qa/2026-10-16-nmunjai-dress-up.md) for browser coverage and remaining device checks.
+
+Optional browser regression checks run with `node scripts/check-nmunjai-browser.mjs` using Playwright and installed Microsoft Edge. If Playwright is provided by an external tool bundle, set `MUNJAI_PLAYWRIGHT_MODULE` to its module directory; the QA document includes this machine's command. These tools are for development only and are excluded from the static deployment payload.
 
 ## Add destinations
 
@@ -49,7 +59,7 @@ The site uses one URL with a client-side language switch. English is the initial
 
 ## Static hosting handoff
 
-The deployment payload is **`index.html` and the entire `assets/` directory**, preserving relative paths. No Node runtime is needed on the host. Exclude `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
+The deployment payload is **`index.html`, the entire `nmunjai/` directory, and the entire `assets/` directory**, preserving paths. Host at the domain root: the mascot page uses root-relative asset and navigation URLs. No Node runtime is needed on the host. Exclude the root reference `nongmunjai.png`, `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. The canonical mascot URL `/nmunjai/` uses its directory `index.html`; slashless handling follows the host's normal directory behavior. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
 
 Choose a static host and domain when ready. There is no deployment account, domain, or publication configured. On staging, verify the root page, every local asset, anchors, language persistence, and each actual external destination. Avoid long-lived caching of HTML/configuration during pre-launch updates; version changed asset filenames if the host caches them aggressively.
 

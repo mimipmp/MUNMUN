@@ -5,6 +5,7 @@ import { validateDestinations } from '../assets/js/external-links.js';
 import { siteConfig } from '../assets/js/site-config.js';
 import { translations } from '../assets/js/content.js';
 import { validateContent } from './check-content.mjs';
+import { wardrobe } from '../assets/js/nmunjai/catalog.js';
 
 export const requiredSlots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step-go', 'moment-commute', 'moment-classes', 'moment-presentation', 'moment-friends', 'story-team'];
 const attribute = (markup, name) => markup.match(new RegExp(`(?:^|\\s)${name}=["']([^"']*)["']`, 'i'))?.[1];
@@ -32,6 +33,7 @@ export function collectReleaseIssues(html, config) {
 
 export async function validateImageFile(source, projectRoot) {
   const issue = `Image file: ${source || '(empty src)'} must be an existing image file inside assets/.`;
+  if (typeof source === 'string' && source.startsWith('/assets/')) source = source.slice(1);
   if (typeof source !== 'string' || !source.startsWith('assets/') || /[\\?#]/.test(source)) return issue;
   let decoded;
   try { decoded = decodeURIComponent(source); } catch { return issue; }
@@ -42,12 +44,29 @@ export async function validateImageFile(source, projectRoot) {
   catch { return issue; }
 }
 
+export function collectWardrobeReleaseIssues(catalog) {
+  return catalog.artworkStatus === 'final' ? [] : ["Mascot artwork: N'Munjai uses temporary draft art; replace and approve the coordinated layers before publication."];
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const issues = [...collectReleaseIssues(html, siteConfig), ...validateContent(html, translations)];
-  for (const image of html.matchAll(/<img\b([^>]*)>/gi)) {
-    const source = attribute(image[1], 'src');
-    if (!source) continue;
+  const mascotHtml = await readFile(new URL('../nmunjai/index.html', import.meta.url), 'utf8');
+  const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe)];
+  const sources = new Set([wardrobe.referenceSrc, wardrobe.baseSrc]);
+  for (const [name, markup] of [['index.html', html], ['nmunjai/index.html', mascotHtml]]) {
+    issues.push(...validateContent(markup, translations).map(issue => `${name}: ${issue}`));
+    for (const image of markup.matchAll(/<img\b([^>]*)>/gi)) {
+      const source = attribute(image[1], 'src');
+      if (source) sources.add(source);
+    }
+  }
+  for (const category of ['hair', 'shirt', 'accessory']) {
+    for (const item of wardrobe[category]) {
+      if (item.thumbnailSrc) sources.add(item.thumbnailSrc);
+      for (const layer of item.layers) sources.add(layer.src);
+    }
+  }
+  for (const source of sources) {
     const issue = await validateImageFile(source, fileURLToPath(new URL('../', import.meta.url)));
     if (issue) issues.push(issue);
   }

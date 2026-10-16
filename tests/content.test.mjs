@@ -2,6 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+test('mascot content validation detects missing Thai dynamic outfit labels', async () => {
+  const { translations } = await import('../assets/js/content.js');
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  const html = await readFile(new URL('../nmunjai/index.html', import.meta.url), 'utf8');
+  const th = { ...translations.th };
+  delete th['munjai.item.bun'];
+  assert.ok(validateContent(html, { en: translations.en, th }).includes('th: missing translation munjai.item.bun'));
+});
+
 test('every visible translation hook has a nonempty English and Thai translation', async () => {
   const { translations } = await import('../assets/js/content.js');
   const { validateContent } = await import('../scripts/check-content.mjs');

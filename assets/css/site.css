@@ -30,7 +30,7 @@ p { text-wrap: pretty; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5.5rem; flex-wrap: wrap; }
 .wordmark { display: inline-flex; align-items: baseline; font-family: var(--font-english); font-size: 1.65rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.2; min-height: 44px; padding-block: .25rem; }
 .wordmark-dot { color: var(--color-ink); font-size: 2.3rem; line-height: 0; }
-.primary-navigation { display: flex; gap: 1.5rem; align-items: center; font-size: .8rem; }
+.primary-navigation { display: flex; gap: clamp(.75rem, 1.5vw, 1.5rem); align-items: center; font-size: .8rem; }
 .primary-navigation a { min-height: 44px; display: inline-flex; align-items: center; position: relative; }
 .primary-navigation a::after { content: ''; height: 1px; position: absolute; bottom: .4rem; left: 0; right: 0; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .18s ease; }
 .primary-navigation a:hover::after { transform: scaleX(1); }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet N'Munjai, MUNMUN's little companion. Mix hairstyles, outfits and accessories to make a look of your own.">
+  <meta name="theme-color" content="#fff5d0">
+  <title>Dress up N'Munjai — MUNMUN</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/nmunjai.css">
+  <script type="module" src="/assets/js/nmunjai/main.js"></script>
+</head>
+<body class="munjai-page">
+  <a class="skip-link" href="#main-content"><span data-i18n="a11y.skip">Skip to content</span></a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="/">MUNMUN<span aria-hidden="true" class="wordmark-dot">.</span></a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-i18n-aria-label="a11y.menuOpen" hidden><span></span><span></span></button>
+      <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation" data-i18n-aria-label="a11y.primaryNavigation">
+        <a href="/#home"><span data-i18n="nav.home">Home</span></a>
+        <a href="/#why-freshher"><span data-i18n="nav.why">Why MUNMUN</span></a>
+        <a href="/#how-it-works"><span data-i18n="nav.how">How It Works</span></a>
+        <a href="/#our-story"><span data-i18n="nav.story">Our Story</span></a>
+        <a href="/#coming-soon"><span data-i18n="nav.soon">Coming Soon</span></a>
+        <a href="/nmunjai/" aria-current="page"><span data-i18n="nav.munjai">N'Munjai</span></a>
+      </nav>
+      <div class="header-controls">
+        <div id="language-controls" class="language-controls" role="group" aria-label="Website language" data-i18n-aria-label="a11y.languageGroup" hidden>
+          <button type="button" data-language="en" aria-pressed="true" aria-label="Read in English" data-i18n-aria-label="a11y.english">EN</button>
+          <span aria-hidden="true" class="language-divider">/</span>
+          <button type="button" data-language="th" aria-pressed="false" aria-label="Read in Thai" data-i18n-aria-label="a11y.thai">TH</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="container munjai-main">
+    <section class="munjai-intro" aria-labelledby="munjai-title">
+      <div>
+        <p class="eyebrow"><span class="fresh-dot" aria-hidden="true"></span><span data-i18n="munjai.eyebrow">A little friend, a little you</span></p>
+        <h1 id="munjai-title" data-i18n="munjai.title">Meet N'Munjai.</h1>
+      </div>
+      <p class="lead" data-i18n="munjai.intro">Our little companion with a big personality. Pick a hairstyle, find an outfit, and give her your own little twist.</p>
+    </section>
+    <div class="studio-heading"><span data-i18n="munjai.studio">THE DRESSING ROOM</span><span aria-hidden="true">✳</span><span class="studio-heading-line" aria-hidden="true"></span><span aria-hidden="true">01 / 03</span></div>
+    <section class="dress-up-layout" aria-label="The dressing room" data-i18n-aria-label="munjai.studio">
+      <div class="preview-card">
+        <p class="preview-label" data-i18n="munjai.preview">Your little creation</p>
+        <div class="preview-orbit" aria-hidden="true"></div>
+        <span class="preview-spark spark-one" aria-hidden="true">✧</span><span class="preview-spark spark-two" aria-hidden="true">✳</span>
+        <figure id="dress-up-fallback" class="mascot-fallback">
+          <img src="/assets/images/nmunjai/draft-reference.png" alt="Draft illustration of N'Munjai with a brown bob, green tunic and pink shoes." data-i18n-alt="munjai.referenceAlt" width="794" height="776">
+        </figure>
+        <div id="mascot-stage" class="mascot-stage" role="img" aria-label="N'Munjai" hidden></div>
+        <p class="preview-bottom" data-i18n="munjai.note">A tiny moment of play, made for you.</p>
+      </div>
+      <div class="wardrobe-panel">
+        <h2 data-i18n="munjai.wardrobe">Make it her own</h2>
+        <p class="wardrobe-intro" data-i18n="munjai.instructions">Choose a little of this, a little of that. Every pick appears on her right away.</p>
+        <p id="outfit-status" role="status" aria-live="polite" aria-atomic="true" class="outfit-status"></p>
+        <noscript><p class="noscript-note" data-i18n="munjai.noScript">Meet our draft mascot below. Enable JavaScript to try different hairstyles and outfits.</p></noscript>
+        <form id="dress-up-form" class="dress-up-form" hidden>
+          <fieldset><legend><span class="category-number" aria-hidden="true">01</span><span data-i18n="munjai.hair">Hairstyle</span></legend><div class="wardrobe-options" data-category="hair"></div></fieldset>
+          <fieldset><legend><span class="category-number" aria-hidden="true">02</span><span data-i18n="munjai.shirt">Outfit</span></legend><div class="wardrobe-options" data-category="shirt"></div></fieldset>
+          <fieldset><legend><span class="category-number" aria-hidden="true">03</span><span data-i18n="munjai.accessory">Finishing touch</span></legend><div class="wardrobe-options" data-category="accessory"></div></fieldset>
+          <div class="wardrobe-actions"><button id="reset-outfit" class="button button-outline" type="button"><span aria-hidden="true">↺</span><span data-i18n="munjai.reset">Start fresh</span></button><p data-i18n="munjai.resetHint">Your choices stay here until you refresh the page.</p></div>
+        </form>
+      </div>
+    </section>
+    <aside class="draft-note"><span aria-hidden="true">✳</span><p data-i18n="munjai.draft">A little work in progress. This is our draft mascot; her final look is on the way.</p><img src="/assets/images/nmunjai/draft-reference.png" alt="" width="60" height="59" loading="lazy"></aside>
+    <footer class="munjai-footer"><a href="/" class="text-link"><span aria-hidden="true">←</span> <span data-i18n="munjai.back">Back to MUNMUN</span></a><span class="mini-wordmark" aria-hidden="true">MUNMUN / N'MUNJAI</span></footer>
+  </main>
+</body>
+</html>
