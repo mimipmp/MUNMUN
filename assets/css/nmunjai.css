@@ -1,0 +1,60 @@
+.munjai-main { padding-top: 3.5rem; padding-bottom: 2rem; }
+.munjai-intro { display: grid; gap: 1.5rem; align-items: end; margin-bottom: 3rem; }
+.munjai-intro h1 { max-width: none; font-size: clamp(2.8rem, 5.5vw, 4.8rem); }
+.munjai-intro .eyebrow { text-transform: none; letter-spacing: .03em; margin-bottom: 1rem; }
+.munjai-intro .lead { font-size: 1rem; max-width: 31rem; }
+.studio-heading { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; font-size: .65rem; font-weight: 600; letter-spacing: .12em; }
+.studio-heading-line { flex: 1; height: 1px; background: rgb(41 67 55 / 20%); }
+.dress-up-layout { display: grid; gap: 2rem; align-items: start; }
+.preview-card { position: relative; display: grid; justify-items: center; border-radius: 1.3rem; background: #e3ecd8; border: 1px solid rgb(41 67 55 / 10%); overflow: hidden; isolation: isolate; }
+.preview-label { align-self: start; position: relative; z-index: 2; padding-top: 1.4rem; font-size: .72rem; letter-spacing: .04em; }
+.preview-orbit { position: absolute; width: 83%; aspect-ratio: 1; top: 16%; border: 1px solid rgb(255 255 255 / 65%); border-radius: 50%; z-index: -1; }
+.preview-orbit::before { content: ''; position: absolute; inset: 8%; border-radius: 50%; background: rgb(255 250 225 / 32%); }
+.preview-spark { position: absolute; color: #6d9074; font-size: 2.6rem; line-height: 1; }
+.spark-one { left: 7%; top: 30%; transform: rotate(-15deg); }
+.spark-two { right: 9%; bottom: 24%; font-size: 1.7rem; color: #ce7192; }
+.mascot-stage, .mascot-fallback { position: relative; width: 96%; max-width: 36rem; aspect-ratio: 794 / 776; z-index: 1; }
+.mascot-stage img, .mascot-fallback img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+.mascot-fallback { width: 84%; margin: 1.5rem 0; }
+.mascot-fallback img { object-fit: contain; border-radius: 50%; }
+.preview-bottom { position: relative; z-index: 2; padding: 0 1rem 1.5rem; font-size: .68rem; text-align: center; }
+.wardrobe-panel { padding: .5rem 0; min-width: 0; }
+.wardrobe-panel h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); letter-spacing: -.035em; }
+.wardrobe-intro { font-size: .85rem; margin-top: .7rem; max-width: 29rem; }
+.outfit-status { min-height: 2.5em; font-size: .73rem; margin-top: .6rem; color: #456a54; }
+.dress-up-form fieldset { border: 0; border-top: 1px solid rgb(41 67 55 / 17%); margin: 0; padding: .9rem 0 1.1rem; min-width: 0; }
+.dress-up-form legend { float: left; display: flex; align-items: center; gap: .6rem; width: 100%; margin-bottom: .75rem; font-size: .8rem; font-weight: 600; }
+.category-number { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border: 1px solid rgb(41 67 55 / 22%); border-radius: 50%; font-size: .6rem; font-weight: 400; }
+.wardrobe-options { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.wardrobe-option { position: relative; min-width: 0; }
+.wardrobe-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.wardrobe-option label { display: flex; align-items: center; flex-direction: column; justify-content: center; position: relative; min-height: 98px; padding: .4rem .25rem .5rem; border: 1px solid rgb(41 67 55 / 22%); border-radius: .7rem; background: rgb(255 255 255 / 28%); text-align: center; cursor: pointer; line-height: 1.4; font-size: .65rem; transition: background .15s, border-color .15s; }
+.wardrobe-option label:hover { background: #f5f1d9; border-color: #63866e; }
+.wardrobe-option input:checked + label { border-color: var(--color-ink); background: #e6edda; box-shadow: inset 0 0 0 1px var(--color-ink); font-weight: 650; }
+.wardrobe-option input:checked + label::after { content: '✓'; position: absolute; right: .4rem; top: .25rem; font-size: .7rem; }
+.wardrobe-option input:focus-visible + label { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.option-art { display: block; position: relative; width: 74px; height: 68px; max-width: 100%; overflow: hidden; }
+.option-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.wardrobe-actions { display: flex; align-items: center; gap: 1rem; border-top: 1px solid rgb(41 67 55 / 17%); padding-top: 1rem; }
+.wardrobe-actions .button { min-height: 44px; gap: .65rem; padding: .55rem 1rem; font-size: .75rem; flex-shrink: 0; }
+.wardrobe-actions p { font-size: .65rem; max-width: 16rem; }
+.draft-note { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; margin-top: 1.5rem; border: 1px dashed rgb(41 67 55 / 28%); border-radius: .65rem; font-size: .73rem; }
+.draft-note > span { font-size: 1.4rem; }
+.draft-note p { flex: 1; }
+.draft-note img { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; }
+.munjai-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 2rem; font-size: .75rem; }
+.munjai-footer a { min-height: 44px; display: inline-flex; align-items: center; gap: .6rem; }
+.munjai-page .primary-navigation [aria-current="page"] { font-weight: 700; }
+.munjai-page .primary-navigation [aria-current="page"]::after { transform: scaleX(1); }
+@media (min-width: 48rem) {
+  .munjai-intro { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+  .dress-up-layout { grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .preview-card { position: sticky; top: 7rem; }
+}
+@media (max-width: 25rem) {
+  .wardrobe-options { gap: .35rem; }
+  .wardrobe-option label { font-size: .6rem; }
+  .wardrobe-actions { align-items: start; }
+  .munjai-footer .mini-wordmark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wardrobe-option label { transition: none; } }

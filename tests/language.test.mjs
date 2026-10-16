@@ -1,6 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+function documentFixture() {
+  const description = {};
+  const languageButtons = ['en', 'th'].map(language => ({ dataset: { language }, setAttribute() {}, addEventListener(type, handler) { this.handler = handler; } }));
+  return {
+    description, languageButtons, documentElement: { lang: 'en' },
+    defaultView: { localStorage: null, CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } } },
+    querySelectorAll(selector) { return selector === '[data-language]' ? languageButtons : []; },
+    querySelector(selector) { return selector === 'meta[name="description"]' ? description : {}; },
+    dispatchEvent() {},
+  };
+}
+
+test('mascot metadata stays page-specific when changing languages while homepage defaults stay compatible', async () => {
+  const { applyLanguage, initLanguage } = await import('../assets/js/language.js');
+  const { translations } = await import('../assets/js/content.js');
+  const root = documentFixture();
+  const metadata = { titleKey: 'munjai.meta.title', descriptionKey: 'munjai.meta.description' };
+  initLanguage(root, metadata);
+  root.languageButtons[1].handler();
+  assert.equal(root.title, translations.th['munjai.meta.title']);
+  assert.equal(root.description.content, translations.th['munjai.meta.description']);
+  assert.ok(root.title?.includes("N'Munjai"));
+  applyLanguage('en', root);
+  assert.equal(root.title, translations.en['meta.title']);
+});
+
 test('first visits and invalid saved values default to English', async () => {
   const { resolveLanguage, readLanguagePreference } = await import('../assets/js/language.js');
   for (const value of [null, undefined, '', 'TH', 'fr', 'th-TH', {}, 0]) assert.equal(resolveLanguage(value), 'en');
