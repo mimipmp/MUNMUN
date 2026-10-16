@@ -18,8 +18,12 @@ export function validateContent(html, dictionaries) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const errors = validateContent(html, translations);
+  const pages = ['index.html', 'nmunjai/index.html'];
+  const errors = [];
+  for (const page of pages) {
+    const html = await readFile(new URL(`../${page}`, import.meta.url), 'utf8');
+    errors.push(...validateContent(html, translations).map(error => `${page}: ${error}`));
+  }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
-  else console.log(`Content check passed: ${Object.keys(translations.en).length} keys in English and Thai; all HTML hooks resolve.`);
+  else console.log(`Content check passed: ${pages.length} pages, ${Object.keys(translations.en).length} keys in English and Thai; all HTML hooks resolve.`);
 }

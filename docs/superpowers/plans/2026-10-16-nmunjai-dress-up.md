@@ -1,6 +1,6 @@
 # N'Munjai Dress-Up Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Execution method and design approval are pending; do not implement until the owner reviews these artifacts.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking. The owner approved the design/plan and authorized Native execution on 16 October 2026. Implementation and task checks are complete; see the QA document for evidence and native-device limits.
 
 **Goal:** Add an N'Munjai navigation destination where visitors can dress the draft mascot with interchangeable hairstyles, shirts, and accessories.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** HTML5, CSS, vanilla JavaScript ES modules with JSDoc types; Node.js 24+ built-in tests/HTTP tools. No runtime dependencies or build step.
 
-**Spec:** [N'Munjai Dress-Up Design](../specs/2026-10-16-nmunjai-dress-up-design.md). Read it first. Artwork strategy is confirmed; route, starter items, reset, and session-only outfit state are proposed defaults awaiting review.
+**Spec:** [N'Munjai Dress-Up Design](../specs/2026-10-16-nmunjai-dress-up-design.md). Read it first. The owner approved the route, starter items, reset, and session-only outfit state. Temporary overlay assets use SVG with the generated raster base; see the artwork handoff for that implementation decision.
 
 ## Global Constraints
 
@@ -64,7 +64,7 @@
 - Export `createDefaultOutfit(): Outfit`, `selectWardrobeItem(outfit: Outfit, category: string, itemId: string): Outfit`, `getOutfitLayers(outfit: Outfit): RenderedLayer[]` from `outfit.js`. The selector returns a new outfit for valid choices and the unchanged outfit for invalid categories/IDs. `getOutfitLayers` substitutes defaults for invalid stored/input IDs.
 - Item IDs: hair `bob`, `ponytail`, `bun`; shirts `green-tunic`, `pink-tee`, `cream-blouse`; accessories `none`, `bow`, `headband`.
 
-- [ ] **Step 1: Write failing domain tests.** Include these assertions, using Node's `test` and `assert/strict`, plus unique IDs, item/category ownership, correct slots, and existing PNG paths for every catalog file.
+- [x] **Step 1: Write failing domain tests.** Include these assertions, using Node's `test` and `assert/strict`, plus unique IDs, item/category ownership, correct slots, and existing PNG paths for every catalog file.
 
 ```js
 assert.deepEqual(createDefaultOutfit(), {
@@ -84,11 +84,11 @@ assert.deepEqual(getOutfitLayers({ ...original, accessory: 'bow' }).map(x => x.s
 assert.deepEqual(getOutfitLayers({ ...original, hair: 'missing' }), getOutfitLayers(original));
 ```
 
-- [ ] **Step 2: Run** `node --test --test-isolation=none tests/nmunjai-outfit.test.mjs`; expect missing-module failure before implementation.
-- [ ] **Step 3: Prepare the temporary artwork.** Use the imagegen skill/tool with the supplied image as reference for raster editing; inspect the local image first. Copy the original unchanged to `draft-reference.png`; create `base.png`, `hair/{bob,ponytail,bun}-{back,front}.png`, `shirts/{green-tunic,pink-tee,cream-blouse}.png`, `accessories/{bow,headband}.png`. Follow the spec's transparent canvas and reconstruction contract. Produce actual coordinated assets, not renamed copies of the flattened original. This may require fitting iterations; do not treat visual quality as guaranteed by a generation prompt.
-- [ ] **Step 4: Implement the catalog and three pure functions** using the interfaces above, with `artworkStatus: 'draft'`. Record artwork sources, registration contract, slot order, and final-replacement instructions in `docs/assets/nmunjai-assets.md`.
-- [ ] **Step 5: Run** the Task 1 tests; expect PASS. Inspect all 27 compositions on a temporary contact sheet or browser stage: no original hair/clothes showing, uncovered body gaps, facial obstruction, or misregistered layers. Verify all layer PNG dimensions and transparency and that the original image bytes are unchanged.
-- [ ] **Step 6: Commit** these files with `feat: define N'Munjai wardrobe and temporary layered artwork`.
+- [x] **Step 2: Run** `node --test --test-isolation=none tests/nmunjai-outfit.test.mjs`; expect missing-module failure before implementation.
+- [x] **Step 3: Prepare the temporary artwork.** Use the imagegen skill/tool with the supplied image as reference for raster editing; inspect the local image first. Copy the original unchanged to `draft-reference.png`; create `base.png`, `hair/{bob,ponytail,bun}-{back,front}.png`, `shirts/{green-tunic,pink-tee,cream-blouse}.png`, `accessories/{bow,headband}.png`. Follow the spec's transparent canvas and reconstruction contract. Produce actual coordinated assets, not renamed copies of the flattened original. This may require fitting iterations; do not treat visual quality as guaranteed by a generation prompt.
+- [x] **Step 4: Implement the catalog and three pure functions** using the interfaces above, with `artworkStatus: 'draft'`. Record artwork sources, registration contract, slot order, and final-replacement instructions in `docs/assets/nmunjai-assets.md`.
+- [x] **Step 5: Run** the Task 1 tests; expect PASS. Inspect all 27 compositions on a temporary contact sheet or browser stage: no original hair/clothes showing, uncovered body gaps, facial obstruction, or misregistered layers. Verify all layer PNG dimensions and transparency and that the original image bytes are unchanged.
+- [x] **Step 6: Commit** these files with `feat: define N'Munjai wardrobe and temporary layered artwork`.
 
 ## Task 2: Build the bilingual dressing page
 
@@ -100,12 +100,12 @@ assert.deepEqual(getOutfitLayers({ ...original, hair: 'missing' }), getOutfitLay
 - DOM hooks: `#dress-up-fallback`, `#dress-up-form`, `#mascot-stage`, `#outfit-status`, `#reset-outfit`. Radio names are `hair`, `shirt`, `accessory`; values are catalog IDs. Form starts `hidden` in source HTML; the status region remains outside it so initial loading failures can be announced.
 - Translate `nav.munjai`, page metadata/introduction/draft note, category labels, item `labelKey`s, Reset, loading/failure/reset/change statuses, and outfit-description templates in both dictionaries. Templates interpolate translated item labels by named placeholders, never by translated string concatenation.
 
-- [ ] **Step 1: Write failing tests.** Add `mascot page has draft fallback and initially hidden native-radio wardrobe` asserting the fallback image path, nonempty alt hook, hidden form, three labeled fieldsets, status-region semantics, and module entry. Extend `language.test.mjs` with a small document fixture: applying Thai with mascot metadata sets `root.title === translations.th['munjai.meta.title']` and the matching description; calling without configuration keeps homepage metadata. Test `initLanguage` preserves the supplied metadata keys when a language-button event is dispatched. Extend `content.test.mjs` to validate both page files against both dictionaries and assert both `nav.munjai` values equal `N'Munjai`.
-- [ ] **Step 2: Run** `node --test --test-isolation=none tests/nmunjai-page.test.mjs tests/language.test.mjs tests/content.test.mjs`; expect failures for the absent page/keys and unsupported metadata behavior.
-- [ ] **Step 3: Build the page and optional metadata support.** Reuse shared header IDs, styles, fonts, skip link, language controls, and navigation. Use root-relative `/assets/...` references. Include native-radio groups in the English fallback markup, synchronizing their IDs/labels/thumbnails from the catalog during initialization. Use existing homepage navigation destinations prefixed with `/`; add `N'Munjai` with `aria-current="page"`. Set English mascot title/description in static HTML.
-- [ ] **Step 4: Implement `initDressUp(root)` and page styles.** Load the default composition before revealing the form. Use an incrementing request token to ignore stale loads; preload/decode all candidate layers and swap the complete stage only after they succeed. A failed request leaves the committed outfit/radio checks intact and announces a translated error. Reset uses the same loading path. Style a relative, fixed-aspect-ratio stage with absolute full-size layers, and a two-column layout from 48rem upward; below that stack it. Make the composed stage one accessible image, hide constituent layers from assistive technology, and announce successful changes politely. Handle `freshher:languagechange` without replacing the form or losing focus/selection. Initialize language, navigation, and game independently in the page entry module.
-- [ ] **Step 5: Run** `node --test --test-isolation=none tests/nmunjai-page.test.mjs tests/language.test.mjs tests/content.test.mjs tests/nmunjai-outfit.test.mjs`; expect PASS. Browser acceptance is exercised in Task 4 after Task 3 connects the page to the preview server.
-- [ ] **Step 6: Commit** with `feat: add bilingual N'Munjai dress-up interaction`.
+- [x] **Step 1: Write failing tests.** Add `mascot page has draft fallback and initially hidden native-radio wardrobe` asserting the fallback image path, nonempty alt hook, hidden form, three labeled fieldsets, status-region semantics, and module entry. Extend `language.test.mjs` with a small document fixture: applying Thai with mascot metadata sets `root.title === translations.th['munjai.meta.title']` and the matching description; calling without configuration keeps homepage metadata. Test `initLanguage` preserves the supplied metadata keys when a language-button event is dispatched. Extend `content.test.mjs` to validate both page files against both dictionaries and assert both `nav.munjai` values equal `N'Munjai`.
+- [x] **Step 2: Run** `node --test --test-isolation=none tests/nmunjai-page.test.mjs tests/language.test.mjs tests/content.test.mjs`; expect failures for the absent page/keys and unsupported metadata behavior.
+- [x] **Step 3: Build the page and optional metadata support.** Reuse shared header IDs, styles, fonts, skip link, language controls, and navigation. Use root-relative `/assets/...` references. Include native-radio groups in the English fallback markup, synchronizing their IDs/labels/thumbnails from the catalog during initialization. Use existing homepage navigation destinations prefixed with `/`; add `N'Munjai` with `aria-current="page"`. Set English mascot title/description in static HTML.
+- [x] **Step 4: Implement `initDressUp(root)` and page styles.** Load the default composition before revealing the form. Use an incrementing request token to ignore stale loads; preload/decode all candidate layers and swap the complete stage only after they succeed. A failed request leaves the committed outfit/radio checks intact and announces a translated error. Reset uses the same loading path. Style a relative, fixed-aspect-ratio stage with absolute full-size layers, and a two-column layout from 48rem upward; below that stack it. Make the composed stage one accessible image, hide constituent layers from assistive technology, and announce successful changes politely. Handle `freshher:languagechange` without replacing the form or losing focus/selection. Initialize language, navigation, and game independently in the page entry module.
+- [x] **Step 5: Run** `node --test --test-isolation=none tests/nmunjai-page.test.mjs tests/language.test.mjs tests/content.test.mjs tests/nmunjai-outfit.test.mjs`; expect PASS. Browser acceptance is exercised in Task 4 after Task 3 connects the page to the preview server.
+- [x] **Step 6: Commit** with `feat: add bilingual N'Munjai dress-up interaction`.
 
 ## Task 3: Connect navigation and direct page serving
 
@@ -116,7 +116,7 @@ assert.deepEqual(getOutfitLayers({ ...original, hair: 'missing' }), getOutfitLay
 - Export `getLocalSectionId(href: string, currentHref: string): string | null` from `navigation.js`. Resolve against `currentHref`, compare origin/pathname/search, decode a nonempty hash safely, and return a section ID only for the current document. Use `getElementById`, avoiding arbitrary CSS selector input. Invalid URLs/encodings return `null`.
 - Export `resolvePreviewPath(pathname: string): string | null` and `createPreviewServer(): import('node:http').Server` from `scripts/serve.mjs`. The factory does not listen on import; the CLI entry still listens on `127.0.0.1:4173`. Resolve only `/`, `/index.html`, `/nmunjai`, `/nmunjai/`, `/nmunjai/index.html`, and contained `/assets/` files; retain MIME types, containment checks, and no-store headers. Reject traversal and unsupported paths. All mascot aliases return the same page without requiring redirects because its asset links are root-relative.
 
-- [ ] **Step 1: Write failing navigation and route tests.** Pin the public cases with these assertions, then add malformed-URL/fragment cases and actual HTTP requests against `createPreviewServer().listen(0, '127.0.0.1')`, closing it in test cleanup.
+- [x] **Step 1: Write failing navigation and route tests.** Pin the public cases with these assertions, then add malformed-URL/fragment cases and actual HTTP requests against `createPreviewServer().listen(0, '127.0.0.1')`, closing it in test cleanup.
 
 ```js
 const home = 'http://127.0.0.1:4173/';
@@ -132,11 +132,11 @@ assert.equal(resolvePreviewPath('/assets/../../README.md'), null);
 
 The HTTP tests assert 200 + `text/html` + mascot heading for all three mascot aliases, 200 + image MIME for the draft-reference image, 200 for homepage/CSS/JS, and 404 for unknown paths and undeployed files. Add an HTML assertion that the homepage has exactly one N'Munjai link to `/nmunjai/`.
 
-- [ ] **Step 2: Run** `node --test --test-isolation=none tests/navigation.test.mjs tests/serve.test.mjs`; expect missing-export failures.
-- [ ] **Step 3: Add the homepage link and implement the URL helper.** On every mobile link activation close the menu; focus a section only when `getLocalSectionId` resolves and the current document contains it. Preserve Escape/resize focus behavior. Check the sixth link fits at 1024px/desktop widths and adjust spacing in the existing header rules only if required.
-- [ ] **Step 4: Implement the route resolver/server factory** and CLI guard using the stated allowlist, preserving localhost binding and path containment. Tests may use ephemeral ports; the public preview command stays unchanged.
-- [ ] **Step 5: Run** Task 3 tests, then `node --test --test-isolation=none`; expect all tests PASS. Start `node scripts/serve.mjs`; open `/nmunjai/` directly, reload, follow the sixth link from the mobile homepage menu, and return via `/#our-story`. Expect no exception, correct destination, and menu closure.
-- [ ] **Step 6: Commit** with `feat: connect N'Munjai navigation and static route`.
+- [x] **Step 2: Run** `node --test --test-isolation=none tests/navigation.test.mjs tests/serve.test.mjs`; expect missing-export failures.
+- [x] **Step 3: Add the homepage link and implement the URL helper.** On every mobile link activation close the menu; focus a section only when `getLocalSectionId` resolves and the current document contains it. Preserve Escape/resize focus behavior. Check the sixth link fits at 1024px/desktop widths and adjust spacing in the existing header rules only if required.
+- [x] **Step 4: Implement the route resolver/server factory** and CLI guard using the stated allowlist, preserving localhost binding and path containment. Tests may use ephemeral ports; the public preview command stays unchanged.
+- [x] **Step 5: Run** Task 3 tests, then `node --test --test-isolation=none`; expect all tests PASS. Start `node scripts/serve.mjs`; open `/nmunjai/` directly, reload, follow the sixth link from the mobile homepage menu, and return via `/#our-story`. Expect no exception, correct destination, and menu closure.
+- [x] **Step 6: Commit** with `feat: connect N'Munjai navigation and static route`.
 
 ## Task 4: Extend project checks and verify the complete feature
 
@@ -148,14 +148,14 @@ The HTTP tests assert 200 + `text/html` + mascot heading for all three mascot al
 - Export `collectWardrobeReleaseIssues(catalog: typeof wardrobe): string[]` from `check-release.mjs`: return an issue for `artworkStatus !== 'final'`. The release CLI also validates every unique reference/base/thumbnail/layer file through `validateImageFile`. Include dynamically created layer references, not just static HTML images.
 - Content CLI checks both `index.html` and `nmunjai/index.html`, with filename-prefixed errors. Keep existing default metadata-key validation and validate the new page's additional metadata keys through its dictionaries/tests.
 
-- [ ] **Step 1: Add failing checker tests.** Assert a missing Thai game key fails second-page validation; a missing catalog-layer file fails release image validation; `/assets/images/nmunjai/base.png` is valid when the fixture exists; `/assets/../../README.md` fails; draft wardrobe reports a draft-art issue and an otherwise identical final wardrobe does not. Keep the existing test expecting ten homepage placeholder issues unchanged.
-- [ ] **Step 2: Run** `node --test --test-isolation=none tests/content.test.mjs tests/release.test.mjs`; expect failures for unsupported wardrobe validation/root-relative paths.
-- [ ] **Step 3: Extend the CLIs and update documentation.** Document `/nmunjai/`, its aliases, root-domain hosting assumption, session-only outfits, artwork contract, and the expanded deployment payload (`index.html`, `nmunjai/`, `assets/`). Report draft mascot art separately from the ten existing homepage placeholder issues. Do not change the catalog status to final for the purpose of passing the release check.
-- [ ] **Step 4: Run** `node --test --test-isolation=none` and `node scripts/check-content.mjs`; expect PASS and both pages covered. Run `node scripts/check-release.mjs`; expect exit 1 with ten existing homepage placeholder issues plus the draft-mascot issue, and no new missing-file, translation, or destination errors. Any other issue must be investigated.
-- [ ] **Step 5: Verify page layout and navigation in the browser.** Cover 320px, 390px, 768px, 1024px, and 1440px; 200% zoom; Thai copy expansion; reduced motion; script-disabled intro/draft fallback; direct URL reload; Back/Forward; Task 3 mobile links; no console errors or 404s in the normal flow.
-- [ ] **Step 6: Verify wardrobe interaction in the browser.** Check all 27 combinations. Changing hair preserves shirt/accessory; None removes the accessory; Reset restores defaults. Native arrows/Space change choices with visible focus. Switch EN/TH with an edited outfit: dynamic labels, outfit description, and page metadata update while selection/focus remain. Deny storage and repeat language switching. Block a default layer: keep the fallback and announce failure. Restore it, then block a nondefault layer: retain the prior complete outfit and checked controls. Throttle requests and select bun then ponytail quickly: ponytail must remain the final selection even if bun loads last.
-- [ ] **Step 7: Record verification evidence** in the QA file, with screenshots under ignored `output/playwright/nmunjai/`, exact automated results, remaining native iOS/Android limits, and final-art status.
-- [ ] **Step 8: Commit** with `test: verify N'Munjai page and document artwork handoff`.
+- [x] **Step 1: Add failing checker tests.** Assert a missing Thai game key fails second-page validation; a missing catalog-layer file fails release image validation; `/assets/images/nmunjai/base.png` is valid when the fixture exists; `/assets/../../README.md` fails; draft wardrobe reports a draft-art issue and an otherwise identical final wardrobe does not. Keep the existing test expecting ten homepage placeholder issues unchanged.
+- [x] **Step 2: Run** `node --test --test-isolation=none tests/content.test.mjs tests/release.test.mjs`; expect failures for unsupported wardrobe validation/root-relative paths.
+- [x] **Step 3: Extend the CLIs and update documentation.** Document `/nmunjai/`, its aliases, root-domain hosting assumption, session-only outfits, artwork contract, and the expanded deployment payload (`index.html`, `nmunjai/`, `assets/`). Report draft mascot art separately from the ten existing homepage placeholder issues. Do not change the catalog status to final for the purpose of passing the release check.
+- [x] **Step 4: Run** `node --test --test-isolation=none` and `node scripts/check-content.mjs`; expect PASS and both pages covered. Run `node scripts/check-release.mjs`; expect exit 1 with ten existing homepage placeholder issues plus the draft-mascot issue, and no new missing-file, translation, or destination errors. Any other issue must be investigated.
+- [x] **Step 5: Verify page layout and navigation in the browser.** Cover 320px, 390px, 768px, 1024px, and 1440px; 200% zoom; Thai copy expansion; reduced motion; script-disabled intro/draft fallback; direct URL reload; Back/Forward; Task 3 mobile links; no console errors or 404s in the normal flow.
+- [x] **Step 6: Verify wardrobe interaction in the browser.** Check all 27 combinations. Changing hair preserves shirt/accessory; None removes the accessory; Reset restores defaults. Native arrows/Space change choices with visible focus. Switch EN/TH with an edited outfit: dynamic labels, outfit description, and page metadata update while selection/focus remain. Deny storage and repeat language switching. Block a default layer: keep the fallback and announce failure. Restore it, then block a nondefault layer: retain the prior complete outfit and checked controls. Throttle requests and select bun then ponytail quickly: ponytail must remain the final selection even if bun loads last.
+- [x] **Step 7: Record verification evidence** in the QA file, with screenshots under ignored `output/playwright/nmunjai/`, exact automated results, remaining native iOS/Android limits, and final-art status.
+- [x] **Step 8: Commit** with `test: verify N'Munjai page and document artwork handoff`.
 
 ## Self-review and execution handoff
 
@@ -164,3 +164,7 @@ The HTTP tests assert 200 + `text/html` + mascot heading for all three mascot al
 - All five Review Focus entries have an owning automated or explicit browser check. Visual fitting remains a required human-visible inspection; unit tests cannot establish artistic correctness.
 - Baseline verified before planning: Node `v24.19.0`, 20 tests passed. No product code was changed while preparing this plan.
 - Recommended execution: **Native**, because the four tasks share a small catalog/DOM interface and this is a modest static-site extension. The owner may choose subagent-driven execution instead. Review the design and this plan, adjust proposed defaults if needed, and choose the execution method before implementation.
+
+## Implementation result
+
+Native execution completed on `codex/nmunjai-dress-up`. Full suite: 32 passing Node tests; bilingual content: 2 pages / 111 keys; Edge browser acceptance: 12 groups including all 27 combinations. Release check has the expected 11 existing/draft-art issues. See `docs/qa/2026-10-16-nmunjai-dress-up.md`. Artwork exception: deterministic SVG overlays and a square generated raster fitted to the common 794×776 logical stage, preserving the original source.

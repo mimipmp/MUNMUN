@@ -1,6 +1,6 @@
 # N'Munjai Dress-Up Design
 
-**Status:** Proposed design for review; implementation is not started.
+**Status:** Approved by the owner; implemented natively on 16 October 2026. Temporary SVG overlays replace the planned PNG overlays for precise registration; the generated raster base is fitted to the common logical stage. See the implementation plan and artwork handoff for the decision.
 **Date:** 16 October 2026
 
 ## Intent and confirmed requirements

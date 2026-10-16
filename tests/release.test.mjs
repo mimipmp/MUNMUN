@@ -5,6 +5,20 @@ import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+test('wardrobe release status distinguishes prototype art from owner-approved final art', async () => {
+  const { collectWardrobeReleaseIssues } = await import('../scripts/check-release.mjs');
+  assert.equal(collectWardrobeReleaseIssues({ artworkStatus: 'draft' }).length, 1);
+  assert.deepEqual(collectWardrobeReleaseIssues({ artworkStatus: 'final' }), []);
+});
+
+test('mascot page root-relative image paths retain image-file and containment validation', async () => {
+  const { validateImageFile } = await import('../scripts/check-release.mjs');
+  const projectRoot = new URL('../', import.meta.url);
+  const { fileURLToPath } = await import('node:url');
+  assert.equal(await validateImageFile('/assets/images/nmunjai/base.png', fileURLToPath(projectRoot)), null);
+  for (const path of ['/assets/images/nmunjai/missing-layer.png', '/assets/../../README.md', '/assets/%2e%2e/README.md']) assert.ok(await validateImageFile(path, fileURLToPath(projectRoot)));
+});
+
 const slots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step-go', 'moment-commute', 'moment-classes', 'moment-presentation', 'moment-friends', 'story-team'];
 const config = { waitlistUrl: 'https://example.org/signup', contactEmail: 'team@example.org', instagramUrl: 'https://instagram.com/example/', tiktokUrl: 'https://tiktok.com/@example' };
 const imageMarkup = slots.map(slot => `<figure class="asset-media" data-asset-slot="${slot}"><img src="assets/images/${slot}.webp" alt="Approved photograph" data-i18n-alt="image.${slot}" width="800" height="1000"></figure>`).join('');
