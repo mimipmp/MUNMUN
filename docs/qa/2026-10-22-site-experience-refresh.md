@@ -101,4 +101,14 @@ The mascot runner also retains its previous screenshot evidence under `output/pl
 - Kept the current wordmark/dot as the product logo and preserved the existing draft illustrations, as approved. Final brand/mascot/marketing assets remain separate release work.
 - WebKit, Firefox, native iOS/Android hardware, real browser UI zoom, and screen-reader output were not available/verified. Responsive emulation and effective zoom-width checks do not replace those checks.
 
-Fresh whole-branch code review is recorded after the implementation verification above. The work remains local; merge, push, and public deployment are separate actions.
+## Final whole-branch review
+
+A fresh read-only reviewer inspected the implementation diff, browser acceptance runner, full 186-group result, and Thai phone Contact screenshot. The reviewer independently reran 20 focused Node tests plus synchronization, bilingual content, and whitespace checks. All passed. Findings: **no Critical, Important, or Minor issues**; ready to merge for the approved scope. No publication blockers were suppressed or cleared by this review.
+
+The reviewer deferred these areas, which remain explicit scope/evidence limits:
+
+- Final product logo/marketing/mascot illustrations: excluded from this refresh, with the same 11 release issues retained. Cost: final artwork still needs owner approval before publication.
+- WebKit/Firefox, native iOS/Android, actual browser UI zoom, and screen-reader output: unavailable for this run. Cost: those environments remain unverified despite the passing Chromium/device-profile checks.
+- External-account ownership, local mail-client delivery, and social service availability: owner-provided destinations are preserved, and tests do not send messages. Cost: actual delivery/service behavior needs an owner smoke check; selectable/copyable email provides a fallback.
+
+The user-facing preview was also checked independently of the ephemeral test server: `/`, `/contact/`, and `/nmunjai/` each return HTTP 200 HTML at `http://127.0.0.1:4173/`. The work remains local on `codex/site-experience-refresh`; merge, push, and public deployment are separate actions. No minor findings were deferred.

@@ -12,7 +12,7 @@ A consistent bilingual MUNMUN website with a shorter header, a clearer community
 - "Lower the width" means **make the navigation bar shorter in height**. Its horizontal content width remains unchanged.
 - The footer community area includes **Instagram and TikTok only**. Use the requested three-column grid with two populated cells; do not put email or a fake third platform there.
 - Detailed email/social contact information moves from the old Home footer to Contact Us. The redesigned footer retains direct social shortcuts on every page, as separately requested.
-- Native execution remains the established preference. This request produces planning artifacts; it does not start implementation.
+- Native execution was the established preference and was subsequently authorized by the owner after reviewing these artifacts. The approved implementation is now complete.
 
 ## Main features and real implementation order
 
@@ -57,14 +57,16 @@ Add a 320px narrow boundary and checks on either side of layout transitions, in 
 - Existing mascot combinations, image failures, and pending-load cancellation still pass.
 - Static synchronization, Node tests, content checks, and applicable browser checks pass; expected pre-existing release blockers remain explicitly listed.
 
-## Scope and remaining review
+## Scope and implementation notes
 
-No required clarification is outstanding. Proposed details for review are the email-first contact layout, 64px/56px closed header targets, 1200px expanded-menu threshold, reuse of the current wordmark, and static synchronization as an authoring step. No phone/address/hours or third social account is assumed.
+No required clarification is outstanding. The approved email-first layout, 64px/56px header targets, 1200px expanded-menu threshold, current wordmark, and static synchronization are implemented. No phone/address/hours or third social account was invented.
 
 The current ten Home placeholder images and temporary mascot art remain separate release work. Availability of native devices and additional browser engines affects what can be verified during implementation, not the completeness of this plan.
 
-Read the [design](../specs/2026-10-22-site-experience-refresh-design.md) for exact copy/layout/device details and the [implementation plan](../plans/2026-10-22-site-experience-refresh.md) for files, interfaces, test cycles, commands, and commits. Review these artifacts before starting Native implementation.
+Read the [design](../specs/2026-10-22-site-experience-refresh-design.md) for exact copy/layout/device details and the [completed implementation plan](../plans/2026-10-22-site-experience-refresh.md) for files, interfaces, test cycles, commands, and commits.
 
 ## Implementation verification
 
 All four stages are implemented on `codex/site-experience-refresh`: 42 Node tests, 186 whole-site browser groups across 20 profiles, and 13 mascot browser groups pass. Content covers three pages / 132 matching English and Thai keys; shared HTML is synchronized. Existing artwork release blockers remain, and native-device/engine limits are explicitly documented. See [refresh QA](../../qa/2026-10-22-site-experience-refresh.md).
+
+Fresh whole-branch review found no Critical, Important, or Minor issues. The review independently reran 20 focused Node checks and the synchronization/content/whitespace checks. The local preview is available at `http://127.0.0.1:4173/contact/`; all three page routes return HTTP 200. Nothing has been pushed or published.
