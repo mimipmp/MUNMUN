@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-10-22-brand-assets-home-flow-design.md`
 
-**Status:** Approved by the owner on 22 October 2026; Native implementation of Tasks 1–4 complete, Task 5 verification/review in progress.
+**Status:** Approved by the owner and implemented natively on 22 October 2026. All five tasks complete; fresh independent review clean. See the linked QA record for evidence and release prerequisites.
 
 ## Global Constraints
 
@@ -122,8 +122,8 @@ Do not change contact destinations, mascot catalog/artwork, the preview server a
 
 **Interfaces:** Consume the completed static site and previous 20-profile browser matrix. Preserve `MUNMUN_PLAYWRIGHT_MODULE`, `MUNMUN_BROWSER`, and `MUNJAI_PLAYWRIGHT_MODULE` tooling interfaces; no product runtime dependencies. Keep existing mascot verification script intact unless a shared menu expectation actually needs updating.
 
-- [ ] **Step 1: Finish end-to-end cases** for four ordered Home group anchors from all three pages; all historical section fragments (especially `#coming-soon`); logo Home navigation; six matching header/footer links with no Coming Soon menu item; icon requests; no-script deep-page loads; TH font loading/fallback; locale persistence; Contact copy feedback; keyboard/Escape/resize focus and sticky-anchor clearance. Preserve tests for blocked storage, reduced motion, social destinations, and all mascot combinations. Set the browser script's output directory to `output/playwright/brand-assets-home-flow/`, preserving earlier QA artifacts. Capture after `document.fonts.ready`; include actual Thai combining-mark text in visual review.
-- [ ] **Step 2: Run automated checks** in PowerShell:
+- [x] **Step 1: Finish end-to-end cases** for four ordered Home group anchors from all three pages; all historical section fragments (especially `#coming-soon`); logo Home navigation; six matching header/footer links with no Coming Soon menu item; icon requests; no-script deep-page loads; TH font loading/fallback; locale persistence; Contact copy feedback; keyboard/Escape/resize focus and sticky-anchor clearance. Preserve tests for blocked storage, reduced motion, social destinations, and all mascot combinations. Set the browser script's output directory to `output/playwright/brand-assets-home-flow/`, preserving earlier QA artifacts. Capture after `document.fonts.ready`; include actual Thai combining-mark text in visual review.
+- [x] **Step 2: Run automated checks** in PowerShell:
 
 ```powershell
 node --test --test-isolation=none
@@ -139,9 +139,9 @@ git diff --check
 
 Expected: functional/unit/content/sync/browser checks pass. Run the full existing matrix, not only `--quick`: all three pages, EN/TH, existing named phone/tablet profiles and orientations, 320px, 767/768px, 1199/1200px, 1366/1440/1920px, and effective 200% reflow width. Release check continues to report exactly the known ten Home image placeholders plus draft mascot artwork, with no new missing assets/destinations/translations. Track font-hosting permission separately in the release checklist; it is not validated by that existing automated artwork check. Record actual totals rather than assuming the previous 42/186 totals stay unchanged.
 
-- [ ] **Step 3: Inspect screenshots and native-size assets,** recording logo fidelity, transparent corners, all Thai marks, header fit, Home sequence, and footer right alignment. Check logo/favicon/font availability from `/`, `/contact/`, and `/nmunjai/` with no new 404/decode errors. Save QA evidence under `output/playwright/brand-assets-home-flow/` and record which engine/devices were actually available; do not claim physical-device or screen-reader coverage from emulation.
-- [ ] **Step 4: Update documentation and run a fresh whole-branch review** according to the preserved Native workflow, then fix any actionable findings and rerun checks affected by the fix. Document source provenance, unmodified font files/notices, generation commands, six-menu/four-group design, all release prerequisites, and deployment payload (unchanged: three HTML destinations plus `assets/`).
-- [ ] **Step 5: Commit** as `test: verify brand assets and reordered Home experience`. Leave a working local preview and link the final QA/implementation report; do not publish.
+- [x] **Step 3: Inspect screenshots and native-size assets,** recording logo fidelity, transparent corners, all Thai marks, header fit, Home sequence, and footer right alignment. Check logo/favicon/font availability from `/`, `/contact/`, and `/nmunjai/` with no new 404/decode errors. Save QA evidence under `output/playwright/brand-assets-home-flow/` and record which engine/devices were actually available; do not claim physical-device or screen-reader coverage from emulation.
+- [x] **Step 4: Update documentation and run a fresh whole-branch review** according to the preserved Native workflow, then fix any actionable findings and rerun checks affected by the fix. Document source provenance, unmodified font files/notices, generation commands, six-menu/four-group design, all release prerequisites, and deployment payload (unchanged: three HTML destinations plus `assets/`).
+- [x] **Step 5: Commit** as `test: verify brand assets and reordered Home experience`. Leave a working local preview and link the final QA/implementation report; do not publish.
 
 ## Self-review and handoff
 
@@ -150,3 +150,9 @@ Expected: functional/unit/content/sync/browser checks pass. Run the full existin
 - Asset sizes, font-face mapping, menu interfaces, and footer alignment are specified consistently between this plan and the design.
 - Five review-focus failure modes each have a concrete owning check above. Asset export and geometry use integration/visual checks; avoid isolated tests that merely restate CSS values.
 - No unresolved requirement blocks drafting. The owner approved grouping, logo sizing, and footer cap; font public-hosting permission is a release prerequisite. No product files were changed during planning; implementation began only after approval.
+
+## Completed implementation evidence
+
+49 Node tests, 226 full whole-site Edge checks across 20 profiles, and 13 mascot groups pass. All three pages / 133 EN-TH keys and shared-markup synchronization pass; whole-range whitespace passes with original supplied-font archive whitespace preserved. Fresh final review found no actionable issues. See [QA](../../qa/2026-10-22-brand-assets-home-flow.md).
+
+Implementation refinements: CSS-only ChulaNarak size-adjust 130% after measured readability verification; scoped Git attributes protect original font/readme bytes; the active asset replacement guide now matches the installed branding. No source logo/font bytes modified. No runtime dependencies, push, merge or publication.

@@ -1,14 +1,14 @@
 # Brand Assets and Home Flow QA
 
 Date: 22 October 2026, Asia/Bangkok. Baseline `05d5362`; branch `codex/brand-assets-home-flow`.
-Status: implementation verified locally; final independent review pending.
+Status: Native implementation complete; independent review clean; committed locally, no publication.
 
 ## Implemented behavior
 
 - Exactly six matching links on all three pages: Home, Why MUNMUN, How It Works, Our Story, N'Munjai, Contact Us. The first four describe contiguous Home groups. Coming Soon is removed from header/footer menus only.
 - All eight original Home sections, ten image slots, narrative/copy/actions and old fragments retained. Benefits precede usage; section numbers corrected. Automated baseline comparison against `05d5362:index.html` guards content preservation.
 - Supplied PDF-compatible `munmun_logo.ai` converted into a cropped 1024px RGBA master plus 16/32px PNG favicons and 180px Apple touch icon. Source unchanged; original cream circle/colors preserved. Header/footer and decorative brand treatments use that PNG; ordinary product-name text remains text.
-- Complete supplied ChulaNarak Regular/Bold/Italic directory tree copied byte-for-byte, including all readmes. Original SHA-256 checks and `.gitattributes -text` protect the archive. CSS-only `size-adjust: 130%` corrects smaller design metrics; nominal 16px Thai sample initially measured 13px ink height versus Tahoma 16px. All three real faces load, with no synthetic faces. English/locale controls retain Montserrat.
+- Complete supplied ChulaNarak Regular/Bold/Italic directory tree copied byte-for-byte, including all readmes. Original SHA-256 checks and `.gitattributes -text -whitespace` protect the archive, including original vendor whitespace. CSS-only `size-adjust: 130%` corrects smaller design metrics; nominal 16px Thai sample initially measured 13px ink height versus Tahoma 16px. All three real faces load, with no synthetic faces. English/locale controls retain Montserrat.
 - Footer menu is capped at 24rem (384px), aligned with the inside right edge from 768px. Phone layout stacks with a left-aligned fluid two-column menu. Existing three-track/two-social community grid remains.
 
 ## Automated results
@@ -86,4 +86,15 @@ Additional verified implementation corrections: preservation test caught and pre
 
 ## Independent review and local handoff
 
-Fresh whole-branch review pending. Local preview and final clean branch status will be recorded after review. Nothing has been pushed, merged, or published.
+One fresh read-only whole-branch review covered `05d5362..66d224b`. No Critical, Important, or Minor findings. The reviewer independently ran the Node suite (48 passed; the HTTP test hit sandbox EACCES), then reran the three focused HTTP tests with permitted loopback access, all passing. Synchronization, 133-key bilingual validation, and whole-range whitespace checks passed. The reviewer inspected the 226-pass full browser result and selected phone/tablet/desktop/font-fallback/logo images without repeating the full matrix. A subsequent documentation-only commit updates the existing active asset guide; no runtime changes followed the reviewed code.
+
+The review's four declined areas were explicitly accepted as documented limits: native-device/engine/zoom/screen-reader behavior, font hosting permission, final marketing/mascot art, and external destination ownership/availability/delivery. Each remains recorded in the release prerequisites above; none is claimed verified.
+
+Actual local preview: `http://127.0.0.1:4173/`, `/contact/`, and `/nmunjai/` all return HTTP 200 with supplied-logo markup. The preview server is left running. Work remains on `codex/brand-assets-home-flow`. Nothing has been pushed, merged, or published.
+
+### Final review rulings
+
+- Final: Ruling: Physical devices/native Safari/Firefox/actual zoom/screen reader remain unverified — Chromium evidence supports the local implementation and QA states the limits — costs unverified behavior in those environments.
+- Final: Ruling: Font public-hosting permission is not established — local integration is approved, public deployment remains outside this batch — costs a permission check before publication.
+- Final: Ruling: Final product/mascot artwork is not approved by this refresh — existing11artwork blockers are retained rather than hidden — costs separate final-art replacement/review before release.
+- Final: Ruling: External ownership/service availability/mail delivery remain owner checks — preserve supplied destinations and avoid unauthorized external messages — costs external-service behavior not being established by local QA.

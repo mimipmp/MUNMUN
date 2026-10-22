@@ -1,7 +1,7 @@
 # MUNMUN Brand Assets and Home Flow Planning Report
 
 **Date:** 22 October 2026, Asia/Bangkok
-**Status:** Approved and implemented natively on 22 October 2026; final verification/review in progress.
+**Status:** Approved and implemented natively on 22 October 2026; verification complete and independent review clean.
 
 ## Proposed result
 
@@ -64,3 +64,5 @@ Read the [design](../specs/2026-10-22-brand-assets-home-flow-design.md) for exac
 ## Implementation evidence
 
 See [brand assets/Home flow QA](../../qa/2026-10-22-brand-assets-home-flow.md) for actual automated results, screenshots, final review, and release prerequisites. Nothing has been pushed or published.
+
+Verified: **49 Node tests, 226 full browser checks across 20 profiles, 13 mascot groups**, plus three-page/133-key bilingual and synchronization checks. Final review found no actionable issues. Preview: `http://127.0.0.1:4173/`. Changes remain local on `codex/brand-assets-home-flow`; publication still requires the documented final artwork and font permission checks.
