@@ -78,8 +78,8 @@ The default browser is installed Microsoft Edge (Chromium). `MUNMUN_BROWSER=webk
 ## Edit copy and branding
 
 - `assets/js/content.js`: matching English/Thai keys. Add new keys in both dictionaries, including image alt text. Keep English text and metadata in `index.html` synchronized so the script-failure fallback remains current.
-- `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and Itim Thai font stacks, spacing, and maximum width.
-- `assets/fonts/`: locally served Montserrat/Itim files from the official Google Fonts repository, with their OFL licenses. No external font requests are needed. Preserve both licenses in the deployment payload.
+- `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and ChulaNarak Thai font stacks, spacing, and maximum width.
+- `assets/fonts/`: local Montserrat with its OFL notice, plus the complete supplied ChulaNarak folders and notices. No external font requests are needed; preserve the supplied font files and notices. See the brand asset record for the ChulaNarak public-hosting prerequisite.
 - `index.html`: section structure, anchor IDs, image slots, header and footer wordmarks.
 - [Asset replacement guide](docs/assets/freshher-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
 - [Full QA record](docs/qa/freshher-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-freshher-prelaunch-design.md) contains the draft bilingual copy.
@@ -103,3 +103,7 @@ Choose a static host and domain when ready. There is no deployment account, doma
 - [ ] Verify native 200% zoom, reduced-motion preference, JavaScript disabled, keyboard/screen-reader use, and iOS Safari / Android browser behavior.
 - [ ] Select host/domain and set approved canonical/share metadata and social preview image in `index.html`; verify on staging.
 - [ ] Authorize publication as a separate action.
+
+### Supplied product logo and Thai typeface
+
+See [brand asset provenance and notices](docs/assets/brand-assets.md). The PNG product badge, PNG browser/touch icons, and complete unmodified ChulaNarak Regular/Bold/Italic folders are local assets. Public-hosting permission for ChulaNarak remains a release prerequisite; this work prepares a local site and does not publish it. No logo/font conversion tools are needed for deployment.

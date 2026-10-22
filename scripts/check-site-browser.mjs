@@ -30,6 +30,62 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  for (const sitePage of pages) await check(`${sitePage.id} uses real ChulaNarak faces in Thai and Montserrat in English`, async () => {
+    await page.goto(base + sitePage.pathname);
+    await page.locator('#language-controls').waitFor({ state: 'visible' });
+    let outfit;
+    if (sitePage.id === 'munjai') {
+      await page.locator('#dress-up-form').waitFor({ state: 'visible' });
+      outfit = await page.locator('#dress-up-form input:checked').evaluateAll(inputs => inputs.map(input => input.value));
+    }
+    await page.locator('[data-language="th"]').click();
+    const faces = await page.evaluate(async () => {
+      await Promise.all(['16px ChulaNarak', '700 16px ChulaNarak', 'italic 16px ChulaNarak'].map(face => document.fonts.load(face, 'มั่นใจกับมันมัน')));
+      await document.fonts.ready;
+      return [...document.fonts].filter(face => face.family === 'ChulaNarak').map(face => ({ status: face.status, weight: face.weight, style: face.style }));
+    });
+    assert.deepEqual(faces.map(face => [face.weight, face.style, face.status]).sort(), [['400', 'italic', 'loaded'], ['400', 'normal', 'loaded'], ['700', 'normal', 'loaded']]);
+    assert.match(await page.locator('body').evaluate(el => getComputedStyle(el).fontFamily), /^ChulaNarak/);
+    const thaiInkHeight = await page.evaluate(() => {
+      const canvas = document.createElement('canvas').getContext('2d');
+      canvas.font = '16px ChulaNarak';
+      const metrics = canvas.measureText('มั่นใจกับมันมัน');
+      return metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+    });
+    assert.ok(thaiInkHeight >= 16, `Thai body-size glyphs too small: ${thaiInkHeight}px`);
+    await page.screenshot({ path: `${output}/${sitePage.id}-font-th.png`, fullPage: sitePage.id !== 'home', animations: 'disabled' });
+    for (const style of ['Regular', 'Bold', 'Italic']) {
+      const response = await context.request.get(`${base}/assets/fonts/chulanarak/ChulaNarak%20${style}/ChulaNarak%20${style}.ttf`);
+      assert.equal(response.status(), 200); assert.match(response.headers()['content-type'], /^font\/ttf/);
+    }
+    await page.locator('[data-language="en"]').click();
+    assert.match(await page.locator('body').evaluate(el => getComputedStyle(el).fontFamily), /^Montserrat/);
+    if (outfit) assert.deepEqual(await page.locator('#dress-up-form input:checked').evaluateAll(inputs => inputs.map(input => input.value)), outfit);
+  });
+  await check('missing Thai fonts retain readable fallback, navigation and contact actions', async () => {
+    const fallback = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    try {
+      await fallback.route('**/assets/fonts/chulanarak/**', route => route.abort());
+      const fallbackPage = await fallback.newPage();
+      for (const sitePage of pages) {
+        await fallbackPage.goto(base + sitePage.pathname);
+        await fallbackPage.locator('#language-controls').waitFor({ state: 'visible' });
+        await fallbackPage.locator('[data-language="th"]').click();
+        await fallbackPage.evaluate(() => document.fonts.ready);
+        assert.equal(await fallbackPage.evaluate(() => document.fonts.check('16px ChulaNarak', 'มั่นใจกับมันมัน')), false);
+        assert.equal(await fallbackPage.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+        assert.ok((await fallbackPage.locator('h1').innerText()).length > 0);
+        if (sitePage.id === 'contact') {
+          assert.match(await fallbackPage.locator('[data-external="contact"]').getAttribute('href'), /^mailto:/);
+          assert.equal(await fallbackPage.locator('#copy-contact-email').isVisible(), true);
+        }
+        await fallbackPage.locator('#menu-toggle').click();
+        await fallbackPage.locator('#primary-navigation a[href="/#our-story"]').click();
+        await fallbackPage.waitForURL(`${base}/#our-story`);
+      }
+      await fallbackPage.screenshot({ path: `${output}/home-missing-thai-font.png`, animations: 'disabled' });
+    } finally { await fallback.close(); }
+  });
   await check('supplied branding and browser icons work from every route', async () => {
     for (const sitePage of pages) {
       await page.goto(base + sitePage.pathname);
@@ -270,6 +326,7 @@ try {
       await profilePage.evaluate(() => document.fonts.ready);
       for (const language of ['en', 'th']) {
         await profilePage.locator(`[data-language="${language}"]`).click();
+        await profilePage.evaluate(() => document.fonts.ready);
         await check(`${profile.name} ${sitePage.id} ${language} layout`, async () => {
           const width = profile.options.viewport.width;
           assert.equal(await profilePage.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'horizontal page overflow');
