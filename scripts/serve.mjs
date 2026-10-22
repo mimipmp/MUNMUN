@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
+import { sitePages } from '../assets/js/site-structure.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const types = {
@@ -14,8 +15,10 @@ export function resolvePreviewPath(pathname) {
   try {
     const decoded = decodeURIComponent(pathname);
     if (/[\\\0]/.test(decoded) || decoded.split('/').some(part => part === '..' || part === '.')) return null;
-    if (decoded === '/' || decoded === '/index.html') return 'index.html';
-    if (['/nmunjai', '/nmunjai/', '/nmunjai/index.html'].includes(decoded)) return 'nmunjai/index.html';
+    for (const page of sitePages) {
+      const aliases = page.pathname === '/' ? ['/', '/index.html'] : [page.pathname, page.pathname.slice(0, -1), `${page.pathname}index.html`];
+      if (aliases.includes(decoded)) return page.file;
+    }
     if (!decoded.startsWith('/assets/')) return null;
     const relative = decoded.slice(1);
     return resolve(root, relative).startsWith(resolve(root, 'assets') + sep) ? relative : null;

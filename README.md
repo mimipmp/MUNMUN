@@ -1,6 +1,6 @@
 # MUNMUN pre-launch website
 
-A static eight-section landing page and an N'Munjai dress-up page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+A static eight-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
 Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final images/logo, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
 
@@ -16,6 +16,7 @@ Open `http://127.0.0.1:4173/`. Keep the terminal running; Ctrl+C stops it. Use H
 
 ```powershell
 node --test --test-isolation=none
+node scripts/sync-site-chrome.mjs --check
 node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
@@ -28,13 +29,13 @@ Choose `N'Munjai` in either page's navigation or open `http://127.0.0.1:4173/nmu
 
 The original root-level `nongmunjai.png` is preserved and copied into deployed assets as the draft reference. The game uses a generated transparent body base and aligned SVG prototype overlays. See [mascot artwork handoff](docs/assets/nmunjai-assets.md) for catalog paths, the 794×776 logical canvas, layer order, and replacing the temporary art with final PNGs. The game needs no account, backend, build step, or runtime dependencies. Without JavaScript, visitors can still view the supplied draft illustration.
 
-Both pages are included in content checks. Release checks also inspect all catalog assets, including dynamically loaded layers. Keep the catalog's `artworkStatus` as `draft` until final art is approved. See [N'Munjai QA](docs/qa/2026-10-16-nmunjai-dress-up.md) for browser coverage and remaining device checks.
+All three pages are included in content checks. Release checks also inspect all catalog assets, including dynamically loaded layers. Keep the catalog's `artworkStatus` as `draft` until final art is approved. See [N'Munjai QA](docs/qa/2026-10-16-nmunjai-dress-up.md) for browser coverage and remaining device checks.
 
 Optional browser regression checks run with `node scripts/check-nmunjai-browser.mjs` using Playwright and installed Microsoft Edge. If Playwright is provided by an external tool bundle, set `MUNJAI_PLAYWRIGHT_MODULE` to its module directory; the QA document includes this machine's command. These tools are for development only and are excluded from the static deployment payload.
 
 ## Add destinations
 
-Edit `assets/js/site-config.js` and replace each `null` with the supplied string:
+Edit `assets/js/site-config.js` to maintain the supplied destinations:
 
 | Field | Required value |
 |---|---|
@@ -43,7 +44,36 @@ Edit `assets/js/site-config.js` and replace each `null` with the supplied string
 | `instagramUrl` | Supplied MUNMUN Instagram URL, including the owner's query string |
 | `tiktokUrl` | Supplied `sheeo55` TikTok URL, including the owner's query string |
 
-Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
+Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. After editing, run `node scripts/sync-site-chrome.mjs` so saved HTML also has the latest contact details and links without JavaScript, then run its `--check` mode and the other checks. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
+
+## Contact Us and shared page layout
+
+Open `/contact/` or choose Contact Us, the last item in every header/footer. The preview also serves `/contact` and `/contact/index.html`. Email is the primary inquiry action; the visible address can be selected manually or copied with Copy email. The copy button appears after its handler initializes; failed clipboard access gives manual-copy guidance. Social cards link directly to the configured Instagram/TikTok profiles. There is no local message form or submission backend.
+
+The shared footer has the MUNMUN wordmark, community label, and a three-column grid with only Instagram/TikTok cells on the left, plus the complete two-column menu on the right. It stacks on phones. The header uses 64px desktop / 56px compact minimum content heights, keeps 44px controls, and switches to expanded navigation at 75rem. Home uses “Munjai with MUNMUN” / “มั่นใจกับมันมัน”.
+
+- `assets/js/site-structure.js`: shared page registry, ordered navigation, validated contact-channel descriptors.
+- `assets/js/site-config.js`: actual external destinations; never duplicate them in new page logic.
+- `scripts/lib/site-chrome.mjs`, `scripts/lib/contact-markup.mjs`: semantic English fallback renderers with translation hooks.
+- `scripts/sync-site-chrome.mjs`: synchronizes marked header/footer/contact-card regions in the saved page files. Edit the renderers or shared definitions, then run this command; hand edits inside generated regions are overwritten.
+- `assets/icons/`: local platform/envelope SVGs; [icon source record](docs/assets/social-icons.md).
+
+```powershell
+node scripts/sync-site-chrome.mjs
+node scripts/sync-site-chrome.mjs --check
+```
+
+This is an authoring tool, not a deployment build or runtime dependency. The read-only check fails for stale content or missing/duplicate region markers. All pages contain their shared layout, links, and readable English content without JavaScript. Current-page metadata and EN/TH controls remain page-specific.
+
+Optional whole-site browser QA:
+
+```powershell
+# Use a bundled Playwright module if it is not on ordinary Node resolution paths.
+$env:MUNMUN_PLAYWRIGHT_MODULE = 'C:\Users\prima\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\node_modules\playwright'
+node scripts/check-site-browser.mjs
+```
+
+The default browser is installed Microsoft Edge (Chromium). `MUNMUN_BROWSER=webkit` or `firefox` selects those engines when installed. Named device profiles emulate viewport/touch inputs; they are not native-device certification. Screenshots and results go under ignored `output/playwright/site-experience-refresh/`. See [refresh QA](docs/qa/2026-10-22-site-experience-refresh.md) for the actual verification matrix and limits.
 
 ## Edit copy and branding
 
@@ -59,7 +89,7 @@ The site uses one URL with a client-side language switch. English is the initial
 
 ## Static hosting handoff
 
-The deployment payload is **`index.html`, the entire `nmunjai/` directory, and the entire `assets/` directory**, preserving paths. Host at the domain root: the mascot page uses root-relative asset and navigation URLs. No Node runtime is needed on the host. Exclude the root reference `nongmunjai.png`, `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. The canonical mascot URL `/nmunjai/` uses its directory `index.html`; slashless handling follows the host's normal directory behavior. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
+The deployment payload is **`index.html`, the entire `nmunjai/` and `contact/` directories, and the entire `assets/` directory**, preserving paths. Host at the domain root: pages use root-relative asset and navigation URLs. No Node runtime is needed on the host. Exclude the root reference `nongmunjai.png`, `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. Canonical `/nmunjai/` and `/contact/` use their directory `index.html`; slashless handling follows the host's normal directory behavior. Keep local font/icon licenses in the payload and run the synchronization check before copying it. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
 
 Choose a static host and domain when ready. There is no deployment account, domain, or publication configured. On staging, verify the root page, every local asset, anchors, language persistence, and each actual external destination. Avoid long-lived caching of HTML/configuration during pre-launch updates; version changed asset filenames if the host caches them aggressively.
 

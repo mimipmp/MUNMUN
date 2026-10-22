@@ -23,6 +23,11 @@ test('direct HTTP loads work for both pages and every mascot asset type', async 
       assert.match(response.headers.get('content-type'), /text\/html/);
       assert.match(await response.text(), /Meet N'Munjai/);
     }
+    for (const path of ['/contact', '/contact/', '/contact/index.html']) {
+      const response = await fetch(base + path);
+      assert.equal(response.status, 200, path);
+      assert.match(await response.text(), /Contact Us/);
+    }
     for (const [path, type] of [['/', 'text/html'], ['/assets/css/nmunjai.css', 'text/css'], ['/assets/js/nmunjai/main.js', 'text/javascript'], ['/assets/images/nmunjai/draft-reference.png', 'image/png'], ['/assets/images/nmunjai/hair/bob-front.svg', 'image/svg+xml']]) {
       const response = await fetch(base + path);
       assert.equal(response.status, 200, path);
@@ -38,5 +43,6 @@ test('direct HTTP loads work for both pages and every mascot asset type', async 
 
 test('homepage navigation exposes a single mascot destination', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal((html.match(/href="\/nmunjai\/"/g) || []).length, 1);
+  const navigation = html.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/)?.[0];
+  assert.equal((navigation.match(/href="\/nmunjai\/"/g) || []).length, 1);
 });

@@ -14,27 +14,30 @@
 </head>
 <body class="munjai-page">
   <a class="skip-link" href="#main-content"><span data-i18n="a11y.skip">Skip to content</span></a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="wordmark" href="/">MUNMUN<span aria-hidden="true" class="wordmark-dot">.</span></a>
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-i18n-aria-label="a11y.menuOpen" hidden><span></span><span></span></button>
-      <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation" data-i18n-aria-label="a11y.primaryNavigation">
-        <a href="/#home"><span data-i18n="nav.home">Home</span></a>
-        <a href="/#why-freshher"><span data-i18n="nav.why">Why MUNMUN</span></a>
-        <a href="/#how-it-works"><span data-i18n="nav.how">How It Works</span></a>
-        <a href="/#our-story"><span data-i18n="nav.story">Our Story</span></a>
-        <a href="/#coming-soon"><span data-i18n="nav.soon">Coming Soon</span></a>
-        <a href="/nmunjai/" aria-current="page"><span data-i18n="nav.munjai">N'Munjai</span></a>
-      </nav>
-      <div class="header-controls">
-        <div id="language-controls" class="language-controls" role="group" aria-label="Website language" data-i18n-aria-label="a11y.languageGroup" hidden>
-          <button type="button" data-language="en" aria-pressed="true" aria-label="Read in English" data-i18n-aria-label="a11y.english">EN</button>
-          <span aria-hidden="true" class="language-divider">/</span>
-          <button type="button" data-language="th" aria-pressed="false" aria-label="Read in Thai" data-i18n-aria-label="a11y.thai">TH</button>
-        </div>
+  <!-- site-header:start -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label="MUNMUN">MUNMUN<span aria-hidden="true" class="wordmark-dot">.</span></a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-i18n-aria-label="a11y.menuOpen" hidden><span></span><span></span></button>
+    <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation" data-i18n-aria-label="a11y.primaryNavigation">
+<a href="/#home"><span data-i18n="nav.home">Home</span></a>
+<a href="/#why-freshher"><span data-i18n="nav.why">Why MUNMUN</span></a>
+<a href="/#how-it-works"><span data-i18n="nav.how">How It Works</span></a>
+<a href="/#our-story"><span data-i18n="nav.story">Our Story</span></a>
+<a href="/#coming-soon"><span data-i18n="nav.soon">Coming Soon</span></a>
+<a href="/nmunjai/" aria-current="page"><span data-i18n="nav.munjai">N&#39;Munjai</span></a>
+<a href="/contact/"><span data-i18n="nav.contact">Contact Us</span></a>
+    </nav>
+    <div class="header-controls">
+      <div id="language-controls" class="language-controls" role="group" aria-label="Website language" data-i18n-aria-label="a11y.languageGroup" hidden>
+        <button type="button" data-language="en" aria-pressed="true" aria-label="Read in English" data-i18n-aria-label="a11y.english">EN</button>
+        <span aria-hidden="true" class="language-divider">/</span>
+        <button type="button" data-language="th" aria-pressed="false" aria-label="Read in Thai" data-i18n-aria-label="a11y.thai">TH</button>
       </div>
     </div>
-  </header>
+  </div>
+</header>
+<!-- site-header:end -->
   <main id="main-content" tabindex="-1" class="container munjai-main">
     <section class="munjai-intro" aria-labelledby="munjai-title">
       <div>
@@ -69,7 +72,39 @@
       </div>
     </section>
     <aside class="draft-note"><span aria-hidden="true">✳</span><p data-i18n="munjai.draft">A little work in progress. This is our draft mascot; her final look is on the way.</p><img src="/assets/images/nmunjai/draft-reference.png" alt="" width="60" height="59" loading="lazy"></aside>
-    <footer class="munjai-footer"><a href="/" class="text-link"><span aria-hidden="true">←</span> <span data-i18n="munjai.back">Back to MUNMUN</span></a><span class="mini-wordmark" aria-hidden="true">MUNMUN / N'MUNJAI</span></footer>
+    <div class="munjai-footer"><a href="/" class="text-link"><span aria-hidden="true">←</span> <span data-i18n="munjai.back">Back to MUNMUN</span></a><span class="mini-wordmark" aria-hidden="true">MUNMUN / N'MUNJAI</span></div>
   </main>
+  <!-- site-footer:start -->
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a class="wordmark" href="/" aria-label="MUNMUN">MUNMUN<span aria-hidden="true" class="wordmark-dot">.</span></a>
+      <p class="footer-community" data-i18n="footer.community">JOIN OUR COMMUNITY</p>
+      <div class="footer-social-links"><div class="social-cell" data-channel="instagram">
+  <a class="social-link" data-external="instagram" href="https://www.instagram.com/munmun.girls?obrf=eXlpcmgzZGFlMTdu" target="_blank" rel="noopener noreferrer">
+    <img src="/assets/icons/instagram.svg" alt="" aria-hidden="true" width="24" height="24"><span data-i18n="footer.instagram">Instagram</span><span class="visually-hidden" data-i18n="a11y.opensNewTab">opens in a new tab</span>
+  </a>
+  <small data-channel-unavailable data-i18n="contact.unavailable" hidden>This channel is currently unavailable.</small>
+</div>
+<div class="social-cell" data-channel="tiktok">
+  <a class="social-link" data-external="tiktok" href="https://www.tiktok.com/@sheeo55?_r=1&amp;_t=ZS-9AUPJU3EV9U" target="_blank" rel="noopener noreferrer">
+    <img src="/assets/icons/tiktok.svg" alt="" aria-hidden="true" width="24" height="24"><span data-i18n="footer.tiktok">TikTok</span><span class="visually-hidden" data-i18n="a11y.opensNewTab">opens in a new tab</span>
+  </a>
+  <small data-channel-unavailable data-i18n="contact.unavailable" hidden>This channel is currently unavailable.</small>
+</div></div>
+    </div>
+    <nav class="footer-navigation" aria-label="Footer navigation" data-i18n-aria-label="a11y.footerNavigation">
+<a href="/#home"><span data-i18n="nav.home">Home</span></a>
+<a href="/#why-freshher"><span data-i18n="nav.why">Why MUNMUN</span></a>
+<a href="/#how-it-works"><span data-i18n="nav.how">How It Works</span></a>
+<a href="/#our-story"><span data-i18n="nav.story">Our Story</span></a>
+<a href="/#coming-soon"><span data-i18n="nav.soon">Coming Soon</span></a>
+<a href="/nmunjai/" aria-current="page"><span data-i18n="nav.munjai">N&#39;Munjai</span></a>
+<a href="/contact/"><span data-i18n="nav.contact">Contact Us</span></a>
+    </nav>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 MUNMUN</span><span data-i18n="footer.status">Prototype in development.</span></div>
+</footer>
+<!-- site-footer:end -->
 </body>
 </html>

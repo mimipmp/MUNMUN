@@ -17,13 +17,17 @@ export function isContactEmail(value) {
     && domain.includes('.') && domain.split('.').every(label => /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(label));
 }
 
-export function initExternalLinks(root, config) {
-  const destinations = {
+export function resolveDestinations(config) {
+  return {
     waitlist: isHttpsUrl(config.waitlistUrl) ? config.waitlistUrl : null,
     contact: isContactEmail(config.contactEmail) ? `mailto:${encodeURIComponent(config.contactEmail)}` : null,
     instagram: isHttpsUrl(config.instagramUrl) ? config.instagramUrl : null,
     tiktok: isHttpsUrl(config.tiktokUrl) ? config.tiktokUrl : null,
   };
+}
+
+export function initExternalLinks(root, config) {
+  const destinations = resolveDestinations(config);
   root.querySelectorAll('[data-external]').forEach(link => {
     const destination = destinations[link.dataset.external];
     link.classList.toggle('is-unavailable', !destination);
@@ -33,6 +37,9 @@ export function initExternalLinks(root, config) {
       if (link.dataset.external !== 'contact') {
         link.setAttribute('target', '_blank');
         link.setAttribute('rel', 'noopener noreferrer');
+      } else {
+        link.removeAttribute('target');
+        link.removeAttribute('rel');
       }
     } else {
       for (const attribute of ['href', 'target', 'rel']) link.removeAttribute(attribute);
@@ -40,6 +47,8 @@ export function initExternalLinks(root, config) {
     }
     const footerNotice = link.closest('.footer-link-slot')?.querySelector('small');
     if (footerNotice) footerNotice.hidden = Boolean(destination);
+    const channelNotice = link.closest('[data-channel]')?.querySelector('[data-channel-unavailable]');
+    if (channelNotice) channelNotice.hidden = Boolean(destination);
   });
   const updateNotices = () => {
     const key = destinations.waitlist ? 'soon.external' : 'soon.unavailable';

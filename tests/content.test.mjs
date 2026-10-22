@@ -2,6 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+test('Contact Us fallback and page-specific metadata have complete matching translations', async () => {
+  const { translations } = await import('../assets/js/content.js');
+  const { validateContent } = await import('../scripts/check-content.mjs');
+  const html = await readFile(new URL('../contact/index.html', import.meta.url), 'utf8');
+  const metadata = { titleKey: 'contact.meta.title', descriptionKey: 'contact.meta.description' };
+  assert.deepEqual(validateContent(html, translations, metadata), []);
+  const missing = { en: { ...translations.en }, th: { ...translations.th } };
+  delete missing.en['contact.meta.title']; delete missing.th['contact.meta.title'];
+  assert.ok(validateContent(html, missing, metadata).includes('en: missing translation contact.meta.title'));
+  assert.ok(validateContent(html, missing, metadata).includes('th: missing translation contact.meta.title'));
+});
+
+test('Home uses the owner-approved bilingual Munjai headline and matching tab titles', async () => {
+  const { translations } = await import('../assets/js/content.js');
+  assert.equal(translations.en['hero.title'], 'Munjai with MUNMUN');
+  assert.equal(translations.th['hero.title'], 'มั่นใจกับมันมัน');
+  assert.equal(translations.en['meta.title'], 'Munjai with MUNMUN');
+  assert.equal(translations.th['meta.title'], 'มั่นใจกับมันมัน | MUNMUN');
+});
+
 test('mascot content validation detects missing Thai dynamic outfit labels', async () => {
   const { translations } = await import('../assets/js/content.js');
   const { validateContent } = await import('../scripts/check-content.mjs');

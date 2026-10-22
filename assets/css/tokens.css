@@ -3,6 +3,13 @@
   --color-mint: #92b7a1;
   --color-pink: #f490b1;
   --color-ink: #294337;
+  --color-surface-mint: var(--color-cream);
+  --color-surface-pink: var(--color-cream);
+  --color-rule: rgb(41 67 55 / 16%);
+  --color-rule-strong: rgb(41 67 55 / 35%);
+  --header-height-wide: 4rem;
+  --header-height-compact: 3.5rem;
+  --header-height: var(--header-height-compact);
   --font-english: "Montserrat", system-ui, "Segoe UI", sans-serif;
   --font-thai: "Itim", Tahoma, sans-serif;
   --font-body: var(--font-english);
@@ -16,3 +23,10 @@
   --space-8: 6rem;
   --content-width: 72rem;
 }
+@supports (background: color-mix(in srgb, white, black)) {
+  :root {
+    --color-surface-mint: color-mix(in srgb, var(--color-mint) 25%, var(--color-cream));
+    --color-surface-pink: color-mix(in srgb, var(--color-pink) 20%, var(--color-cream));
+  }
+}
+@media (min-width: 75rem) { :root { --header-height: var(--header-height-wide); } }

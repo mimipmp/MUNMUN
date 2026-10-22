@@ -6,6 +6,8 @@ import { siteConfig } from '../assets/js/site-config.js';
 import { translations } from '../assets/js/content.js';
 import { validateContent } from './check-content.mjs';
 import { wardrobe } from '../assets/js/nmunjai/catalog.js';
+import { sitePages, getContactChannels } from '../assets/js/site-structure.js';
+import { syncSiteChrome } from './sync-site-chrome.mjs';
 
 export const requiredSlots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step-go', 'moment-commute', 'moment-classes', 'moment-presentation', 'moment-friends', 'story-team'];
 const attribute = (markup, name) => markup.match(new RegExp(`(?:^|\\s)${name}=["']([^"']*)["']`, 'i'))?.[1];
@@ -50,16 +52,19 @@ export function collectWardrobeReleaseIssues(catalog) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const mascotHtml = await readFile(new URL('../nmunjai/index.html', import.meta.url), 'utf8');
   const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe)];
+  const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  issues.push(...(await syncSiteChrome({ projectRoot, check: true })).errors);
   const sources = new Set([wardrobe.referenceSrc, wardrobe.baseSrc]);
-  for (const [name, markup] of [['index.html', html], ['nmunjai/index.html', mascotHtml]]) {
-    issues.push(...validateContent(markup, translations).map(issue => `${name}: ${issue}`));
+  for (const page of sitePages) {
+    const markup = await readFile(new URL(`../${page.file}`, import.meta.url), 'utf8');
+    issues.push(...validateContent(markup, translations, page).map(issue => `${page.file}: ${issue}`));
     for (const image of markup.matchAll(/<img\b([^>]*)>/gi)) {
       const source = attribute(image[1], 'src');
       if (source) sources.add(source);
     }
   }
+  for (const channel of getContactChannels(siteConfig)) sources.add(channel.iconSrc);
   for (const category of ['hair', 'shirt', 'accessory']) {
     for (const item of wardrobe[category]) {
       if (item.thumbnailSrc) sources.add(item.thumbnailSrc);
