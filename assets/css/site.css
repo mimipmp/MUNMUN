@@ -138,7 +138,7 @@ blockquote { border-left: 2px solid var(--color-ink); padding-left: 1.25rem; fon
 .social-link:hover { background: var(--color-surface-mint); }
 .social-link img { width: 24px; height: 24px; }
 .social-cell small { font-size: .65rem; overflow-wrap: anywhere; }
-.footer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem; align-content: start; font-size: .8rem; }
+.footer-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem; align-content: start; font-size: .8rem; width: min(100%, 24rem); justify-self: start; }
 .footer-navigation a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer-navigation a[href]:hover { text-decoration: underline; text-underline-offset: .3rem; }
 .footer-link-slot { display: flex; flex-direction: column; }
@@ -159,7 +159,8 @@ html[lang="th"] h1 { max-width: 13ch; font-size: clamp(2.8rem, 5.4vw, 4.8rem); }
   .steps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reasons-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5rem); }
+  .footer-main { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: clamp(2rem, 6vw, 5rem); }
+  .footer-navigation { width: 100%; max-width: 24rem; justify-self: end; }
 }
 @media (min-width: 64rem) {
   .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 3rem; }

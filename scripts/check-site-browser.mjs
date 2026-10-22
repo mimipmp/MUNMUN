@@ -161,6 +161,40 @@ try {
   for (const sitePage of pages) {
     await page.goto(base + sitePage.pathname);
     await page.locator('#language-controls').waitFor({ state: 'visible' });
+    for (const language of ['en', 'th']) {
+      await page.locator(`[data-language="${language}"]`).click();
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 390, 768, 1024, 1440]) await check(`${sitePage.id} ${language} compact footer block ${width}`, async () => {
+        await page.setViewportSize({ width, height: 900 });
+        const geometry = await page.locator('.footer-main').evaluate(el => {
+          const main = el.getBoundingClientRect(), css = getComputedStyle(el);
+          const menu = el.querySelector('.footer-navigation').getBoundingClientRect();
+          const brand = el.querySelector('.footer-brand').getBoundingClientRect();
+          const links = [...el.querySelectorAll('.footer-navigation a')].map(link => {
+            const rect = link.getBoundingClientRect();
+            return { x: rect.x, y: rect.y, width: rect.width, height: rect.height, clipped: link.scrollWidth > link.clientWidth + 1 };
+          });
+          return { menu: { x: menu.x, right: menu.right, width: menu.width, top: menu.top }, brand: { right: brand.right, bottom: brand.bottom },
+            insideLeft: main.left + parseFloat(css.paddingLeft), insideRight: main.right - parseFloat(css.paddingRight), links,
+            overflow: document.documentElement.scrollWidth > innerWidth };
+        });
+        assert.equal(geometry.overflow, false);
+        assert.ok(geometry.menu.width <= 384.1, `menu too wide: ${geometry.menu.width}px`);
+        if (width >= 768) {
+          assert.ok(Math.abs(geometry.menu.right - geometry.insideRight) <= 1, 'menu is not aligned with inside right edge');
+          assert.ok(geometry.brand.right < geometry.menu.x, 'footer sections overlap');
+        } else {
+          assert.ok(Math.abs(geometry.menu.x - geometry.insideLeft) <= 1, 'stacked menu is not left-aligned');
+          assert.ok(geometry.menu.top >= geometry.brand.bottom, 'stacked sections overlap');
+        }
+        for (const link of geometry.links) {
+          assert.ok(link.width >= 43.9 && link.height >= 43.9, 'small footer link');
+          assert.equal(link.clipped, false, 'clipped footer label');
+        }
+        assert.ok(geometry.links[0].x < geometry.links[1].x && Math.abs(geometry.links[0].y - geometry.links[1].y) < 1);
+        assert.ok(geometry.links[2].y > geometry.links[0].y && geometry.links[4].y > geometry.links[2].y);
+      });
+    }
     await check(`${sitePage.id} synchronized footer menus and social-only links`, async () => {
       const hrefs = selector => page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
       assert.deepEqual(await hrefs('.footer-navigation a'), await hrefs('#primary-navigation a'));
