@@ -1,8 +1,8 @@
 # MUNMUN Brand Assets and Home Flow Design
 
-**Date:** 22 October 2026, Asia/Bangkok  
-**Status:** Approved by the owner on 22 October 2026; implemented natively, final verification/review in progress.  
-**Baseline:** `05d5362`, `codex/site-experience-refresh`; the previous refresh is complete.  
+**Date:** 22 October 2026, Asia/Bangkok
+**Status:** Approved by the owner on 22 October 2026; implemented natively, final verification/review in progress.
+**Baseline:** `05d5362`, `codex/site-experience-refresh`; the previous refresh is complete.
 **Scope:** The existing three-page static website: Home, N'Munjai, and Contact Us.
 
 ## Intent and confirmed decisions

@@ -1,6 +1,6 @@
 # MUNMUN Brand Assets and Home Flow Planning Report
 
-**Date:** 22 October 2026, Asia/Bangkok  
+**Date:** 22 October 2026, Asia/Bangkok
 **Status:** Approved and implemented natively on 22 October 2026; final verification/review in progress.
 
 ## Proposed result
