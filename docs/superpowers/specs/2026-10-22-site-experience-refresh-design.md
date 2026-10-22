@@ -1,7 +1,7 @@
 # MUNMUN Site Experience Refresh Design
 
 **Date:** 22 October 2026, Asia/Bangkok
-**Status:** Proposed design for review. This request authorizes planning; implementation has not started.
+**Status:** Approved by the owner and implemented natively on 22 October 2026; verification evidence and remaining native-device limits are in `docs/qa/2026-10-22-site-experience-refresh.md`.
 **Scope:** One coordinated website refresh covering Home, N'Munjai, and a new Contact Us page. These changes share the same navigation, footer, contact destinations, and responsive rules, so they belong in one implementation plan.
 
 ## Intent and confirmed decisions

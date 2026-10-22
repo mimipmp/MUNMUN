@@ -30,14 +30,18 @@ test('check mode detects drift without writing, write mode preserves main conten
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
-test('missing or duplicate generated markers prevent every write', async () => {
+test('missing, duplicate, or nested generated markers prevent every write', async () => {
   const { syncSiteChrome } = await import('../scripts/sync-site-chrome.mjs');
   const root = await fixture();
   try {
     const file = join(root, 'index.html');
     const other = join(root, 'nmunjai/index.html');
     const before = await readFile(other, 'utf8');
-    for (const invalid of ['<main>NO MARKERS</main>', '<!-- site-header:start --><!-- site-header:start --><!-- site-header:end --><!-- site-footer:start --><!-- site-footer:end -->']) {
+    for (const invalid of [
+      '<main>NO MARKERS</main>',
+      '<!-- site-header:start --><!-- site-header:start --><!-- site-header:end --><!-- site-footer:start --><!-- site-footer:end -->',
+      '<!-- site-footer:start --><main>KEEP MAIN</main><!-- site-header:start -->old header<!-- site-header:end --><!-- site-footer:end -->',
+    ]) {
       await writeFile(file, invalid);
       const result = await syncSiteChrome({ projectRoot: root, check: false });
       assert.ok(result.errors.length > 0);

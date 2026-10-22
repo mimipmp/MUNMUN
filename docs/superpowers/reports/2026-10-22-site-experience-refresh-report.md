@@ -1,7 +1,7 @@
 # MUNMUN Website Refresh Planning Report
 
 **Date:** 22 October 2026
-**Status:** Planning complete; proposed design and implementation sequence await review. No application code has been changed for this request.
+**Status:** Plan approved and Native implementation completed on 22 October 2026. This document preserves the feature grouping/order; verification is recorded below and in the linked QA record.
 
 ## Intended result
 
@@ -64,3 +64,7 @@ No required clarification is outstanding. Proposed details for review are the em
 The current ten Home placeholder images and temporary mascot art remain separate release work. Availability of native devices and additional browser engines affects what can be verified during implementation, not the completeness of this plan.
 
 Read the [design](../specs/2026-10-22-site-experience-refresh-design.md) for exact copy/layout/device details and the [implementation plan](../plans/2026-10-22-site-experience-refresh.md) for files, interfaces, test cycles, commands, and commits. Review these artifacts before starting Native implementation.
+
+## Implementation verification
+
+All four stages are implemented on `codex/site-experience-refresh`: 42 Node tests, 186 whole-site browser groups across 20 profiles, and 13 mascot browser groups pass. Content covers three pages / 132 matching English and Thai keys; shared HTML is synchronized. Existing artwork release blockers remain, and native-device/engine limits are explicitly documented. See [refresh QA](../../qa/2026-10-22-site-experience-refresh.md).

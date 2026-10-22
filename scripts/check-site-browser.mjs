@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
 import { sitePages as pages } from '../assets/js/site-structure.js';
 import { siteConfig } from '../assets/js/site-config.js';
@@ -17,6 +17,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 let browser;
 let passed = 0;
 const failures = [];
+const profileResults = [];
 async function check(name, action) {
   try { await action(); passed++; }
   catch (error) { failures.push({ name, message: error.message }); console.error(`FAIL ${name}: ${error.message}`); }
@@ -44,6 +45,9 @@ try {
           assert.equal(await page.locator('#menu-toggle').isVisible(), compact);
           const box = await page.locator('.site-header').boundingBox();
           assert.ok(box.height <= (compact ? 57 : 65), `header is ${box.height}px`);
+          const active = page.locator('#primary-navigation [aria-current="page"]');
+          assert.equal(await active.count(), 1);
+          assert.ok(await active.evaluate(el => Number(getComputedStyle(el).fontWeight) >= 600), 'current page is not visually distinguished');
           for (const control of await page.locator('.language-controls button, #menu-toggle, #primary-navigation a').all()) {
             if (await control.isVisible()) {
               const rect = await control.boundingBox();
@@ -175,6 +179,101 @@ try {
     assert.equal(await page.title(), 'ติดต่อเรา — MUNMUN');
     await page.goForward(); await page.waitForURL(base + '/#our-story');
   });
+  await check('denied language storage leaves all pages switchable', async () => {
+    const denied = await browser.newContext();
+    try {
+      await denied.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Denied'); } }));
+      const deniedPage = await denied.newPage();
+      for (const sitePage of pages) {
+        await deniedPage.goto(base + sitePage.pathname);
+        await deniedPage.locator('#language-controls').waitFor({ state: 'visible' });
+        assert.equal(await deniedPage.locator('html').getAttribute('lang'), 'en');
+        await deniedPage.locator('[data-language="th"]').click();
+        assert.equal(await deniedPage.locator('html').getAttribute('lang'), 'th');
+      }
+    } finally { await denied.close(); }
+  });
+  await check('keyboard focus is visible and reduced-motion anchors clear the shorter sticky header', async () => {
+    await page.goto(base + '/');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('#language-controls').waitFor({ state: 'visible' });
+    await page.keyboard.press('Tab'); await page.locator('#menu-toggle').focus();
+    assert.equal(await page.locator('#menu-toggle').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.locator('#menu-toggle').click();
+    await page.locator('#primary-navigation a[href="/#our-story"]').click();
+    await page.waitForFunction(() => {
+      const section = document.getElementById('our-story').getBoundingClientRect();
+      return section.top >= document.querySelector('.site-header').getBoundingClientRect().height && section.top < innerHeight;
+    });
+    assert.equal(await page.locator('.scroll-reveal').first().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  });
+
+  const named = ['iPhone SE (3rd gen)', 'iPhone 13', 'iPhone 15 Pro Max', 'Galaxy S24', 'Pixel 7', 'iPad Mini', 'iPad Pro 11', 'iPhone 13 landscape', 'iPad Mini landscape', 'iPad Pro 11 landscape'];
+  const profiles = named.map(name => {
+    assert.ok(playwright.devices[name], `Missing device profile: ${name}`);
+    const { defaultBrowserType, ...options } = playwright.devices[name];
+    return { name, options, referenceEngine: defaultBrowserType };
+  });
+  for (const [name, width, height] of [
+    ['Reflow 320', 320, 568], ['Boundary 767', 767, 900], ['Boundary 768', 768, 1024],
+    ['Tablet 1024', 1024, 768], ['Boundary 1199', 1199, 900], ['Boundary 1200', 1200, 900],
+    ['Desktop 1366', 1366, 768], ['Desktop 1440', 1440, 900], ['Desktop 1920', 1920, 1080],
+    ['Effective 200% desktop', 720, 450],
+  ]) profiles.push({ name, options: { viewport: { width, height } }, referenceEngine: engine });
+
+  for (const profile of process.argv.includes('--quick') ? [] : profiles) {
+    const profileContext = await browser.newContext(profile.options);
+    const profilePage = await profileContext.newPage();
+    const profileErrors = [];
+    profilePage.on('pageerror', error => profileErrors.push(error.message));
+    profilePage.on('response', response => { if (response.status() >= 400) profileErrors.push(`${response.status()} ${response.url()}`); });
+    for (const sitePage of pages) {
+      await profilePage.goto(base + sitePage.pathname);
+      await profilePage.locator('#language-controls').waitFor({ state: 'visible' });
+      await profilePage.evaluate(() => document.fonts.ready);
+      for (const language of ['en', 'th']) {
+        await profilePage.locator(`[data-language="${language}"]`).click();
+        await check(`${profile.name} ${sitePage.id} ${language} layout`, async () => {
+          const width = profile.options.viewport.width;
+          assert.equal(await profilePage.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'horizontal page overflow');
+          assert.equal(await profilePage.locator('.site-footer').count(), 1);
+          assert.equal(await profilePage.locator('footer').count(), 1, 'single footer landmark');
+          assert.equal(await profilePage.locator('#menu-toggle').isVisible(), width < 1200);
+          const hrefs = selector => profilePage.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
+          assert.deepEqual(await hrefs('.footer-navigation a'), await hrefs('#primary-navigation a'));
+          const targets = profilePage.locator('.language-controls button, #menu-toggle, #primary-navigation a, .footer-navigation a, .social-link[href], .button[href], #copy-contact-email, .contact-social-action[href], .wardrobe-option label');
+          for (const target of await targets.all()) if (await target.isVisible()) {
+            const box = await target.boundingBox();
+            assert.ok(box.width >= 43.9 && box.height >= 43.9, `target below 44px: ${await target.innerText()} ${box.width}×${box.height}`);
+          }
+          if (width < 1200) {
+            await profilePage.locator('#menu-toggle').click();
+            assert.equal(await profilePage.locator('#primary-navigation').isVisible(), true);
+            for (const link of await profilePage.locator('#primary-navigation a').all()) {
+              const box = await link.boundingBox();
+              assert.ok(box.width >= 43.9 && box.height >= 43.9);
+              assert.ok(box.x >= 0 && box.x + box.width <= width + 1, 'menu link clipped');
+            }
+            await profilePage.locator('#menu-toggle').click();
+          }
+          if (sitePage.id === 'contact') assert.equal(await profilePage.locator('#contact-email-value').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, 'email clipped');
+        });
+        if (['iPhone SE (3rd gen)', 'iPad Mini', 'Desktop 1440'].includes(profile.name)) {
+          const stem = `${output}/${sitePage.id}-${profile.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${language}`;
+          if (sitePage.id === 'home') {
+            await profilePage.locator('#home').screenshot({ path: `${stem}-hero.png`, scale: 'css', animations: 'disabled' });
+            await profilePage.locator('.site-footer').screenshot({ path: `${stem}-footer.png`, scale: 'css', animations: 'disabled' });
+          } else await profilePage.screenshot({ path: `${stem}.png`, fullPage: true, scale: 'css', animations: 'disabled' });
+        }
+      }
+    }
+    await check(`${profile.name} no unexpected errors or missing assets`, async () => assert.deepEqual(profileErrors, []));
+    profileResults.push({ name: profile.name, viewport: profile.options.viewport, screen: profile.options.screen || null, actualEngine: engine, referenceEngine: profile.referenceEngine });
+    console.log(`Checked ${profile.name}: ${profile.options.viewport.width}×${profile.options.viewport.height}, three pages × EN/TH.`);
+    await profileContext.close();
+  }
   await check('normal pages have no uncaught JavaScript errors', async () => assert.deepEqual(errors, []));
   await context.close();
 } finally {
@@ -183,4 +282,5 @@ try {
   await new Promise(resolve => server.close(resolve));
 }
 console.log(`Site browser checks: ${passed} passed, ${failures.length} failed.`);
+await writeFile(`${output}/results.json`, JSON.stringify({ engine, mode: process.argv.includes('--quick') ? 'quick' : 'full', passed, failures, profiles: profileResults }, null, 2));
 if (failures.length) process.exitCode = 1;

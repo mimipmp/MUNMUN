@@ -6,6 +6,18 @@ import { siteConfig } from '../assets/js/site-config.js';
 import { renderSiteHeader, renderSiteFooter } from './lib/site-chrome.mjs';
 import { renderContactCards } from './lib/contact-markup.mjs';
 
+function validateRegions(source, names, file) {
+  const ranges = names.map(name => {
+    const start = `<!-- ${name}:start -->`;
+    const end = `<!-- ${name}:end -->`;
+    if (source.split(start).length !== 2 || source.split(end).length !== 2 || source.indexOf(start) >= source.indexOf(end)) {
+      throw new Error(`${file}: exactly one ordered ${name} marker pair is required.`);
+    }
+    return { start: source.indexOf(start), end: source.indexOf(end) + end.length };
+  }).sort((a, b) => a.start - b.start);
+  if (ranges.some((range, index) => index > 0 && range.start < ranges[index - 1].end)) throw new Error(`${file}: generated regions must not overlap or contain one another.`);
+}
+
 function replaceRegion(source, name, markup, file) {
   const start = `<!-- ${name}:start -->`;
   const end = `<!-- ${name}:end -->`;
@@ -23,6 +35,7 @@ export async function syncSiteChrome({ projectRoot, check }) {
     try {
       const path = resolve(projectRoot, page.file);
       const original = await readFile(path, 'utf8');
+      validateRegions(original, page.id === 'contact' ? ['site-header', 'site-footer', 'contact-channels'] : ['site-header', 'site-footer'], page.file);
       let updated = replaceRegion(original, 'site-header', renderSiteHeader(page.id), page.file);
       updated = replaceRegion(updated, 'site-footer', renderSiteFooter(page.id, siteConfig), page.file);
       if (page.id === 'contact') updated = replaceRegion(updated, 'contact-channels', renderContactCards(siteConfig), page.file);
