@@ -9,7 +9,7 @@ const require = createRequire(import.meta.url);
 const playwright = require(process.env.MUNMUN_PLAYWRIGHT_MODULE || 'playwright');
 const engine = process.env.MUNMUN_BROWSER || 'chromium';
 if (!['chromium', 'webkit', 'firefox'].includes(engine)) throw new Error(`Unsupported browser: ${engine}`);
-const output = 'output/playwright/site-experience-refresh';
+const output = 'output/playwright/brand-assets-home-flow';
 await mkdir(output, { recursive: true });
 const server = createPreviewServer();
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -30,6 +30,40 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  await check('supplied branding and browser icons work from every route', async () => {
+    for (const sitePage of pages) {
+      await page.goto(base + sitePage.pathname);
+      await page.locator('#language-controls').waitFor({ state: 'visible' });
+      await page.locator('[data-language="en"]').click();
+      for (const [selector, size] of [['.site-header .brand-logo', 44], ['.site-footer .brand-logo', 96]]) {
+        const logo = page.locator(selector);
+        await logo.evaluate(el => el.decode());
+        const box = await logo.boundingBox();
+        assert.equal(box.width, size); assert.equal(box.height, size);
+        assert.equal(await logo.evaluate(el => el.naturalWidth), 1024);
+      }
+      assert.equal(await page.getByRole('link', { name: 'MUNMUN — Home', exact: true }).count(), 2);
+      for (const href of await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll(links => links.map(link => link.href))) {
+        const response = await context.request.get(href);
+        assert.equal(response.status(), 200); assert.match(response.headers()['content-type'], /^image\/png/);
+      }
+      await page.locator('.site-header .brand-link').click();
+      assert.equal(new URL(page.url()).pathname, '/');
+    }
+  });
+  await check('missing logo retains an accessible, usable Home link', async () => {
+    const broken = await browser.newContext();
+    try {
+      await broken.route('**/assets/images/brand/munmun-logo.png', route => route.abort());
+      const brokenPage = await broken.newPage();
+      await brokenPage.goto(base + '/contact/');
+      const link = brokenPage.locator('.site-header .brand-link');
+      await link.waitFor();
+      assert.equal(await link.getAttribute('aria-label'), 'MUNMUN — Home');
+      const box = await link.boundingBox(); assert.ok(box.width >= 44 && box.height >= 44);
+      await link.click(); assert.equal(new URL(brokenPage.url()).pathname, '/');
+    } finally { await broken.close(); }
+  });
   for (const sitePage of pages) {
     for (const language of ['en', 'th']) {
       await page.goto(base + sitePage.pathname);
@@ -100,6 +134,7 @@ try {
       const fallback = await nojs.newPage();
       await fallback.goto(base + '/nmunjai/');
       assert.equal(await fallback.locator('.footer-social-links a[href^="https:"]').count(), 2);
+      assert.equal(await fallback.getByRole('link', { name: 'MUNMUN — Home', exact: true }).count(), 2);
     } finally { await nojs.close(); }
   });
   await check('all page menus include Contact Us last', async () => {
