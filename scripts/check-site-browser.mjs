@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
+import { sitePages as pages } from '../assets/js/site-structure.js';
 
 const require = createRequire(import.meta.url);
 const playwright = require(process.env.MUNMUN_PLAYWRIGHT_MODULE || 'playwright');
 const engine = process.env.MUNMUN_BROWSER || 'chromium';
 if (!['chromium', 'webkit', 'firefox'].includes(engine)) throw new Error(`Unsupported browser: ${engine}`);
-const pages = [{ id: 'home', pathname: '/' }, { id: 'munjai', pathname: '/nmunjai/' }];
 const output = 'output/playwright/site-experience-refresh';
 await mkdir(output, { recursive: true });
 const server = createPreviewServer();
@@ -62,6 +62,40 @@ try {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#menu-toggle').getAttribute('aria-expanded'), 'false');
     assert.equal(await page.locator('#menu-toggle').evaluate(el => el === document.activeElement), true);
+  });
+  for (const sitePage of pages) {
+    await page.goto(base + sitePage.pathname);
+    await page.locator('#language-controls').waitFor({ state: 'visible' });
+    await check(`${sitePage.id} synchronized footer menus and social-only links`, async () => {
+      const hrefs = selector => page.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
+      assert.deepEqual(await hrefs('.footer-navigation a'), await hrefs('#primary-navigation a'));
+      assert.equal(await page.locator('.footer-brand > *').count(), 3);
+      assert.deepEqual(await page.locator('.footer-social-links [data-external]').evaluateAll(links => links.map(link => link.dataset.external)), ['instagram', 'tiktok']);
+      assert.equal(await page.locator('.site-footer a[href^="mailto:"]').count(), 0);
+      for (const link of await page.locator('.footer-social-links a').all()) {
+        assert.equal(await link.getAttribute('target'), '_blank');
+        assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+        assert.match(await link.getAttribute('href'), /^https:/);
+      }
+    });
+    for (const width of [390, 1024]) await check(`${sitePage.id} footer grids ${width}`, async () => {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await page.locator('.footer-main').count(), 1);
+      const geometry = await page.locator('.footer-main').evaluate(el => ({
+        outer: getComputedStyle(el).gridTemplateColumns.split(' ').length,
+        menus: getComputedStyle(el.querySelector('.footer-navigation')).gridTemplateColumns.split(' ').length,
+        social: getComputedStyle(el.querySelector('.footer-social-links')).gridTemplateColumns.split(' ').length,
+      }));
+      assert.deepEqual(geometry, { outer: width < 768 ? 1 : 2, menus: 2, social: 3 });
+    });
+  }
+  await check('script-disabled footer contains directly usable social destinations', async () => {
+    const nojs = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const fallback = await nojs.newPage();
+      await fallback.goto(base + '/nmunjai/');
+      assert.equal(await fallback.locator('.footer-social-links a[href^="https:"]').count(), 2);
+    } finally { await nojs.close(); }
   });
   await check('normal pages have no uncaught JavaScript errors', async () => assert.deepEqual(errors, []));
   await context.close();

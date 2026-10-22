@@ -38,5 +38,6 @@ test('direct HTTP loads work for both pages and every mascot asset type', async 
 
 test('homepage navigation exposes a single mascot destination', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal((html.match(/href="\/nmunjai\/"/g) || []).length, 1);
+  const navigation = html.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/)?.[0];
+  assert.equal((navigation.match(/href="\/nmunjai\/"/g) || []).length, 1);
 });

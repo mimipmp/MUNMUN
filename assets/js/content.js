@@ -157,6 +157,9 @@ export const translations = {
 };
 
 Object.assign(translations.en, {
+  'footer.community': 'JOIN OUR COMMUNITY',
+  'a11y.opensNewTab': 'opens in a new tab',
+  'contact.unavailable': 'This channel is currently unavailable.',
   'nav.munjai': "N'Munjai",
   'munjai.meta.title': "Dress up N'Munjai — MUNMUN",
   'munjai.meta.description': "Meet N'Munjai, MUNMUN's little companion. Mix hairstyles, outfits and accessories to make a look of your own.",
@@ -196,6 +199,9 @@ Object.assign(translations.en, {
 });
 
 Object.assign(translations.th, {
+  'footer.community': 'เข้าร่วมชุมชนของเรา',
+  'a11y.opensNewTab': 'เปิดในแท็บใหม่',
+  'contact.unavailable': 'ช่องทางนี้ยังไม่พร้อมใช้งาน',
   'nav.munjai': "N'Munjai",
   'munjai.meta.title': "แต่งตัวให้ N'Munjai — MUNMUN",
   'munjai.meta.description': "รู้จัก N'Munjai เพื่อนตัวน้อยของ MUNMUN เลือกทรงผม ชุด และเครื่องประดับ สร้างลุคในแบบของคุณ",
