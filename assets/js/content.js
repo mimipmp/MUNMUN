@@ -1,7 +1,7 @@
 // English and Thai copy. Replace draft wording here after brand review.
 export const translations = {
   "en": {
-    "meta.title": "MUNMUN — Your everyday hair refresh",
+    "meta.title": "Munjai with MUNMUN",
     "meta.description": "Meet MUNMUN, a brush designed to bring powder and brushing together for a simple hair refresh during the day. Follow our launch.",
     "nav.home": "Home",
     "nav.why": "Why MUNMUN",
@@ -12,7 +12,7 @@ export const translations = {
     "action.waitlist": "Join Waitlist",
     "action.how": "See how to use it",
     "hero.eyebrow": "Meet your next everyday essential",
-    "hero.title": "Your everyday hair refresh.",
+    "hero.title": "Munjai with MUNMUN",
     "hero.body": "A brush with powder inside, designed for a simple hair refresh wherever your day takes you.",
     "problem.title": "Your day keeps going. Your hair deserves a refresh.",
     "problem.body": "Heat, commuting, and a busy day can leave hair feeling oily and flat before your next moment. There is not always time to wash and start again.",
@@ -78,7 +78,7 @@ export const translations = {
     "story.quote": "What if a refresh could be as simple as brushing?"
   },
   "th": {
-    "meta.title": "MUNMUN — รีเฟรชผมระหว่างวัน",
+    "meta.title": "มั่นใจกับมันมัน | MUNMUN",
     "meta.description": "รู้จัก MUNMUN หวีที่ออกแบบให้แป้งและการหวีผมอยู่ด้วยกัน เพื่อรีเฟรชผมระหว่างวันได้ง่ายขึ้น ติดตามการเปิดตัวของเรา",
     "nav.home": "หน้าแรก",
     "nav.why": "ทำไมต้อง MUNMUN",
@@ -89,7 +89,7 @@ export const translations = {
     "action.waitlist": "ลงชื่อรับข่าวเปิดตัว",
     "action.how": "ดูวิธีใช้",
     "hero.eyebrow": "ไอเทมใหม่สำหรับทุกวันของคุณ",
-    "hero.title": "รีเฟรชผม พร้อมไปต่อทุกวัน",
+    "hero.title": "มั่นใจกับมันมัน",
     "hero.body": "หวีที่มีแป้งอยู่ภายใน ออกแบบมาเพื่อให้รีเฟรชผมระหว่างวันได้ง่าย ไม่ว่าวันนี้คุณจะไปที่ไหน",
     "problem.title": "วันของคุณยังไม่จบ ผมก็พร้อมรีเฟรชได้",
     "problem.body": "อากาศร้อน การเดินทาง และวันที่มีกิจกรรมต่อเนื่อง อาจทำให้ผมมันและลีบก่อนถึงนัดถัดไป แต่เราไม่ได้มีเวลาสระผมใหม่เสมอไป",

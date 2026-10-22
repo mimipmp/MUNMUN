@@ -2,6 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+test('Home uses the owner-approved bilingual Munjai headline and matching tab titles', async () => {
+  const { translations } = await import('../assets/js/content.js');
+  assert.equal(translations.en['hero.title'], 'Munjai with MUNMUN');
+  assert.equal(translations.th['hero.title'], 'มั่นใจกับมันมัน');
+  assert.equal(translations.en['meta.title'], 'Munjai with MUNMUN');
+  assert.equal(translations.th['meta.title'], 'มั่นใจกับมันมัน | MUNMUN');
+});
+
 test('mascot content validation detects missing Thai dynamic outfit labels', async () => {
   const { translations } = await import('../assets/js/content.js');
   const { validateContent } = await import('../scripts/check-content.mjs');

@@ -1,5 +1,7 @@
 import { translations } from './content.js';
 
+export const DESKTOP_NAV_QUERY = '(min-width: 75rem)';
+
 export function getLocalSectionId(href, currentHref) {
   try {
     const current = new URL(currentHref);
@@ -12,8 +14,16 @@ export function getLocalSectionId(href, currentHref) {
 export function initNavigation(root) {
   const button = root.querySelector('#menu-toggle');
   const nav = root.querySelector('#primary-navigation');
-  const desktop = root.defaultView.matchMedia('(min-width: 64rem)');
+  const desktop = root.defaultView.matchMedia(DESKTOP_NAV_QUERY);
   let open = false;
+  let lastHeaderFocus = null;
+  // CSS can hide a focused menu before matchMedia's change event runs.
+  root.addEventListener('focusin', event => {
+    lastHeaderFocus = nav.contains(event.target) || event.target === button ? event.target : null;
+  });
+  root.addEventListener('pointerdown', event => {
+    if (!nav.contains(event.target) && !button.contains(event.target)) lastHeaderFocus = null;
+  });
   function label() {
     const key = open ? 'a11y.menuClose' : 'a11y.menuOpen';
     button.dataset.i18nAriaLabel = key;
@@ -40,8 +50,9 @@ export function initNavigation(root) {
     }
   }));
   desktop.addEventListener('change', () => {
-    const focusInMenu = nav.contains(root.activeElement);
-    const focusOnButton = root.activeElement === button;
+    const focused = root.activeElement === root.body ? lastHeaderFocus : root.activeElement;
+    const focusInMenu = nav.contains(focused);
+    const focusOnButton = focused === button;
     setOpen(false);
     if (!desktop.matches && focusInMenu) button.focus();
     if (desktop.matches && focusOnButton) nav.querySelector('a')?.focus();
