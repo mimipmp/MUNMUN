@@ -1,7 +1,7 @@
 # MUNMUN Brand Assets and Home Flow Planning Report
 
 **Date:** 22 October 2026, Asia/Bangkok  
-**Status:** Draft planning complete; awaiting owner review before Native implementation.
+**Status:** Approved and implemented natively on 22 October 2026; final verification/review in progress.
 
 ## Proposed result
 
@@ -59,4 +59,8 @@ At 768px and wider, the brand/community side is elastic and the menu is capped a
 
 Verification will reuse the previous named device profiles in both languages, narrow/breakpoint widths and desktop sizes, plus logo/font-specific failure cases. Automated emulation and actual device/engine checks will be identified separately.
 
-Read the [design](../specs/2026-10-22-brand-assets-home-flow-design.md) for exact requirements and the [implementation plan](../plans/2026-10-22-brand-assets-home-flow.md) for files, interfaces, task order, and verification commands. The proposed grouping and sizing are ready for review; this planning session has not changed the website.
+Read the [design](../specs/2026-10-22-brand-assets-home-flow-design.md) for exact requirements and the [implementation plan](../plans/2026-10-22-brand-assets-home-flow.md) for files, interfaces, task order, and verification commands. The approved grouping and sizing are implemented. Verification and the final review are recorded in the linked QA report.
+
+## Implementation evidence
+
+See [brand assets/Home flow QA](../../qa/2026-10-22-brand-assets-home-flow.md) for actual automated results, screenshots, final review, and release prerequisites. Nothing has been pushed or published.

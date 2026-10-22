@@ -1,7 +1,7 @@
 # MUNMUN Brand Assets and Home Flow Design
 
 **Date:** 22 October 2026, Asia/Bangkok  
-**Status:** Draft for owner review; no implementation authorized for this batch yet.  
+**Status:** Approved by the owner on 22 October 2026; implemented natively, final verification/review in progress.  
 **Baseline:** `05d5362`, `codex/site-experience-refresh`; the previous refresh is complete.  
 **Scope:** The existing three-page static website: Home, N'Munjai, and Contact Us.
 
@@ -9,7 +9,7 @@
 
 Give the website the supplied official product logo and Thai typeface, simplify its menus, and make the Home reading order agree with navigation. Preserve all existing Home content and actions, the compact header, bilingual behavior, mascot game, and contact flow.
 
-The owner confirmed that the limit means **up to four Home groups, plus N'Munjai and Contact Us**. It does not mean four navigation links total. The proposed result is six links, down from seven. Contact Us remains last. Native execution is the existing preference; implementation follows review of this batch's plan.
+The owner confirmed that the limit means **up to four Home groups, plus N'Munjai and Contact Us**. It does not mean four navigation links total. The proposed result is six links, down from seven. Contact Us remains last. The owner approved this batch and authorized the preserved Native execution method.
 
 The supplied file is actually named `munmun_logo.ai`, at `D:\Mimi\3rd year\(SHE)EO\Website\munmun_logo.ai`. Treat `mumum_logo.ai` in the request as a filename typo, not a second asset. Local inspection found one PDF-compatible A4 page, containing a cream circular badge with green/pink stacked lettering, with transparent surrounding artboard space. Use the supplied art unchanged; its embedded artwork colors take precedence over recoloring the logo to CSS theme tokens.
 
@@ -44,13 +44,13 @@ Alternative considered: put all product information under one Explore MUNMUN lin
 - Add explicit PNG favicon links and the Apple touch icon to all three HTML heads using root-relative `/assets/images/brand/...` URLs, replacing `href="data:,"`. Do not add a PWA, service worker, or app manifest.
 - Record the source path, source SHA-256, crop/export procedure, output dimensions, and conversion tool in `docs/assets/brand-assets.md`. Keep the original AI untouched and outside the deployed payload. The committed PNGs are sufficient for hosting; Illustrator/Python is not a website runtime dependency.
 
-Local inspection proved the source can be parsed and rendered by bundled PDFium. The draft rendering was used for inspection only; no deployable asset has been installed during planning. Review icon readability at actual 16/32px. If the full badge proves too small to identify clearly, report the result for an owner-approved simplified source; do not silently redesign it.
+Local inspection proved the source can be parsed and rendered by bundled PDFium. Planning used a temporary inspection rendering; implementation subsequently installed the PNG exports described above. Review icon readability at actual 16/32px. If the full badge proves too small to identify clearly, report the result for an owner-approved simplified source; do not silently redesign it.
 
 ## 3. Thai typography
 
 Source: `D:\Mimi\3rd year\(SHE)EO\Website\TH Font`, with Regular, Bold, and Italic subdirectories. Each contains the corresponding `.ttf` and a `readme.html`. Embedded family names were inspected: ChulaNarak Regular (400 normal), Bold (700 normal), and Italic (400 italic).
 
-Copy the complete supplied directory tree into `assets/fonts/chulanarak/`, retaining filenames, font bytes, and readmes. Register three local `@font-face` declarations with `font-display: swap`, and use `"ChulaNarak", Tahoma, sans-serif` for Thai UI through the existing `--font-thai` token. Keep Montserrat for the English UI and EN/TH controls. Thai headings stay weight 400; intentional Thai emphasis uses the supplied 700 face. Do not request a nonexistent bold-italic face or rely on synthetic italics/bold. Do not convert/subset the fonts to WOFF/WOFF2.
+Copy the complete supplied directory tree into `assets/fonts/chulanarak/`, retaining filenames, font bytes, and readmes. Register three local `@font-face` declarations with `font-display: swap` and CSS-only `size-adjust: 130%` (actual sample ink measured 13px before adjustment at nominal 16px), and use `"ChulaNarak", Tahoma, sans-serif` for Thai UI through the existing `--font-thai` token. Keep Montserrat for the English UI and EN/TH controls. Thai headings stay weight 400; intentional Thai emphasis uses the supplied 700 face. Do not request a nonexistent bold-italic face or rely on synthetic italics/bold. Do not convert/subset the fonts to WOFF/WOFF2.
 
 Retune Thai size/line-height only where the new font needs it, using screenshots of actual site copy. Check combining marks, vowels above/below letters, headline wrapping, menu labels, radio labels, status messages, and the contact address. Avoid fixed text heights. When the font is slow or missing, Tahoma/sans-serif keeps all content/actions usable. Thai language persistence, switching in either direction, and in-progress mascot selections remain unchanged.
 

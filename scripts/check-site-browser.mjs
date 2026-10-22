@@ -30,6 +30,42 @@ try {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  for (const origin of pages) await check(`${origin.id} menu follows the four Home groups in both languages`, async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const language of ['en', 'th']) {
+      for (const id of ['home', 'why-freshher', 'how-it-works', 'our-story']) {
+        await page.goto(base + origin.pathname);
+        await page.locator('#language-controls').waitFor({ state: 'visible' });
+        await page.locator(`[data-language="${language}"]`).click();
+        await page.evaluate(() => document.fonts.ready);
+        await page.locator('#menu-toggle').click();
+        await page.locator(`#primary-navigation a[href="/#${id}"]`).click();
+        await page.waitForURL(`${base}/#${id}`);
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForFunction(id => {
+          const rect = document.getElementById(id).getBoundingClientRect();
+          return rect.top >= document.querySelector('.site-header').getBoundingClientRect().height - 1 && rect.top < innerHeight;
+        }, id);
+        assert.equal(await page.locator('html').getAttribute('lang'), language);
+      }
+    }
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  });
+  await check('all historical Home fragments retain visible content and the launch/signup flow', async () => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    for (const id of ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon']) {
+      await page.goto(`${base}/#${id}`);
+      assert.equal(await page.locator(`#${id}`).count(), 1);
+      assert.equal(await page.locator(`#${id}`).isVisible(), true);
+    }
+    assert.match(await page.locator('#coming-soon [data-external="waitlist"]').getAttribute('href'), /^https:/);
+    await page.goto(`${base}/#our-story`);
+    await page.locator('#our-story a[href="#coming-soon"]').click();
+    await page.waitForURL(`${base}/#coming-soon`);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+  });
   for (const sitePage of pages) await check(`${sitePage.id} uses real ChulaNarak faces in Thai and Montserrat in English`, async () => {
     await page.goto(base + sitePage.pathname);
     await page.locator('#language-controls').waitFor({ state: 'visible' });
@@ -222,9 +258,12 @@ try {
     const nojs = await browser.newContext({ javaScriptEnabled: false });
     try {
       const fallback = await nojs.newPage();
-      await fallback.goto(base + '/nmunjai/');
-      assert.equal(await fallback.locator('.footer-social-links a[href^="https:"]').count(), 2);
-      assert.equal(await fallback.getByRole('link', { name: 'MUNMUN — Home', exact: true }).count(), 2);
+      for (const sitePage of pages) {
+        await fallback.goto(base + sitePage.pathname);
+        assert.equal(await fallback.locator('.footer-social-links a[href^="https:"]').count(), 2);
+        assert.equal(await fallback.getByRole('link', { name: 'MUNMUN — Home', exact: true }).count(), 2);
+        for (const image of await fallback.locator('.brand-logo').all()) await image.evaluate(el => el.decode());
+      }
     } finally { await nojs.close(); }
   });
   await check('all page menus include Contact Us last', async () => {
@@ -369,7 +408,7 @@ try {
           assert.equal(await profilePage.locator('#menu-toggle').isVisible(), width < 1200);
           const hrefs = selector => profilePage.locator(selector).evaluateAll(links => links.map(link => link.getAttribute('href')));
           assert.deepEqual(await hrefs('.footer-navigation a'), await hrefs('#primary-navigation a'));
-          const targets = profilePage.locator('.language-controls button, #menu-toggle, #primary-navigation a, .footer-navigation a, .social-link[href], .button[href], #copy-contact-email, .contact-social-action[href], .wardrobe-option label');
+          const targets = profilePage.locator('.brand-link, .language-controls button, #menu-toggle, #primary-navigation a, .footer-navigation a, .social-link[href], .button[href], #copy-contact-email, .contact-social-action[href], .wardrobe-option label');
           for (const target of await targets.all()) if (await target.isVisible()) {
             const box = await target.boundingBox();
             assert.ok(box.width >= 43.9 && box.height >= 43.9, `target below 44px: ${await target.innerText()} ${box.width}×${box.height}`);
@@ -389,7 +428,11 @@ try {
         if (['iPhone SE (3rd gen)', 'iPad Mini', 'Desktop 1440'].includes(profile.name)) {
           const stem = `${output}/${sitePage.id}-${profile.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}-${language}`;
           if (sitePage.id === 'home') {
-            await profilePage.locator('#home').screenshot({ path: `${stem}-hero.png`, scale: 'css', animations: 'disabled' });
+            // Element capture can scroll a tall hero under the sticky header.
+            // Capture its actual initial viewport with no leftover test focus.
+            await profilePage.evaluate(() => { document.activeElement.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+            await profilePage.waitForFunction(() => scrollY === 0);
+            await profilePage.screenshot({ path: `${stem}-hero.png`, scale: 'css', animations: 'disabled' });
             await profilePage.locator('.site-footer').screenshot({ path: `${stem}-footer.png`, scale: 'css', animations: 'disabled' });
           } else await profilePage.screenshot({ path: `${stem}.png`, fullPage: true, scale: 'css', animations: 'disabled' });
         }
