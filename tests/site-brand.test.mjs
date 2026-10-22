@@ -3,9 +3,16 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sitePages } from '../assets/js/site-structure.js';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 const brandRoot = '/assets/images/brand/';
 const sizes = { 'munmun-logo.png': 1024, 'favicon-16.png': 16, 'favicon-32.png': 32, 'apple-touch-icon.png': 180 };
+
+test('supplied font archives are protected from Windows Git line-ending conversion', () => {
+  const file = 'assets/fonts/chulanarak/ChulaNarak Regular/readme.html';
+  const attributes = execFileSync('git', ['check-attr', 'text', '--', file], { encoding: 'utf8' });
+  assert.ok(attributes.trim().endsWith(': text: unset'), 'Supplied archive files need -text to preserve original bytes on checkout');
+});
 
 test('ChulaNarak fonts and supplied readmes retain their original bytes and local face mapping', async () => {
   const hashes = {
