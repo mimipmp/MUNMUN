@@ -4,6 +4,7 @@ import { resolveDestinations } from './external-links.js';
 export const sitePages = [
   { id: 'home', pathname: '/', file: 'index.html', titleKey: 'meta.title', descriptionKey: 'meta.description' },
   { id: 'munjai', pathname: '/nmunjai/', file: 'nmunjai/index.html', titleKey: 'munjai.meta.title', descriptionKey: 'munjai.meta.description' },
+  { id: 'contact', pathname: '/contact/', file: 'contact/index.html', titleKey: 'contact.meta.title', descriptionKey: 'contact.meta.description' },
 ];
 
 export const navigationItems = [
@@ -13,6 +14,7 @@ export const navigationItems = [
   { id: 'story', labelKey: 'nav.story', href: '/#our-story' },
   { id: 'soon', labelKey: 'nav.soon', href: '/#coming-soon' },
   { id: 'munjai', labelKey: 'nav.munjai', href: '/nmunjai/' },
+  { id: 'contact', labelKey: 'nav.contact', href: '/contact/' },
 ];
 
 /** Return readable channel values only when the corresponding destination is valid. */

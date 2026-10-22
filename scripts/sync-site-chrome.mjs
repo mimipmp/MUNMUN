@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { sitePages } from '../assets/js/site-structure.js';
 import { siteConfig } from '../assets/js/site-config.js';
 import { renderSiteHeader, renderSiteFooter } from './lib/site-chrome.mjs';
+import { renderContactCards } from './lib/contact-markup.mjs';
 
 function replaceRegion(source, name, markup, file) {
   const start = `<!-- ${name}:start -->`;
@@ -24,6 +25,7 @@ export async function syncSiteChrome({ projectRoot, check }) {
       const original = await readFile(path, 'utf8');
       let updated = replaceRegion(original, 'site-header', renderSiteHeader(page.id), page.file);
       updated = replaceRegion(updated, 'site-footer', renderSiteFooter(page.id, siteConfig), page.file);
+      if (page.id === 'contact') updated = replaceRegion(updated, 'contact-channels', renderContactCards(siteConfig), page.file);
       if (updated !== original) pending.push({ path, file: page.file, updated });
     } catch (error) { errors.push(error.message); }
   }
