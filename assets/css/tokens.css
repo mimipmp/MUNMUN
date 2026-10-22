@@ -11,7 +11,7 @@
   --header-height-compact: 3.5rem;
   --header-height: var(--header-height-compact);
   --font-english: "Montserrat", system-ui, "Segoe UI", sans-serif;
-  --font-thai: "Itim", Tahoma, sans-serif;
+  --font-thai: "ChulaNarak", Tahoma, sans-serif;
   --font-body: var(--font-english);
   --space-1: .5rem;
   --space-2: .75rem;

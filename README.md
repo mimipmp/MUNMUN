@@ -50,9 +50,9 @@ Missing or invalid fields keep their unavailable state without a clickable desti
 
 Open `/contact/` or choose Contact Us, the last item in every header/footer. The preview also serves `/contact` and `/contact/index.html`. Email is the primary inquiry action; the visible address can be selected manually or copied with Copy email. The copy button appears after its handler initializes; failed clipboard access gives manual-copy guidance. Social cards link directly to the configured Instagram/TikTok profiles. There is no local message form or submission backend.
 
-The shared footer has the MUNMUN wordmark, community label, and a three-column grid with only Instagram/TikTok cells on the left, plus the complete two-column menu on the right. It stacks on phones. The header uses 64px desktop / 56px compact minimum content heights, keeps 44px controls, and switches to expanded navigation at 75rem. Home uses “Munjai with MUNMUN” / “มั่นใจกับมันมัน”.
+The shared footer has the supplied circular MUNMUN logo, community label, and a three-column grid with only Instagram/TikTok cells on the left, plus the complete two-column menu on the right. The menu block is capped at 24rem and aligned to the inside right edge from 48rem; it stacks and aligns left on phones. The header uses 64px desktop / 56px compact minimum content heights, keeps 44px controls, and switches to expanded navigation at 75rem. Home uses “Munjai with MUNMUN” / “มั่นใจกับมันมัน”.
 
-- `assets/js/site-structure.js`: shared page registry, ordered navigation, validated contact-channel descriptors.
+- `assets/js/site-structure.js`: shared page registry, four ordered Home content groups, derived six-link navigation, validated contact-channel descriptors.
 - `assets/js/site-config.js`: actual external destinations; never duplicate them in new page logic.
 - `scripts/lib/site-chrome.mjs`, `scripts/lib/contact-markup.mjs`: semantic English fallback renderers with translation hooks.
 - `scripts/sync-site-chrome.mjs`: synchronizes marked header/footer/contact-card regions in the saved page files. Edit the renderers or shared definitions, then run this command; hand edits inside generated regions are overwritten.
@@ -73,14 +73,14 @@ $env:MUNMUN_PLAYWRIGHT_MODULE = 'C:\Users\prima\.cache\codex-runtimes\codex-prim
 node scripts/check-site-browser.mjs
 ```
 
-The default browser is installed Microsoft Edge (Chromium). `MUNMUN_BROWSER=webkit` or `firefox` selects those engines when installed. Named device profiles emulate viewport/touch inputs; they are not native-device certification. Screenshots and results go under ignored `output/playwright/site-experience-refresh/`. See [refresh QA](docs/qa/2026-10-22-site-experience-refresh.md) for the actual verification matrix and limits.
+The default browser is installed Microsoft Edge (Chromium). `MUNMUN_BROWSER=webkit` or `firefox` selects those engines when installed. Named device profiles emulate viewport/touch inputs; they are not native-device certification. Screenshots and results go under ignored `output/playwright/brand-assets-home-flow/`. See [brand/Home flow QA](docs/qa/2026-10-22-brand-assets-home-flow.md) for current results and limits, and [previous refresh QA](docs/qa/2026-10-22-site-experience-refresh.md) for earlier evidence.
 
 ## Edit copy and branding
 
 - `assets/js/content.js`: matching English/Thai keys. Add new keys in both dictionaries, including image alt text. Keep English text and metadata in `index.html` synchronized so the script-failure fallback remains current.
-- `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and Itim Thai font stacks, spacing, and maximum width.
-- `assets/fonts/`: locally served Montserrat/Itim files from the official Google Fonts repository, with their OFL licenses. No external font requests are needed. Preserve both licenses in the deployment payload.
-- `index.html`: section structure, anchor IDs, image slots, header and footer wordmarks.
+- `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and ChulaNarak Thai font stacks, spacing, and maximum width.
+- `assets/fonts/`: local Montserrat with its OFL notice, plus the complete supplied ChulaNarak folders and notices. No external font requests are needed; preserve the supplied font files and notices. See the brand asset record for the ChulaNarak public-hosting prerequisite.
+- `index.html`: section structure, anchor IDs, image slots, saved logo/icon markup and generated header/footer.
 - [Asset replacement guide](docs/assets/freshher-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
 - [Full QA record](docs/qa/freshher-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-freshher-prelaunch-design.md) contains the draft bilingual copy.
 - [12 October MUNMUN update QA](docs/qa/2026-10-12-munmun-brand-update.md): current branding, fonts, supplied links, and verification; supersedes earlier branding/release-count notes.
@@ -89,7 +89,7 @@ The site uses one URL with a client-side language switch. English is the initial
 
 ## Static hosting handoff
 
-The deployment payload is **`index.html`, the entire `nmunjai/` and `contact/` directories, and the entire `assets/` directory**, preserving paths. Host at the domain root: pages use root-relative asset and navigation URLs. No Node runtime is needed on the host. Exclude the root reference `nongmunjai.png`, `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. Canonical `/nmunjai/` and `/contact/` use their directory `index.html`; slashless handling follows the host's normal directory behavior. Keep local font/icon licenses in the payload and run the synchronization check before copying it. On a host with restrictive CSP, allow this site's local module scripts/styles. The `data:` favicon is temporary and should be replaced with the supplied brand favicon.
+The deployment payload is **`index.html`, the entire `nmunjai/` and `contact/` directories, and the entire `assets/` directory**, preserving paths. Host at the domain root: pages use root-relative asset and navigation URLs. No Node runtime is needed on the host. Exclude the root reference `nongmunjai.png`, `docs/`, `tests/`, `scripts/`, `output/`, `.superpowers/`, and `.git/`. Remove temporary `assets/qa-*` fixtures if any are used during later testing. Serve `.js` as JavaScript with HTTPS; no SPA rewrite is needed. Canonical `/nmunjai/` and `/contact/` use their directory `index.html`; slashless handling follows the host's normal directory behavior. Keep local font/icon licenses in the payload and run the synchronization check before copying it. On a host with restrictive CSP, allow this site's local module scripts/styles. Every page declares local 16/32px PNG favicons and a 180px Apple touch icon derived from the supplied AI logo. Preserve the complete supplied ChulaNarak folders and readmes without byte conversion; `.gitattributes` protects those files on checkout.
 
 Choose a static host and domain when ready. There is no deployment account, domain, or publication configured. On staging, verify the root page, every local asset, anchors, language persistence, and each actual external destination. Avoid long-lived caching of HTML/configuration during pre-launch updates; version changed asset filenames if the host caches them aggressively.
 
@@ -97,9 +97,18 @@ Choose a static host and domain when ready. There is no deployment account, doma
 
 - [ ] Supply and open all four actual destinations; check signup form access from an unsigned-in browser.
 - [ ] Approve English/Thai copy and confirm Our Story reflects the founder's actual story and product status.
-- [ ] Apply final logo, palette, fonts with Thai coverage, and favicon; recheck text contrast.
+- [x] Integrate supplied logo/PNG icons, existing palette, and local ChulaNarak typography for local review.
+- [ ] Verify ChulaNarak public-hosting permission against its preserved embedded notice before publishing.
 - [ ] Replace all ten placeholders with supplied images and bilingual alt text; check cropping, dimensions, loading, and page performance with real files.
 - [ ] Run tests, content check, and release check successfully. The automated release checker inspects this project's figure structure, alt hooks, local image-file existence, and destination syntax; it cannot approve image content, brand facts, or account ownership.
 - [ ] Verify native 200% zoom, reduced-motion preference, JavaScript disabled, keyboard/screen-reader use, and iOS Safari / Android browser behavior.
 - [ ] Select host/domain and set approved canonical/share metadata and social preview image in `index.html`; verify on staging.
 - [ ] Authorize publication as a separate action.
+
+### Supplied product logo and Thai typeface
+
+See [brand asset provenance and notices](docs/assets/brand-assets.md). The PNG product badge, PNG browser/touch icons, and complete unmodified ChulaNarak Regular/Bold/Italic folders are local assets. Public-hosting permission for ChulaNarak remains a release prerequisite; this work prepares a local site and does not publish it. No logo/font conversion tools are needed for deployment.
+
+### Home groups and menu order
+
+Home → Why MUNMUN → How It Works → Our Story → N'Munjai → Contact Us. The first four links correspond to contiguous Home groups: hero/problem/introduction; benefits; usage/everyday moments; story/launch and waitlist. Coming Soon is removed from menus only. All eight Home sections and old anchor IDs remain, with benefits before usage. Edit `homeGroups` in `assets/js/site-structure.js` and the corresponding saved Home sections together, then regenerate/check shared chrome.

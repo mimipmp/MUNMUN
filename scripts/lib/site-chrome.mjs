@@ -14,12 +14,14 @@ function menuLinks(pageId) {
   return navigationItems.map(item => `<a href="${escapeHtml(item.href)}"${item.id === pageId ? ' aria-current="page"' : ''}>${translatedSpan(item.labelKey)}</a>`).join('\n');
 }
 
-const wordmark = '<a class="wordmark" href="/" aria-label="MUNMUN">MUNMUN<span aria-hidden="true" class="wordmark-dot">.</span></a>';
+function renderBrandHomeLink(size) {
+  return `<a class="brand-link" href="/" aria-label="${escapeHtml(translations.en['a11y.brandHome'])}" data-i18n-aria-label="a11y.brandHome"><img class="brand-logo" src="/assets/images/brand/munmun-logo.png" alt="MUNMUN" width="${size}" height="${size}"></a>`;
+}
 
 export function renderSiteHeader(pageId) {
   return `<header class="site-header">
   <div class="container header-inner">
-    ${wordmark}
+    ${renderBrandHomeLink(44)}
     <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation" data-i18n-aria-label="a11y.menuOpen" hidden><span></span><span></span></button>
     <nav id="primary-navigation" class="primary-navigation" aria-label="Main navigation" data-i18n-aria-label="a11y.primaryNavigation">
 ${menuLinks(pageId)}
@@ -49,7 +51,7 @@ export function renderSiteFooter(pageId, config) {
   return `<footer class="site-footer">
   <div class="container footer-main">
     <div class="footer-brand">
-      ${wordmark}
+      ${renderBrandHomeLink(96)}
       <p class="footer-community" data-i18n="footer.community">${escapeHtml(translations.en['footer.community'])}</p>
       <div class="footer-social-links">${socials}</div>
     </div>

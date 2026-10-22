@@ -7,12 +7,16 @@ export const sitePages = [
   { id: 'contact', pathname: '/contact/', file: 'contact/index.html', titleKey: 'contact.meta.title', descriptionKey: 'contact.meta.description' },
 ];
 
+/** Contiguous Home content groups, in the same order as the shared menu. */
+export const homeGroups = [
+  { id: 'home', labelKey: 'nav.home', href: '/#home', sectionIds: ['home', 'problem', 'meet-freshher'] },
+  { id: 'why', labelKey: 'nav.why', href: '/#why-freshher', sectionIds: ['why-freshher'] },
+  { id: 'how', labelKey: 'nav.how', href: '/#how-it-works', sectionIds: ['how-it-works', 'everyday-moments'] },
+  { id: 'story', labelKey: 'nav.story', href: '/#our-story', sectionIds: ['our-story', 'coming-soon'] },
+];
+
 export const navigationItems = [
-  { id: 'home', labelKey: 'nav.home', href: '/#home' },
-  { id: 'why', labelKey: 'nav.why', href: '/#why-freshher' },
-  { id: 'how', labelKey: 'nav.how', href: '/#how-it-works' },
-  { id: 'story', labelKey: 'nav.story', href: '/#our-story' },
-  { id: 'soon', labelKey: 'nav.soon', href: '/#coming-soon' },
+  ...homeGroups.map(({ id, labelKey, href }) => ({ id, labelKey, href })),
   { id: 'munjai', labelKey: 'nav.munjai', href: '/nmunjai/' },
   { id: 'contact', labelKey: 'nav.contact', href: '/contact/' },
 ];

@@ -1,0 +1,2 @@
+# Preserve the complete supplied font archive, including original whitespace.
+assets/fonts/chulanarak/** -text -whitespace
