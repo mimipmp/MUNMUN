@@ -1,7 +1,51 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stat } from 'node:fs/promises';
+import { stat, readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import { siteConfig } from '../assets/js/site-config.js';
+
+const expectedMenu = ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/'];
+const expectedSections = ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon'];
+
+test('four Home groups describe the full reading order and produce six menu destinations', async () => {
+  const { homeGroups, navigationItems } = await import('../assets/js/site-structure.js');
+  assert.equal(homeGroups?.length, 4);
+  assert.deepEqual(homeGroups.flatMap(group => group.sectionIds), expectedSections);
+  assert.deepEqual(navigationItems.map(item => item.href), expectedMenu);
+});
+
+test('all eight Home sections retain baseline content, image slots, actions and deep links', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const baseline = execFileSync('git', ['show', '05d5362:index.html'], { encoding: 'utf8' });
+  const sections = source => [...source.matchAll(/<section id="([^"]+)"[\s\S]*?<\/section>/g)];
+  assert.deepEqual(sections(html).map(match => match[1]), expectedSections);
+  const normalize = source => source
+    .replace(/(<span class="section-number"[^>]*>)\d+(<\/span>)/g, '$1NUMBER$2')
+    .replace(/<figcaption class="asset-signature"[\s\S]*?<\/figcaption>/g, '')
+    .replace(/<span class="mini-wordmark"[\s\S]*?<\/span>/g, '')
+    .replace(/\s+/g, ' ').trim();
+  for (const [, id] of sections(baseline)) {
+    const current = sections(html).filter(match => match[1] === id);
+    assert.equal(current.length, 1, id);
+    const old = sections(baseline).find(match => match[1] === id);
+    assert.equal(normalize(current[0][0]), normalize(old[0]), `${id} content changed`);
+  }
+  assert.equal((html.match(/data-asset-slot=/g) || []).length, 10);
+  const numbers = sections(html).filter(match => match[1] !== 'home').map(match => match[0].match(/class="section-number"[^>]*>(\d+)/)?.[1]);
+  assert.deepEqual(numbers, ['02', '03', '04', '05', '06', '07', '08']);
+  assert.match(html, /href="#coming-soon"/);
+});
+
+test('saved header and footer menus agree on every page without a Coming Soon menu', async () => {
+  const { sitePages } = await import('../assets/js/site-structure.js');
+  for (const page of sitePages) {
+    const html = await readFile(new URL(`../${page.file}`, import.meta.url), 'utf8');
+    for (const marker of ['id="primary-navigation"', 'class="footer-navigation"']) {
+      const nav = html.slice(html.indexOf(`<nav ${marker}`)).split('</nav>')[0];
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]), expectedMenu, `${page.id} ${marker}`);
+    }
+  }
+});
 
 test('contact channels share validated configured destinations and social-only membership', async () => {
   const { getContactChannels } = await import('../assets/js/site-structure.js');

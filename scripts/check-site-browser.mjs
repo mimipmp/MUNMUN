@@ -105,7 +105,7 @@ try {
   await check('all page menus include Contact Us last', async () => {
     for (const sitePage of pages) {
       await page.goto(base + sitePage.pathname);
-      assert.deepEqual(await page.locator('#primary-navigation a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/#coming-soon', '/nmunjai/', '/contact/']);
+      assert.deepEqual(await page.locator('#primary-navigation a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/']);
     }
   });
   await check('Contact Us has actionable email, synchronized social cards, and localized metadata', async () => {
