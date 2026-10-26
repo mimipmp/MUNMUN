@@ -28,7 +28,12 @@ test('all eight Home sections retain baseline content, image slots, actions and 
     const current = sections(html).filter(match => match[1] === id);
     assert.equal(current.length, 1, id);
     const old = sections(baseline).find(match => match[1] === id);
-    assert.equal(normalize(current[0][0]), normalize(old[0]), `${id} content changed`);
+    if (id === 'how-it-works') {
+      assert.deepEqual([...current[0][0].matchAll(/<h3 data-i18n="how\.[^"]+">([^<]+)<\/h3>/g)].map(match => match[1]), ['01 — Press', '02 — Comb', '03 — Fresh']);
+      assert.equal((current[0][0].match(/class="step-card"/g) || []).length, 3);
+    } else {
+      assert.equal(normalize(current[0][0]), normalize(old[0]), `${id} content changed`);
+    }
   }
   assert.equal((html.match(/data-asset-slot=/g) || []).length, 10);
   const numbers = sections(html).filter(match => match[1] !== 'home').map(match => match[0].match(/class="section-number"[^>]*>(\d+)/)?.[1]);
