@@ -64,6 +64,38 @@ try {
   await page.locator('[data-language="en"]').click();
   pass('reinitialization and locale changes preserve iframe identity');
 
+  for (const width of [320, 390, 768, 1023, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const language of ['en', 'th']) {
+      await page.locator(`[data-language="${language}"]`).click();
+      await page.evaluate(() => document.fonts.ready);
+      await page.locator('#social-media').scrollIntoViewIfNeeded();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${width} ${language} overflow`);
+      const columns = await page.locator('.home-social-grid').evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      assert.equal(columns, width >= 1024 ? 2 : 1, `${width} columns`);
+      for (const link of await page.locator('#social-media a').all()) {
+        const box = await link.boundingBox();
+        assert.ok(box.width >= 44 && box.height >= 44);
+        assert.ok(box.x >= 0 && box.x + box.width <= width + 1);
+      }
+      for (const mount of await page.locator('[data-social-media]').all()) {
+        const bounds = await mount.boundingBox();
+        const frame = await mount.locator('iframe').boundingBox();
+        assert.ok(frame.width <= bounds.width + 1 && frame.height > 300);
+      }
+      assert.deepEqual(await page.locator('#how-it-works h3').allTextContents(), language === 'en' ? ['01 — Press','02 — Comb','03 — Fresh'] : ['01 — กด','02 — หวี','03 — เฟรช']);
+      if ([390, 1440].includes(width)) await page.locator('#social-media').screenshot({ path: `${output}/fixture-${width}-${language}.png` });
+    }
+  }
+  await page.setViewportSize({ width: 720, height: 450 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  const item = page.locator('[data-social-item="instagram"]');
+  await item.focus();
+  assert.equal(await item.evaluate(node => document.activeElement === node), true);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('#social-media [data-external="instagram"]').evaluate(node => document.activeElement === node), true);
+  pass('12 bilingual responsive cases, 1024px breakpoint, effective zoom and keyboard actions');
+
   for (const blocked of [['instagram'], ['instagram', 'tiktok']]) {
     const failed = await browser.newContext();
     await mockProviders(failed, route => blocked.some(platform => route.request().url().includes(`www.${platform}.com`)) ? route.abort() : route.fulfill({ contentType: 'text/html', body: '<p>Provider test fixture</p>' }));
