@@ -1,6 +1,6 @@
 # Home routine and selected social previews design
 
-**Status:** Owner approved implementation on 26 October 2026; Native execution in progress.
+**Status:** Owner approved implementation on 26 October 2026; Implemented natively; see both plans and the current QA records.
 **Date:** 26 October 2026
 **Project:** `C:/Users/prima/Documents/VSCode/MUNMUN`
 
@@ -100,4 +100,4 @@ Planning references checked on 26 October 2026:
 - [TikTok Embed Videos](https://developers.tiktok.com/docs/en/embed-videos): migration notice pointing to Embed Player; do not introduce the older embed-script integration.
 - [Instagram selected embed endpoint](https://www.instagram.com/p/Derr4VgsHLP/embed/): direct HTTP check returned 200 with an Instagram HTML document. Instagram help/developer documentation was inaccessible through the available reader; that response does not confirm public-media rendering. Revalidate the actual item in the implementation browser.
 
-Only design and implementation-plan documents are created for this request. Do not change product code, posts/accounts, dependencies, or deployment until the owner reviews the plans and authorizes implementation.
+The owner authorized implementation after reviewing the plans. Both changes are implemented and verified as recorded in the plans/QA. No account, dependency, merge, remote push, or deployment changes were made.
