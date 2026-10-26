@@ -1,6 +1,7 @@
 import { wardrobe, categories } from './catalog.js';
 import { createDefaultOutfit, getOutfitLayers, selectStyle, selectColor } from './outfit.js';
 import { translations } from '../content.js';
+import { getExportOptions, renderOutfitBlob, downloadBlob } from './export.js';
 
 const swatches = { black:'#151313', brown:'#584034', lightbrown:'#a77d5f', blond:'#d5c596', red:'#ad503d', pink:'#ed91b1', mint:'#92b7a1', cream:'#f3db9f' };
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -22,6 +23,9 @@ export function initDressUp(root) {
   let exporting = false;
   let statusKey = 'munjai.loading';
   let statusCategory = null;
+  let exportStatusKey = null;
+  const exportPanel = byId('munjai-export');
+  const categoryControls = root.querySelector('.category-controls');
   const copy = () => translations[root.documentElement.lang === 'th' ? 'th' : 'en'];
   const text = (key, values={}) => copy()[key].replace(/\{(\w+)\}/g, (_, token) => values[token] ?? '');
   const choiceName = choice => copy()[`munjai.style.${choice.style}`] + (choice.color ? ` ${copy()[`munjai.color.${choice.color}`]}` : '');
@@ -32,6 +36,7 @@ export function initDressUp(root) {
     stage.setAttribute('aria-label', text('munjai.outfitDescription', labels()));
     const choice = statusCategory ? committed[statusCategory] : null;
     status.textContent = text(statusKey, choice ? {category:text(`munjai.${statusCategory}`),style:text(`munjai.style.${choice.style}`),color:choice.color ? text(`munjai.color.${choice.color}`) : ''} : {});
+    byId('export-status').textContent = exportStatusKey ? text(exportStatusKey) : '';
   }
 
   function syncControls() {
@@ -45,8 +50,9 @@ export function initDressUp(root) {
       });
       form.querySelector(`[data-colors-fieldset="${category}"]`).hidden = style.variants.length === 0;
     }
-    // Task 4 enables this once the exporter is connected.
-    finish.disabled = true;
+    root.querySelectorAll('.wardrobe-panel button, .wardrobe-panel input').forEach(control => { control.disabled = exporting; });
+    finish.disabled = !ready || loading || exporting;
+    byId('export-munjai').disabled = !ready || loading || exporting;
     stage.setAttribute('aria-busy', String(loading));
   }
 
@@ -124,6 +130,31 @@ export function initDressUp(root) {
     void showOutfit(next,next[category].style==='none'?'munjai.changedNone':'munjai.changed',category);
   });
   byId('reset-outfit').addEventListener('click',()=>{if(!exporting)void showOutfit(createDefaultOutfit(),'munjai.resetStatus');});
+  finish.addEventListener('click', () => {
+    if (!ready || loading || exporting) return;
+    exportPanel.hidden = false; form.hidden = true; categoryControls.hidden = true;
+    finish.setAttribute('aria-expanded', 'true');
+    byId('munjai-export-title').focus();
+  });
+  byId('back-to-styling').addEventListener('click', () => {
+    if (exporting) return;
+    exportPanel.hidden = true; form.hidden = false; categoryControls.hidden = false;
+    finish.setAttribute('aria-expanded', 'false'); finish.focus();
+  });
+  byId('export-munjai').addEventListener('click', async () => {
+    if (!ready || loading || exporting) return;
+    const format = exportPanel.querySelector('input:checked').value;
+    exporting = true; exportStatusKey = 'munjai.download.busy'; syncControls(); localize();
+    try {
+      const blob = await renderOutfitBlob(committed, format, root);
+      downloadBlob(blob, getExportOptions(format).filename, root);
+      exportStatusKey = 'munjai.download.started';
+    } catch {
+      exportStatusKey = 'munjai.download.failed';
+    } finally {
+      exporting = false; syncControls(); localize();
+    }
+  });
   root.addEventListener('freshher:languagechange',localize);
   syncControls(); localize();
   void showOutfit(committed,'munjai.ready');

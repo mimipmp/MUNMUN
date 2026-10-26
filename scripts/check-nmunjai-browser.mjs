@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
 import { wardrobe } from '../assets/js/nmunjai/catalog.js';
 const require=createRequire(import.meta.url);
@@ -57,7 +57,7 @@ try {
  const race=await browser.newContext();const rp=await race.newPage();let release;const gate=new Promise(r=>{release=r;});
  await rp.route('**/braids-red.png',async route=>{await gate;await route.continue();});
  await open(rp);await pick('hair','style','braids',rp);
- await rp.locator('label[for="wardrobe-hair-color-red"]').click();assert.equal(await rp.locator('#mascot-stage').getAttribute('aria-busy'),'true');
+ await rp.locator('label[for="wardrobe-hair-color-red"]').click();assert.equal(await rp.locator('#mascot-stage').getAttribute('aria-busy'),'true');assert.equal(await rp.locator('#download-munjai').isDisabled(),true);
  await rp.locator('label[for="wardrobe-hair-color-black"]').click();await ready(rp);release();await rp.waitForTimeout(200);
  assert.equal((await values(rp))['hair-color'],'black');assert.match(await rp.locator('#mascot-stage img[data-layer="hair-front"]').getAttribute('src'),/braids-black/);
  await race.close();pass('reselecting committed color cancels an older pending image');
@@ -69,6 +69,55 @@ try {
  assert.equal(await fp.locator('#customize-munjai').isVisible(),false);assert.equal(await fp.locator('#dress-up-fallback img').isVisible(),true);
  await fp.unroute('**/base.png');await open(fp);await fp.route('**/bob-red.png',route=>route.abort());await fp.locator('label[for="wardrobe-hair-color-red"]').click();await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));assert.equal((await values(fp))['hair-color'],'black');await failed.close();
  pass('failed initial and subsequent loads retain default or committed complete character');
+
+ await page.locator('#reset-outfit').click();await ready();
+ const defaultPixels=await page.evaluate(async()=>{
+  const {renderOutfitBlob}=await import('/assets/js/nmunjai/export.js');const {createDefaultOutfit}=await import('/assets/js/nmunjai/outfit.js');
+  const generated=await createImageBitmap(await renderOutfitBlob(createDefaultOutfit(),'png',document));
+  const original=await createImageBitmap(await (await fetch('/assets/images/nmunjai/default-look.png')).blob());
+  const pixels=image=>{const c=document.createElement('canvas');c.width=1588;c.height=1552;const x=c.getContext('2d');x.drawImage(image,0,0);return x.getImageData(0,0,c.width,c.height).data;};
+  const a=pixels(generated),b=pixels(original);return a.every((v,i)=>v===b[i]);
+ });
+ assert.ok(defaultPixels);pass('intro artwork and editable default export are pixel-identical');
+ await pick('hair','style','double-buns');await pick('hair','color','brown');await pick('shirt','style','pinafore');await pick('shirt','color','mint');await pick('accessory','style','bow');await pick('accessory','color','cream');
+ await page.locator('#download-munjai').click();assert.equal(await page.locator('#munjai-export-title').evaluate(x=>x===document.activeElement),true);
+ const downloads=[];page.on('download',d=>downloads.push(d));
+ for(const format of ['png','jpg']) {
+  await page.locator('input[name="export-format"][value="'+format+'"]').check();
+  const event=page.waitForEvent('download');await page.locator('#export-munjai').click();const download=await event;
+  assert.equal(download.suggestedFilename(),'my-nmunjai.'+format);await download.saveAs(output+'/my-nmunjai.'+format);
+  const encoded=(await readFile(output+'/my-nmunjai.'+format)).toString('base64');
+  const pixels=await page.evaluate(async({encoded,format})=>{
+   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+   const image=await createImageBitmap(new Blob([bytes],{type:format==='png'?'image/png':'image/jpeg'}));
+   const c=document.createElement('canvas');c.width=1588;c.height=1552;const ctx=c.getContext('2d');ctx.drawImage(image,0,0);
+   const actual=ctx.getImageData(0,0,c.width,c.height).data;
+   const expected=document.createElement('canvas');expected.width=c.width;expected.height=c.height;const x=expected.getContext('2d');
+   if(format==='jpg'){x.fillStyle='#fff5d0';x.fillRect(0,0,c.width,c.height);}
+   for(const img of document.querySelectorAll('#mascot-stage img'))x.drawImage(img,parseFloat(img.style.left)/100*1588,parseFloat(img.style.top)/100*1552,parseFloat(img.style.width)/100*1588,parseFloat(img.style.height)/100*1552);
+   const reference=x.getImageData(0,0,c.width,c.height).data;let sum=0;let max=0;
+   for(let i=0;i<actual.length;i++){const diff=Math.abs(actual[i]-reference[i]);sum+=diff;max=Math.max(max,diff);}
+   const mime=bytes[0]===137?'image/png':bytes[0]===255&&bytes[1]===216?'image/jpeg':'unknown';
+   return {width:image.width,height:image.height,corner:[...actual.slice(0,4)],mean:sum/actual.length,max,mime};
+  },{encoded,format});
+  assert.equal(pixels.width,1588);assert.equal(pixels.height,1552);assert.equal(pixels.mime,format==='png'?'image/png':'image/jpeg');
+  if(format==='png'){assert.equal(pixels.corner[3],0);assert.ok(pixels.mean<0.1);}
+  else{assert.ok(pixels.corner.every((v,i)=>Math.abs(v-[255,245,208,255][i])<=2));assert.ok(pixels.mean<2.5);}
+ }
+ assert.equal(downloads.length,2);pass('PNG and JPG downloads have correct filenames MIME dimensions pixels and backgrounds');
+ await page.evaluate(()=>{window.originalToBlob=HTMLCanvasElement.prototype.toBlob;HTMLCanvasElement.prototype.toBlob=function(fn){fn(null);};});
+ const previous=await values();await page.locator('#export-munjai').click();await page.waitForFunction(()=>document.querySelector('#export-status').textContent.includes('could not be prepared'));
+ assert.equal(downloads.length,2);assert.deepEqual(await values(),previous);assert.equal(await page.locator('#export-munjai').isDisabled(),false);
+ await page.evaluate(()=>{HTMLCanvasElement.prototype.toBlob=window.originalToBlob;});
+ pass('encoding failure keeps the outfit restores controls and announces retry');
+ await page.evaluate(()=>{HTMLCanvasElement.prototype.toBlob=function(...args){const c=this;window.releaseEncoding=()=>window.originalToBlob.apply(c,args);};});
+ await page.locator('#export-munjai').click();await page.waitForFunction(()=>typeof window.releaseEncoding==='function');assert.equal(await page.locator('#export-munjai').isDisabled(),true);
+ await page.evaluate(()=>{document.querySelector('#export-munjai').dispatchEvent(new Event('click'));document.querySelector('#reset-outfit').dispatchEvent(new Event('click'));});
+ const single=page.waitForEvent('download');await page.evaluate(()=>window.releaseEncoding());await single;await page.waitForFunction(()=>!document.querySelector('#export-munjai').disabled);
+ assert.equal(downloads.length,3);assert.deepEqual(await values(),previous);await page.evaluate(()=>{HTMLCanvasElement.prototype.toBlob=window.originalToBlob;});
+ await page.locator('#back-to-styling').click();assert.equal(await page.locator('#download-munjai').evaluate(x=>x===document.activeElement),true);
+ pass('in-flight export locks reset and prevents duplicate downloads; Back restores styling focus');
+
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);pass('normal flow has no page errors or missing requests');
  console.log(`Browser QA: ${checks} checks passed.`);
 } finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
