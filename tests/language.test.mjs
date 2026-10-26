@@ -22,7 +22,7 @@ test('mascot metadata stays page-specific when changing languages while homepage
   root.languageButtons[1].handler();
   assert.equal(root.title, translations.th['munjai.meta.title']);
   assert.equal(root.description.content, translations.th['munjai.meta.description']);
-  assert.ok(root.title?.includes("N'Munjai"));
+  assert.equal(root.title, translations.th['munjai.meta.title']);
   applyLanguage('en', root);
   assert.equal(root.title, translations.en['meta.title']);
 });
@@ -57,3 +57,4 @@ test('explicit locale choices persist under the expected preference key', async 
   assert.equal(saveLanguagePreference('th', { setItem(key, value) { saved.set(key, value); } }), true);
   assert.equal(saved.get('freshher.language'), 'th');
 });
+

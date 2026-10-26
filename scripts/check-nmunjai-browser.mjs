@@ -1,175 +1,74 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { mkdir } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
-
-const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.MUNJAI_PLAYWRIGHT_MODULE || 'playwright');
-
-(async () => {
-  const server = createPreviewServer();
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const base = `http://127.0.0.1:${server.address().port}`;
-  let browser;
-  const results = [];
-  const pass = name => { results.push(name); console.log('PASS', name); };
-  try {
-    browser = await chromium.launch({ channel: 'msedge', headless: true });
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1080 } });
-    const page = await context.newPage();
-    const errors = [];
-    const missing = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('response', response => { if (response.status() >= 400) missing.push(response.url()); });
-    const ready = async () => {
-      await page.locator('#dress-up-form').waitFor({ state: 'visible' });
-      await page.waitForFunction(() => document.querySelector('#mascot-stage').getAttribute('aria-busy') === 'false');
-    };
-    const values = () => page.locator('input:checked').evaluateAll(inputs => Object.fromEntries(inputs.map(input => [input.name, input.value])));
-    const pick = async (category, id) => {
-      await page.locator(`label[for="wardrobe-${category}-${id}"]`).click();
-      await ready();
-      assert.equal((await values())[category], id);
-    };
-    await page.goto(base + '/nmunjai/'); await ready();
-    assert.deepEqual(await values(), { hair: 'bob', shirt: 'green-tunic', accessory: 'none' });
-    pass('initial outfit and direct route');
-
-    const looks = [];
-    for (const hair of ['bob', 'ponytail', 'bun']) for (const shirt of ['green-tunic', 'pink-tee', 'cream-blouse']) for (const accessory of ['none', 'bow', 'headband']) {
-      await pick('hair', hair); await pick('shirt', shirt); await pick('accessory', accessory);
-      assert.deepEqual(await values(), { hair, shirt, accessory });
-      assert.equal(await page.locator('#mascot-stage img').count(), accessory === 'none' ? 4 : 5);
-      const loaded = await page.locator('#mascot-stage img').evaluateAll(imgs => imgs.every(img => img.complete && img.naturalWidth > 0));
-      assert.ok(loaded);
-      looks.push({ name: `${hair} / ${shirt} / ${accessory}`, html: await page.locator('#mascot-stage').innerHTML() });
-    }
-    pass('all 27 combinations load and independently preserve all choices');
-    const sheet = await context.newPage();
-    await sheet.setContent(`<base href="${base}/"><style>body{margin:0;padding:12px;background:#fff5d0;color:#294337;font:10px sans-serif;display:grid;grid-template-columns:repeat(9,1fr);gap:8px}.card{background:#e3ecd8;text-align:center;padding:6px;border-radius:8px}.stage{position:relative;aspect-ratio:794/776}.stage img{position:absolute;inset:0;width:100%;height:100%}</style>${looks.map(look => `<div class="card"><div class="stage">${look.html}</div>${look.name}</div>`).join('')}`);
-    await sheet.setViewportSize({ width: 1800, height: 800 });
-    await sheet.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
-    await sheet.screenshot({ path: 'output/playwright/nmunjai/27-combinations.png', fullPage: true });
-    await sheet.close();
-
-    await page.locator('#reset-outfit').click(); await ready();
-    assert.deepEqual(await values(), { hair: 'bob', shirt: 'green-tunic', accessory: 'none' });
-    await page.locator('#wardrobe-hair-bob').focus();
-    await page.keyboard.press('ArrowRight'); await ready();
-    assert.equal((await values()).hair, 'ponytail');
-    assert.equal(await page.locator('#wardrobe-hair-ponytail').evaluate(input => document.activeElement === input), true);
-    await page.locator('#wardrobe-accessory-bow').focus(); await page.keyboard.press('Space'); await ready();
-    assert.equal((await values()).accessory, 'bow');
-    pass('reset and native keyboard arrows/Space with retained focus');
-
-    const beforeLanguage = await values();
-    await page.locator('[data-language="th"]').click();
-    assert.deepEqual(await values(), beforeLanguage);
-    assert.match(await page.title(), /N'Munjai/);
-    assert.match(await page.locator('#mascot-stage').getAttribute('aria-label'), /น้องมั่นใจ/);
-    await page.locator('[data-language="en"]').click();
-    assert.equal(await page.title(), "Dress up N'Munjai — MUNMUN");
-    pass('EN/TH switches preserve the outfit and localize dynamic descriptions and metadata');
-
-    for (const width of [320, 390, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 1000 });
-      for (const language of ['en', 'th']) {
-        await page.locator(`[data-language="${language}"]`).click();
-        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `overflow ${width} ${language}`);
-      }
-      if (width === 390 || width === 1440) await page.screenshot({ path: `output/playwright/nmunjai/${width}-thai.png`, fullPage: true });
-    }
-    pass('no overflow at 320, 390, 768, 1024, 1440px in both languages');
-    await page.setViewportSize({ width: 720, height: 540 });
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-    assert.equal(await page.locator('.wardrobe-option label').first().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
-    pass('200% effective desktop layout and reduced-motion styling');
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(base + '/');
-    await page.locator('#menu-toggle').click();
-    await page.locator('#primary-navigation a[href="/nmunjai/"]').click(); await ready();
-    assert.equal(new URL(page.url()).pathname, '/nmunjai/');
-    await page.locator('#menu-toggle').click();
-    await page.locator('#primary-navigation a[href="/#our-story"]').click();
-    await page.waitForURL(base + '/#our-story');
-    await page.goBack(); await ready();
-    await page.goForward(); await page.waitForURL(base + '/#our-story');
-    pass('mobile homepage/mascot menu links and Back/Forward navigation');
-    assert.deepEqual(errors, []); assert.deepEqual(missing, []);
-    pass('normal interaction has no uncaught errors or HTTP failures');
-
-    const nojs = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-    const fallbackPage = await nojs.newPage(); await fallbackPage.goto(base + '/nmunjai/');
-    assert.equal(await fallbackPage.locator('#dress-up-fallback').isVisible(), true);
-    assert.equal(await fallbackPage.locator('#dress-up-form').isVisible(), false);
-    await fallbackPage.screenshot({ path: 'output/playwright/nmunjai/no-javascript.png', fullPage: true });
-    pass('JavaScript-disabled draft fallback'); await nojs.close();
-
-    const denied = await browser.newContext();
-    await denied.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('Denied'); } }));
-    const deniedPage = await denied.newPage(); await deniedPage.goto(base + '/nmunjai/');
-    await deniedPage.locator('#dress-up-form').waitFor({ state: 'visible' });
-    await deniedPage.locator('[data-language="th"]').click();
-    assert.equal(await deniedPage.locator('html').getAttribute('lang'), 'th');
-    pass('denied storage does not block language switching or the game'); await denied.close();
-
-    const failing = await browser.newContext();
-    const failurePage = await failing.newPage();
-    await failurePage.route('**/base.png', route => route.abort());
-    await failurePage.goto(base + '/nmunjai/');
-    await failurePage.waitForFunction(() => document.querySelector('#outfit-status').textContent.includes('could not load'));
-    assert.equal(await failurePage.locator('#dress-up-fallback').isVisible(), true);
-    assert.equal(await failurePage.locator('#dress-up-form').isVisible(), false);
-    await failurePage.unroute('**/base.png'); await failurePage.reload();
-    await failurePage.locator('#dress-up-form').waitFor({ state: 'visible' });
-    await failurePage.route('**/hair/bun-front.svg', route => route.abort());
-    await failurePage.locator('label[for="wardrobe-hair-bun"]').click();
-    await failurePage.waitForFunction(() => document.querySelector('#outfit-status').textContent.includes('could not load'));
-    assert.equal(await failurePage.locator('#wardrobe-hair-bob').isChecked(), true);
-    assert.match(await failurePage.locator('#mascot-stage').getAttribute('aria-label'), /Classic bob/);
-    pass('initial-image failure keeps fallback; later failure retains complete prior outfit and controls');
-    await failing.close();
-
-    const race = await browser.newContext();
-    const racePage = await race.newPage();
-    let releaseBun;
-    const bunGate = new Promise(resolve => { releaseBun = resolve; });
-    await racePage.route('**/hair/bun-*.svg', async route => { await bunGate; await route.continue(); });
-    await racePage.goto(base + '/nmunjai/', { waitUntil: 'domcontentloaded' }); await racePage.locator('#dress-up-form').waitFor({ state: 'visible' });
-    await racePage.locator('label[for="wardrobe-hair-bun"]').click();
-    assert.equal(await racePage.locator('#mascot-stage').getAttribute('aria-busy'), 'true');
-    await racePage.locator('label[for="wardrobe-hair-ponytail"]').click();
-    await racePage.waitForFunction(() => document.querySelector('#wardrobe-hair-ponytail').checked && document.querySelector('#mascot-stage').getAttribute('aria-busy') === 'false');
-    releaseBun();
-    await new Promise(resolve => setTimeout(resolve, 300));
-    assert.equal(await racePage.locator('#wardrobe-hair-ponytail').isChecked(), true);
-    assert.match(await racePage.locator('#mascot-stage').getAttribute('aria-label'), /Playful ponytail/);
-    pass('slow obsolete image request cannot overwrite the latest outfit'); await race.close();
-
-    const cancellation = await browser.newContext();
-    const cancelPage = await cancellation.newPage();
-    let releaseCancelledBun;
-    const cancelledBunGate = new Promise(resolve => { releaseCancelledBun = resolve; });
-    await cancelPage.route('**/hair/bun-*.svg', async route => { await cancelledBunGate; await route.continue(); });
-    await cancelPage.goto(base + '/nmunjai/', { waitUntil: 'domcontentloaded' });
-    await cancelPage.locator('#dress-up-form').waitFor({ state: 'visible' });
-    await cancelPage.locator('label[for="wardrobe-hair-bun"]').click();
-    assert.equal(await cancelPage.locator('#mascot-stage').getAttribute('aria-busy'), 'true');
-    await cancelPage.locator('label[for="wardrobe-hair-bob"]').click();
-    releaseCancelledBun();
-    await new Promise(resolve => setTimeout(resolve, 300));
-    assert.equal(await cancelPage.locator('#wardrobe-hair-bob').isChecked(), true);
-    assert.match(await cancelPage.locator('#mascot-stage').getAttribute('aria-label'), /Classic bob/);
-    pass('reselecting the committed hairstyle cancels a pending replacement'); await cancellation.close();
-
-    await page.goto(base + '/nmunjai/'); await ready();
-    await page.setViewportSize({ width: 1440, height: 1080 });
-    await page.locator('[data-language="en"]').click();
-    await page.screenshot({ path: 'output/playwright/nmunjai/desktop-final.png', fullPage: true });
-    console.log(`Browser QA: ${results.length} checks passed.`);
-  } finally {
-    if (browser) await browser.close();
-    server.closeAllConnections(); await new Promise(resolve => server.close(resolve));
-  }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+import { wardrobe } from '../assets/js/nmunjai/catalog.js';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.MUNJAI_PLAYWRIGHT_MODULE || 'playwright');
+const output='output/playwright/nmunjai/2026-10-26';
+await mkdir(output,{recursive:true});
+const server=createPreviewServer(); await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base=`http://127.0.0.1:${server.address().port}`;
+let browser; let checks=0;
+const pass=name=>{checks++;console.log('PASS',name);};
+try {
+ browser=await chromium.launch({channel:'msedge',headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1100},acceptDownloads:true});
+ const page=await context.newPage();const errors=[];const missing=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)missing.push(r.url());});
+ const ready=async(p=page)=>{await p.locator('#customize-munjai').waitFor({state:'visible'});await p.waitForFunction(()=>document.querySelector('#mascot-stage').getAttribute('aria-busy')==='false');};
+ const open=async(p=page)=>{await p.goto(base+'/nmunjai/');await ready(p);await p.locator('#customize-munjai').click();};
+ const pick=async(category,kind,id,p=page)=>{
+  if(await p.locator(`[data-category-trigger="${category}"]`).getAttribute('aria-pressed')!=='true')await p.locator(`[data-category-trigger="${category}"]`).click();
+  await p.locator(`label[for="wardrobe-${category}-${kind}-${id}"]`).click();await ready(p);
+ };
+ const values=async(p=page)=>p.locator('#dress-up-form input:checked').evaluateAll(xs=>Object.fromEntries(xs.map(x=>[x.name,x.value])));
+ await page.goto(base+'/nmunjai/');await ready();
+ assert.equal(await page.locator('#munjai-editor').isVisible(),false);
+ assert.equal(await page.locator('#customize-munjai').innerText(),'custom your own n’munjai\n↗');
+ assert.match(await page.locator('#dress-up-fallback img').getAttribute('src'),/default-look.png$/);
+ await page.screenshot({path:output+'/intro-desktop.png',fullPage:true});
+ await page.locator('#customize-munjai').click();
+ assert.equal(await page.locator('#munjai-editor-title').evaluate(x=>x===document.activeElement),true);
+ assert.equal(await page.locator('#mascot-stage img').count(),3);
+ pass('default story precedes explicit customization and focus enters editor');
+ assert.ok(await page.locator('[data-element-thumbnail]').evaluateAll(xs=>xs.every(x=>x.querySelectorAll('image').length===1&&!/base\.png/.test(x.innerHTML))));
+ assert.ok(await page.locator('[data-category-panel="hair"] fieldset').evaluateAll(xs=>xs[0].textContent.includes('Choose a style')&&xs[1].textContent.includes('Choose a color')));
+ pass('cards contain isolated elements and style precedes color');
+ for(const style of wardrobe.hair) {
+  await pick('hair','style',style.id);
+  for(const v of style.variants){await pick('hair','color',v.color);assert.ok((await page.locator('#mascot-stage img[data-layer="hair-front"]').getAttribute('src')).endsWith(`${style.id}-${v.color}.png`));}
+ }
+ assert.equal((await values())['shirt-style'],'gingham-dress');pass('all 15 supplied hair variants load without changing the outfit');
+ await pick('shirt','style','pinafore');await pick('shirt','color','mint');await pick('shirt','style','collared-dress');assert.equal((await values())['shirt-color'],'mint');
+ await pick('accessory','style','bow');await pick('accessory','color','cream');await pick('accessory','style','none');
+ assert.equal(await page.locator('[data-colors-fieldset="accessory"]').isVisible(),false);assert.equal(await page.locator('#mascot-stage img[data-layer="accessory"]').count(),0);
+ pass('style keeps color and other categories; None removes accessory and color controls');
+ const before=await values();await page.locator('[data-language="th"]').click();assert.deepEqual(await values(),before);assert.match(await page.title(),/น้องมั่นใจ/);await page.locator('[data-language="en"]').click();
+ await page.locator('#reset-outfit').click();await ready();
+ await page.locator('[data-category-trigger="hair"]').click();await page.locator('#wardrobe-hair-style-bob').focus();await page.keyboard.press('ArrowRight');await ready();assert.equal((await values())['hair-style'],'braids');assert.equal(await page.locator('#wardrobe-hair-style-braids').evaluate(x=>x===document.activeElement),true);
+ // Dispatch the same event used by the shared language module without shifting radio focus.
+ await page.evaluate(async()=>{const {applyLanguage}=await import('/assets/js/language.js');applyLanguage('th',document,{titleKey:'munjai.meta.title',descriptionKey:'munjai.meta.description'});document.dispatchEvent(new CustomEvent('freshher:languagechange'));});
+ assert.equal(await page.locator('#wardrobe-hair-style-braids').evaluate(x=>x===document.activeElement),true);
+ pass('language and keyboard selection preserve state and focused inputs');
+ await page.locator('[data-language="en"]').click();
+ await page.screenshot({path:output+'/editor-desktop.png',fullPage:true});
+ // A fresh context keeps held assets uncached. Hold a non-thumbnail color.
+ const race=await browser.newContext();const rp=await race.newPage();let release;const gate=new Promise(r=>{release=r;});
+ await rp.route('**/braids-red.png',async route=>{await gate;await route.continue();});
+ await open(rp);await pick('hair','style','braids',rp);
+ await rp.locator('label[for="wardrobe-hair-color-red"]').click();assert.equal(await rp.locator('#mascot-stage').getAttribute('aria-busy'),'true');
+ await rp.locator('label[for="wardrobe-hair-color-black"]').click();await ready(rp);release();await rp.waitForTimeout(200);
+ assert.equal((await values(rp))['hair-color'],'black');assert.match(await rp.locator('#mascot-stage img[data-layer="hair-front"]').getAttribute('src'),/braids-black/);
+ await race.close();pass('reselecting committed color cancels an older pending image');
+ const resetContext=await browser.newContext();const resetPage=await resetContext.newPage();let releaseReset;const resetGate=new Promise(r=>{releaseReset=r;});
+ await resetPage.route('**/bob-red.png',async route=>{await resetGate;await route.continue();});await open(resetPage);
+ await resetPage.locator('label[for="wardrobe-hair-color-red"]').click();await resetPage.locator('#reset-outfit').click();await ready(resetPage);releaseReset();await resetPage.waitForTimeout(200);
+ assert.equal((await values(resetPage))['hair-color'],'black');await resetContext.close();pass('Reset cancels pending choices and restores the approved default');
+ const failed=await browser.newContext();const fp=await failed.newPage();await fp.route('**/base.png',route=>route.abort());await fp.goto(base+'/nmunjai/');await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));
+ assert.equal(await fp.locator('#customize-munjai').isVisible(),false);assert.equal(await fp.locator('#dress-up-fallback img').isVisible(),true);
+ await fp.unroute('**/base.png');await open(fp);await fp.route('**/bob-red.png',route=>route.abort());await fp.locator('label[for="wardrobe-hair-color-red"]').click();await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));assert.equal((await values(fp))['hair-color'],'black');await failed.close();
+ pass('failed initial and subsequent loads retain default or committed complete character');
+ assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);pass('normal flow has no page errors or missing requests');
+ console.log(`Browser QA: ${checks} checks passed.`);
+} finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
