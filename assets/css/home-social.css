@@ -1,0 +1,25 @@
+.home-social-section { border-top: 1px solid var(--color-rule); background: var(--color-cream); }
+.home-social-heading { display: grid; gap: 1rem; margin-bottom: 2.5rem; }
+.home-social-heading .section-heading { margin: 0; }
+.home-social-heading .lead { font-size: .95rem; max-width: 28rem; align-self: end; }
+.home-social-grid { display: grid; gap: 1.5rem; align-items: stretch; }
+.home-social-card { min-width: 0; border: 1px solid var(--color-rule-strong); border-radius: 1rem; background: rgb(255 255 255 / 25%); display: flex; flex-direction: column; overflow: hidden; }
+.social-card-header { display: flex; align-items: center; gap: .75rem; padding: 1.15rem 1.25rem; border-bottom: 1px solid var(--color-rule); background: var(--color-surface-mint); }
+.social-card-header h3 { font-size: 1rem; letter-spacing: -.02em; }
+.social-card-header img { flex-shrink: 0; }
+.social-card-mark { margin-left: auto; font-size: 1.1rem; }
+.social-card-content { display: flex; flex-direction: column; align-items: center; flex: 1; padding: 1.25rem; min-width: 0; }
+.social-media-mount { width: 100%; max-width: 400px; height: 640px; overflow: auto; overscroll-behavior: contain; border-radius: .4rem; background: var(--color-cream); }
+.social-media-mount:empty { display: none; }
+.social-media-mount[data-social-media="tiktok"] { max-width: 360px; height: auto; aspect-ratio: 9 / 16; }
+.social-media-mount iframe { display: block; border: 0; width: 100%; height: 100%; min-width: 0; }
+.social-preview-hint { font-size: .72rem; text-align: center; max-width: 25rem; margin-top: 1rem; }
+.social-media-mount:empty + .social-preview-hint { margin: .5rem 0; }
+.social-card-actions { display: grid; gap: .4rem; padding: 1rem 1.25rem; border-top: 1px solid var(--color-rule); }
+.social-item-link { min-height: 44px; display: inline-flex; align-items: center; justify-content: space-between; gap: .75rem; font-size: .8rem; font-weight: 600; }
+.social-item-link:hover { text-decoration: underline; text-underline-offset: .3rem; }
+.social-profile-link { display: inline-flex; align-items: center; min-height: 44px; width: fit-content; font-size: .72rem; text-decoration: underline; text-underline-offset: .3rem; }
+.social-profile-unavailable { font-size: .72rem; }
+@media (min-width: 48rem) { .home-social-heading { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+@media (min-width: 64rem) { .home-social-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; } }
+@media (max-width: 25rem) { .social-card-content, .social-card-actions, .social-card-header { padding-inline: .75rem; } }

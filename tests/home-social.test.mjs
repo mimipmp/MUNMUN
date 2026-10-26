@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { siteConfig } from '../assets/js/site-config.js';
+import { translations } from '../assets/js/content.js';
 
 test('selected items resolve to exact provider URLs rather than profiles or short links', async () => {
   const { homeSocialPosts } = await import('../assets/js/home-social-config.js');
@@ -70,4 +71,49 @@ test('release validation requires both canonical selected items', async () => {
   const { collectHomeSocialReleaseIssues } = await import('../scripts/check-release.mjs');
   assert.deepEqual(collectHomeSocialReleaseIssues(homeSocialPosts), []);
   assert.equal(collectHomeSocialReleaseIssues({ instagram: null, tiktok: null }).length, 2);
+});
+
+function documentFixture() {
+  const events = {};
+  const mounts = ['instagram','tiktok'].map(platform => ({ dataset: { socialMedia: platform }, frames: [], append(frame) { this.frames.push(frame); } }));
+  const root = {
+    documentElement: { lang: 'en' },
+    querySelectorAll(selector) { return selector === '[data-social-media]' ? mounts : mounts.flatMap(x => x.frames); },
+    createElement(tag) { assert.equal(tag, 'iframe'); return { dataset: {}, attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } }; },
+    addEventListener(name, fn) { (events[name] ||= []).push(fn); },
+  };
+  return { root, mounts, events };
+}
+
+test('preview initializer is idempotent localizes titles and keeps existing frames', async () => {
+  const { homeSocialPosts } = await import('../assets/js/home-social-config.js');
+  const { initHomeSocialPreviews, resolveSocialPost } = await import('../assets/js/home-social.js');
+  assert.equal(typeof initHomeSocialPreviews, 'function');
+  const { root, mounts, events } = documentFixture();
+  initHomeSocialPreviews(root, homeSocialPosts);
+  const original = mounts.map(x => x.frames[0]);
+  initHomeSocialPreviews(root, homeSocialPosts);
+  assert.deepEqual(mounts.map(x => x.frames.length), [1,1]);
+  assert.equal(events['freshher:languagechange'].length, 1);
+  for (const mount of mounts) {
+    const frame = mount.frames[0];
+    assert.equal(frame.src, resolveSocialPost(mount.dataset.socialMedia, homeSocialPosts[mount.dataset.socialMedia]).embedSrc);
+    assert.equal(frame.loading, 'lazy');
+    assert.equal(frame.title, translations.en[`social.${mount.dataset.socialMedia}.frameTitle`]);
+    assert.ok(!frame.allow.includes('autoplay'));
+  }
+  root.documentElement.lang = 'th'; events['freshher:languagechange'][0]();
+  assert.deepEqual(mounts.map(x => x.frames[0]), original);
+  for (const mount of mounts) assert.equal(mount.frames[0].title, translations.th[`social.${mount.dataset.socialMedia}.frameTitle`]);
+});
+
+test('invalid selections and a failed mount do not prevent the other preview', async () => {
+  const { homeSocialPosts } = await import('../assets/js/home-social-config.js');
+  const { initHomeSocialPreviews } = await import('../assets/js/home-social.js');
+  let f = documentFixture();
+  initHomeSocialPreviews(f.root, { ...homeSocialPosts, instagram: null });
+  assert.deepEqual(f.mounts.map(x => x.frames.length), [0,1]);
+  f = documentFixture(); f.mounts[0].append = () => { throw Error('mount failed'); };
+  assert.doesNotThrow(() => initHomeSocialPreviews(f.root, homeSocialPosts));
+  assert.equal(f.mounts[1].frames.length, 1);
 });
