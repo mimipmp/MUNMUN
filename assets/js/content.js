@@ -331,3 +331,31 @@ Object.assign(translations.th, {
   "munjai.color.mint": "มิ้นต์",
   "munjai.color.cream": "ครีม"
 });
+
+// Owner-selected Home social previews.
+Object.assign(translations.en, {
+  "social.eyebrow": "FROM OUR SOCIALS",
+  "social.title": "Catch up with MUNMUN",
+  "social.intro": "A few moments from our Instagram and TikTok.",
+  "social.instagram.open": "Open this post on Instagram",
+  "social.tiktok.open": "Open this video on TikTok",
+  "social.instagram.follow": "Visit our Instagram",
+  "social.tiktok.follow": "Visit our TikTok",
+  "social.previewHint": "If the preview doesn’t appear, open it on the platform.",
+  "social.unselected": "A selected post will appear here soon.",
+  "social.instagram.frameTitle": "Selected MUNMUN Instagram post",
+  "social.tiktok.frameTitle": "Selected MUNMUN TikTok video"
+});
+Object.assign(translations.th, {
+  "social.eyebrow": "เรื่องราวจากโซเชียลของเรา",
+  "social.title": "ติดตามเรื่องราวของ MUNMUN",
+  "social.intro": "เรื่องราวเล็ก ๆ จาก Instagram และ TikTok ของเรา",
+  "social.instagram.open": "เปิดโพสต์นี้บน Instagram",
+  "social.tiktok.open": "เปิดวิดีโอนี้บน TikTok",
+  "social.instagram.follow": "ไปที่ Instagram ของเรา",
+  "social.tiktok.follow": "ไปที่ TikTok ของเรา",
+  "social.previewHint": "หากไม่เห็นตัวอย่าง เปิดดูบนแพลตฟอร์มได้เลย",
+  "social.unselected": "เร็ว ๆ นี้จะมีโพสต์ที่เลือกไว้มาให้ชม",
+  "social.instagram.frameTitle": "โพสต์ Instagram ของ MUNMUN ที่เลือกไว้",
+  "social.tiktok.frameTitle": "วิดีโอ TikTok ของ MUNMUN ที่เลือกไว้"
+});

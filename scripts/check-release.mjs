@@ -8,6 +8,9 @@ import { validateContent } from './check-content.mjs';
 import { wardrobe } from '../assets/js/nmunjai/catalog.js';
 import { sitePages, getContactChannels } from '../assets/js/site-structure.js';
 import { syncSiteChrome } from './sync-site-chrome.mjs';
+import { homeSocialPosts } from '../assets/js/home-social-config.js';
+import { resolveSocialPost } from '../assets/js/home-social.js';
+import { syncHomeSocial } from './sync-home-social.mjs';
 
 export const requiredSlots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step-go', 'moment-commute', 'moment-classes', 'moment-presentation', 'moment-friends', 'story-team'];
 const attribute = (markup, name) => markup.match(new RegExp(`(?:^|\\s)${name}=["']([^"']*)["']`, 'i'))?.[1];
@@ -50,6 +53,11 @@ export function collectWardrobeReleaseIssues(catalog) {
   return catalog.artworkStatus === 'final' ? [] : ["Mascot artwork: N'Munjai uses temporary draft art; replace and approve the coordinated layers before publication."];
 }
 
+export function collectHomeSocialReleaseIssues(posts) {
+  return ['instagram', 'tiktok'].filter(platform => !resolveSocialPost(platform, posts?.[platform]))
+    .map(platform => `Home social: choose a valid public ${platform} post URL.`);
+}
+
 export function collectWardrobeAssetSources(catalog) {
   const sources = new Set([catalog.referenceSrc, catalog.defaultSrc, catalog.baseLayer.src]);
   for (const category of ['hair', 'shirt', 'accessory']) for (const style of catalog[category]) {
@@ -61,9 +69,10 @@ export function collectWardrobeAssetSources(catalog) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe)];
+  const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe), ...collectHomeSocialReleaseIssues(homeSocialPosts)];
   const projectRoot = fileURLToPath(new URL('../', import.meta.url));
   issues.push(...(await syncSiteChrome({ projectRoot, check: true })).errors);
+  issues.push(...(await syncHomeSocial({ projectRoot, check: true })).errors);
   const sources = new Set(collectWardrobeAssetSources(wardrobe));
   for (const page of sitePages) {
     const markup = await readFile(new URL(`../${page.file}`, import.meta.url), 'utf8');

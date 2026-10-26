@@ -12,7 +12,7 @@ export const homeGroups = [
   { id: 'home', labelKey: 'nav.home', href: '/#home', sectionIds: ['home', 'problem', 'meet-freshher'] },
   { id: 'why', labelKey: 'nav.why', href: '/#why-freshher', sectionIds: ['why-freshher'] },
   { id: 'how', labelKey: 'nav.how', href: '/#how-it-works', sectionIds: ['how-it-works', 'everyday-moments'] },
-  { id: 'story', labelKey: 'nav.story', href: '/#our-story', sectionIds: ['our-story', 'coming-soon'] },
+  { id: 'story', labelKey: 'nav.story', href: '/#our-story', sectionIds: ['our-story', 'coming-soon', 'social-media'] },
 ];
 
 export const navigationItems = [
