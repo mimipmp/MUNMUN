@@ -1,6 +1,6 @@
 # N’Munjai customization and download design
 
-**Status:** Draft for owner review. Planning only; implementation is not authorized yet.
+**Status:** Owner approved the proposal and authorized implementation on 26 October 2026. Implemented natively; see the companion plan and QA record.
 **Date:** 26 October 2026
 **Project:** `C:/Users/prima/Documents/VSCode/MUNMUN`
 **Source brief:** `D:/Mimi/3rd year/(SHE)EO/Website/nmunjai_description.png`
@@ -109,6 +109,6 @@ Keep EN/TH support through `freshher:languagechange` and `freshher.language`, cu
 
 Acceptance requires all 15 supplied hair variants reachable, all 945 catalog combinations valid, style/color independence, matching default and Reset, isolated option art, correct downloaded pixels and MIME types, recoverable errors, latest-selection-wins behavior, and responsive bilingual/keyboard use. Automated checks establish behavior and files; visual inspection establishes artwork fit.
 
-## Review boundary
+## Approval and implementation
 
-This document and the companion plan are proposals prepared in response to the owner’s planning-only request. Only the black-bob/gingham default has received an additional explicit answer. The three-category inventory, pink default, copy, output dimensions/backgrounds, and layout remain reviewable choices. Do not implement, create assets, install dependencies, publish, or change product files until the owner reviews the proposal and authorizes execution.
+The owner reviewed this proposal and authorized implementation on 26 October 2026. The pink default, three-category wardrobe, copy, layout, and export settings were implemented as proposed. Temporary artwork remains draft; feature approval does not mark artwork final or authorize publication.

@@ -21,7 +21,7 @@ test('direct HTTP loads work for both pages and every mascot asset type', async 
       const response = await fetch(base + path);
       assert.equal(response.status, 200);
       assert.match(response.headers.get('content-type'), /text\/html/);
-      assert.match(await response.text(), /Meet N'Munjai/);
+      assert.match(await response.text(), /Meet N’Munjai/);
     }
     for (const path of ['/contact', '/contact/', '/contact/index.html']) {
       const response = await fetch(base + path);

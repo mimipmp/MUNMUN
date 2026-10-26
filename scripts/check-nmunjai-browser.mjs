@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
 import { wardrobe } from '../assets/js/nmunjai/catalog.js';
+import { createDefaultOutfit, getOutfitLayers } from '../assets/js/nmunjai/outfit.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.MUNJAI_PLAYWRIGHT_MODULE || 'playwright');
 const output='output/playwright/nmunjai/2026-10-26';
@@ -118,6 +119,29 @@ try {
  await page.locator('#back-to-styling').click();assert.equal(await page.locator('#download-munjai').evaluate(x=>x===document.activeElement),true);
  pass('in-flight export locks reset and prevents duplicate downloads; Back restores styling focus');
 
+
+ // Inspect all artwork variants and overlap stress cases without generating 945 composite files.
+ const looks=[];const initial=createDefaultOutfit();
+ for(const category of ['hair','shirt','accessory'])for(const style of wardrobe[category])for(const variant of style.variants){looks.push({name:category+' / '+style.id+' / '+variant.color,outfit:{...initial,[category]:{style:style.id,color:variant.color}}});}
+ for(const hair of ['braids','double-buns'])for(const accessory of ['bow','headband'])looks.push({name:hair+' + '+accessory,outfit:{...initial,hair:{style:hair,color:'brown'},accessory:{style:accessory,color:'pink'}}});
+ const sheet=await context.newPage();
+ const layerHtml=layer=>'<img src="/'+layer.src+'" style="left:'+layer.x/794*100+'%;top:'+layer.y/776*100+'%;width:'+layer.width/794*100+'%;height:'+layer.height/776*100+'%">';
+ await sheet.setContent('<base href="'+base+'/"><style>body{margin:0;padding:12px;background:#fff5d0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;font:11px sans-serif;color:#294337}.look{background:#e5ead0;border-radius:10px;padding:6px;text-align:center}.stage{position:relative;aspect-ratio:794/776;overflow:hidden}.stage img{position:absolute;max-width:none}</style>'+looks.map(look=>'<div class="look"><div class="stage">'+getOutfitLayers(look.outfit).map(layerHtml).join('')+'</div>'+look.name+'</div>').join(''));
+ await sheet.setViewportSize({width:1800,height:1500});await sheet.locator('img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));await sheet.screenshot({path:output+'/all-artwork.png',fullPage:true});await sheet.close();pass('30 artwork variants and four overlap cases load for visual inspection');
+ for(const width of [320,390,768,1024,1440]) {
+  await page.setViewportSize({width,height:1000});
+  for(const language of ['en','th']) {
+   await page.locator('[data-language="'+language+'"]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+' '+language);
+   await page.locator('#download-munjai').click();assert.equal(await page.locator('#export-munjai').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'export '+width+' '+language);await page.locator('#back-to-styling').click();
+   if(width===390||width===1440){await page.evaluate(()=>{document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'});});await page.screenshot({path:output+'/'+width+'-'+language+'.png',fullPage:true});}
+  }
+ }
+ await page.setViewportSize({width:720,height:540});await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);assert.equal(await page.locator('.wardrobe-option label').first().evaluate(x=>getComputedStyle(x).transitionDuration),'0s');
+ pass('EN/TH editor and export fit 320–1440px and effective 200% zoom with reduced motion');
+ const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});const np=await nojs.newPage();await np.goto(base+'/nmunjai/');assert.equal(await np.locator('#dress-up-fallback img').isVisible(),true);assert.equal(await np.locator('#munjai-editor').isVisible(),false);assert.equal(await np.locator('#customize-munjai').isVisible(),false);await np.screenshot({path:output+'/no-javascript.png',fullPage:true});await nojs.close();
+ const denied=await browser.newContext();await denied.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('Denied');}}));const dp=await denied.newPage();await open(dp);await dp.locator('[data-language="th"]').click();assert.equal(await dp.locator('html').getAttribute('lang'),'th');await denied.close();pass('no-JavaScript default and denied-storage language/editor fallback');
+ await page.setViewportSize({width:390,height:844});await page.goto(base+'/');await page.locator('#menu-toggle').click();await page.locator('#primary-navigation a[href="/nmunjai/"]').click();await ready();await page.locator('#menu-toggle').click();await page.locator('#primary-navigation a[href="/#our-story"]').click();await page.waitForURL(base+'/#our-story');await page.goBack();await ready();await page.goForward();await page.waitForURL(base+'/#our-story');pass('mobile links and browser Back/Forward keep direct routes usable');
+
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);pass('normal flow has no page errors or missing requests');
  console.log(`Browser QA: ${checks} checks passed.`);
-} finally {if(browser)await browser.close();await new Promise(resolve=>server.close(resolve));}
+} finally {if(browser)await browser.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
