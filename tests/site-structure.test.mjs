@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { siteConfig } from '../assets/js/site-config.js';
 
 const expectedMenu = ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/'];
-const expectedSections = ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon'];
+const expectedSections = ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon', 'social-media'];
 
 test('four Home groups describe the full reading order and produce six menu destinations', async () => {
   const { homeGroups, navigationItems } = await import('../assets/js/site-structure.js');
@@ -14,7 +14,7 @@ test('four Home groups describe the full reading order and produce six menu dest
   assert.deepEqual(navigationItems.map(item => item.href), expectedMenu);
 });
 
-test('all eight Home sections retain baseline content, image slots, actions and deep links', async () => {
+test('nine Home sections retain approved content, image slots, actions and deep links', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const baseline = execFileSync('git', ['show', '05d5362:index.html'], { encoding: 'utf8' });
   const sections = source => [...source.matchAll(/<section id="([^"]+)"[\s\S]*?<\/section>/g)];
@@ -28,11 +28,16 @@ test('all eight Home sections retain baseline content, image slots, actions and 
     const current = sections(html).filter(match => match[1] === id);
     assert.equal(current.length, 1, id);
     const old = sections(baseline).find(match => match[1] === id);
-    assert.equal(normalize(current[0][0]), normalize(old[0]), `${id} content changed`);
+    if (id === 'how-it-works') {
+      assert.deepEqual([...current[0][0].matchAll(/<h3 data-i18n="how\.[^"]+">([^<]+)<\/h3>/g)].map(match => match[1]), ['01 — Press', '02 — Comb', '03 — Fresh']);
+      assert.equal((current[0][0].match(/class="step-card"/g) || []).length, 3);
+    } else {
+      assert.equal(normalize(current[0][0]), normalize(old[0]), `${id} content changed`);
+    }
   }
   assert.equal((html.match(/data-asset-slot=/g) || []).length, 10);
   const numbers = sections(html).filter(match => match[1] !== 'home').map(match => match[0].match(/class="section-number"[^>]*>(\d+)/)?.[1]);
-  assert.deepEqual(numbers, ['02', '03', '04', '05', '06', '07', '08']);
+  assert.deepEqual(numbers, ['02', '03', '04', '05', '06', '07', '08', '09']);
   assert.match(html, /href="#coming-soon"/);
 });
 

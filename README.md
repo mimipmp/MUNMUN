@@ -1,8 +1,8 @@
 # MUNMUN pre-launch website
 
-A static eight-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+A static nine-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
-Parts 1–8 are implemented for local preview. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final images/logo, owner copy approval, and native-device checks are still pending. The site has no signup backend, analytics, or runtime packages. Signup happens on the owner's external form; this page stores only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
+Parts 1–9 are implemented for local preview, including the owner-selected Instagram and TikTok previews. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final marketing images and native-device checks remain pending. The site has no signup backend or runtime packages; social previews load provider-hosted content in iframes. Signup happens on the owner's external form; local application storage holds only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
 
 ## Preview and checks
 
@@ -17,11 +17,34 @@ Open `http://127.0.0.1:4173/`. Keep the terminal running; Ctrl+C stops it. Use H
 ```powershell
 node --test --test-isolation=none
 node scripts/sync-site-chrome.mjs --check
+node scripts/sync-home-social.mjs --check
 node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
 
 The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. HTTP integration tests need localhost loopback access. The release check currently exits 1 with **11 expected issues**: ten homepage placeholder figures plus temporary mascot artwork. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
+
+## Home routine and social previews
+
+How It Works uses **Press. Comb. Fresh.** and matching Thai copy, retaining three cards and the original image slot identifiers. The last Home section, `#social-media`, follows Coming Soon and sits directly before the footer. Instagram is left and TikTok right from **1024px**; smaller widths stack Instagram above TikTok. Native iframe previews load lazily, with direct selected-item and profile links available independently, including without JavaScript. No host-triggered playback is added. Changing EN/TH updates the surrounding text and frame titles without replacing frames.
+
+Selected items live in `assets/js/home-social-config.js`, separate from the account URLs in `site-config.js`:
+
+- Instagram: `https://www.instagram.com/p/Derr4VgsHLP/`.
+- TikTok: `https://www.tiktok.com/@sheeo55/video/7699104466183671061` (resolved from the owner's `https://vt.tiktok.com/ZSgCpqYgn/`).
+
+To replace a selection, edit its canonical `permalink` and retain the supplied `sourceUrl` for provenance. Instagram supports public `/p/<id>/` and `/reel/<id>/` links; TikTok needs a full `/@<name>/video/<numeric-id>` link. Resolve a new short link once during authoring. Do not paste arbitrary embed HTML, tokens, or secrets. Then run:
+
+```powershell
+node scripts/sync-home-social.mjs
+node scripts/sync-home-social.mjs --check
+node scripts/check-content.mjs
+node scripts/check-release.mjs
+```
+
+`sync-home-social.mjs` owns only the `home-social` marker region in Home; header/footer markup remains owned by `sync-site-chrome.mjs`. Run **both generators** after changing an account/profile URL. A null/invalid selection creates an unavailable card, not an empty iframe, and the release check reports the missing selection. Public media availability and embedding permissions require a real browser check; links remain available if a provider cannot show its content.
+
+Optional deterministic browser checks use `node scripts/check-home-social-browser.mjs` with `MUNMUN_PLAYWRIGHT_MODULE` pointing to the same existing Playwright module as whole-site QA below. They intercept providers with test fixtures and do not depend on live availability. Real selected embeds were separately viewed in Edge, and TikTok playback was checked after a user click. See [routine QA](docs/qa/2026-10-26-home-routine.md) and [social preview QA](docs/qa/2026-10-26-home-social.md). With a restrictive hosting CSP, permit frames from `https://www.instagram.com` and `https://www.tiktok.com`; the host page needs no external script source for these previews.
 
 ## N'Munjai dressing room
 
@@ -46,7 +69,7 @@ Edit `assets/js/site-config.js` to maintain the supplied destinations:
 | `instagramUrl` | Supplied MUNMUN Instagram URL, including the owner's query string |
 | `tiktokUrl` | Supplied `sheeo55` TikTok URL, including the owner's query string |
 
-Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. After editing, run `node scripts/sync-site-chrome.mjs` so saved HTML also has the latest contact details and links without JavaScript, then run its `--check` mode and the other checks. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
+Missing or invalid fields keep their unavailable state without a clickable destination. Both waitlist links and social links open valid HTTPS destinations in a new tab with `noopener noreferrer`. Contact uses `mailto:`. After editing, run `node scripts/sync-site-chrome.mjs` and `node scripts/sync-home-social.mjs` so saved HTML also has the latest contact/profile links without JavaScript, then run their `--check` modes and the other checks. Reload after editing. Never put credentials or secrets in this public configuration file. URL validation checks syntax; manually verify ownership and where each real link leads.
 
 ## Contact Us and shared page layout
 

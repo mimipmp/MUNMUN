@@ -7,8 +7,8 @@ All current image figures are deliberately labeled placeholders. Supply the fina
 | `hero-product` | 4:5 / `asset-product` | Main product view |
 | `meet-product` | 4:5 / `asset-product` | Secondary product view |
 | `step-press` | 1:1 / `asset-step` | A person pressing once |
-| `step-brush` | 1:1 / `asset-step` | Brushing the area to refresh |
-| `step-go` | 1:1 / `asset-step` | Continuing with the day |
+| `step-brush` | 1:1 / `asset-step` | Combing the area to refresh |
+| `step-go` | 1:1 / `asset-step` | Enjoying the refreshed moment |
 | `moment-commute` | 4:3 / `asset-lifestyle` | After commuting |
 | `moment-classes` | 4:3 / `asset-lifestyle` | Between classes |
 | `moment-presentation` | 4:3 / `asset-lifestyle` | Before a presentation |
