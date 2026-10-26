@@ -9,3 +9,13 @@ Hair, shirts, and accessories are hand-authored SVG prototype art. Their shared 
 The catalog is `assets/js/nmunjai/catalog.js`. Asset paths are website-root-relative strings without a leading slash; the renderer adds the slash. IDs and translated label keys are separate from asset filenames. Final transparent PNGs can replace SVG entries by changing catalog paths. Supply both front/back hair layers (a transparent empty back layer is allowed), the base, three shirts and optional accessories in the same pose/registration. A changed pose requires updating the coordinated set.
 
 Keep `artworkStatus: 'draft'` until the owner approves final art. Review all 27 combinations at full size and mobile size after replacing assets; check face visibility, seam coverage, neckline, side hair, hands, and shoes. The release checker lists draft art separately from existing homepage placeholders.
+
+## 26 October customization revision
+
+Owner supplied 15 transparent 2048×2048 hair PNGs in `D:/Mimi/3rd year/(SHE)EO/Website/nmunjai_element`. Deployed copies preserve their bytes; `nmunjai-hair-sha256.json` pins SHA-256 values. Bob `<Color>_munjai.png`, braids `Braids_<color>.png`, double buns `Muay_<color>.png`. No recoloring or replacement hair was generated.
+
+The 794×776 logical stage is retained. Hair full-canvas rectangles: bob (-162,-160,1100,1100); braids (-235,-260,1210,1210); double buns (-238,-288,1260,1260). Thumbnail crops: bob (566,371,947,774); braids (652,499,818,772); double buns (644,517,785,466). All five colors share each style’s rectangle. Optional separate back layers are unnecessary for this supplied art.
+
+Nine garments and six accessories are self-contained, hand-authored temporary SVGs. All use full-stage placement. Garments: pink/mint/cream gingham, collared dress, pinafore. Accessories: pink/mint/cream bow and headband, plus layerless None. Existing generated base is reused without raster editing; fitting shows all three styles cover its scalp while preserving the face. The default is black bob, pink gingham with doll sleeves/lace, no accessory.
+
+`default-look.png` is the 1588×1552 transparent canvas composition of the same body/garment/hair rectangles used in the editor. Original `nongmunjai.png` and `draft-reference.png` remain unchanged as source history. Catalog remains draft; the old art contract above is historical and is superseded by these style/color variants and placement rectangles.
