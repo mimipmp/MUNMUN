@@ -27,8 +27,8 @@ test('mascot content validation detects missing Thai dynamic outfit labels', asy
   const { validateContent } = await import('../scripts/check-content.mjs');
   const html = await readFile(new URL('../nmunjai/index.html', import.meta.url), 'utf8');
   const th = { ...translations.th };
-  delete th['munjai.item.bun'];
-  assert.ok(validateContent(html, { en: translations.en, th }).includes('th: missing translation munjai.item.bun'));
+  delete th['munjai.style.double-buns'];
+  assert.ok(validateContent(html, { en: translations.en, th }).includes('th: missing translation munjai.style.double-buns'));
 });
 
 test('every visible translation hook has a nonempty English and Thai translation', async () => {
@@ -70,3 +70,4 @@ test('future image replacement alt text is included in bilingual hook validation
     'en: missing translation image.heroAlt', 'th: missing translation image.heroAlt',
   ]);
 });
+

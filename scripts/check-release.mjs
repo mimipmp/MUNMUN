@@ -50,12 +50,21 @@ export function collectWardrobeReleaseIssues(catalog) {
   return catalog.artworkStatus === 'final' ? [] : ["Mascot artwork: N'Munjai uses temporary draft art; replace and approve the coordinated layers before publication."];
 }
 
+export function collectWardrobeAssetSources(catalog) {
+  const sources = new Set([catalog.referenceSrc, catalog.defaultSrc, catalog.baseLayer.src]);
+  for (const category of ['hair', 'shirt', 'accessory']) for (const style of catalog[category]) {
+    if (style.thumbnailSrc) sources.add(style.thumbnailSrc);
+    for (const variant of style.variants) for (const layer of variant.layers) sources.add(layer.src);
+  }
+  return [...sources];
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe)];
   const projectRoot = fileURLToPath(new URL('../', import.meta.url));
   issues.push(...(await syncSiteChrome({ projectRoot, check: true })).errors);
-  const sources = new Set([wardrobe.referenceSrc, wardrobe.baseSrc]);
+  const sources = new Set(collectWardrobeAssetSources(wardrobe));
   for (const page of sitePages) {
     const markup = await readFile(new URL(`../${page.file}`, import.meta.url), 'utf8');
     issues.push(...validateContent(markup, translations, page).map(issue => `${page.file}: ${issue}`));
@@ -65,12 +74,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
   }
   for (const channel of getContactChannels(siteConfig)) sources.add(channel.iconSrc);
-  for (const category of ['hair', 'shirt', 'accessory']) {
-    for (const item of wardrobe[category]) {
-      if (item.thumbnailSrc) sources.add(item.thumbnailSrc);
-      for (const layer of item.layers) sources.add(layer.src);
-    }
-  }
   for (const source of sources) {
     const issue = await validateImageFile(source, fileURLToPath(new URL('../', import.meta.url)));
     if (issue) issues.push(issue);

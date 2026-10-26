@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Meet N'Munjai, MUNMUN's little companion. Mix hairstyles, outfits and accessories to make a look of your own.">
+  <meta name="description" content="Meet N’Munjai, a little reminder to like yourself. Create her look and download your own character.">
   <meta name="theme-color" content="#fff5d0">
-  <title>Dress up N'Munjai — MUNMUN</title>
+  <title>Meet N’Munjai — MUNMUN</title>
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/brand/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/brand/apple-touch-icon.png">
@@ -40,41 +40,43 @@
 </header>
 <!-- site-header:end -->
   <main id="main-content" tabindex="-1" class="container munjai-main">
-    <section class="munjai-intro" aria-labelledby="munjai-title">
-      <div>
-        <p class="eyebrow"><span class="fresh-dot" aria-hidden="true"></span><span data-i18n="munjai.eyebrow">A little friend, a little you</span></p>
-        <h1 id="munjai-title" data-i18n="munjai.title">Meet N'Munjai.</h1>
-      </div>
-      <p class="lead" data-i18n="munjai.intro">Our little companion with a big personality. Pick a hairstyle, find an outfit, and give her your own little twist.</p>
+ <section class="munjai-intro" aria-labelledby="munjai-title">
+  <div class="intro-copy">
+   <p class="eyebrow" data-i18n="munjai.eyebrow">A little reminder to like yourself</p>
+   <h1 id="munjai-title" data-i18n="munjai.title">Meet N’Munjai</h1>
+   <p class="lead" data-i18n="munjai.intro">A bright little girl with a warm smile, here to bring back the girl who liked herself before the world taught her otherwise.</p>
+   <p class="name-meaning" data-i18n="munjai.nameMeaning">Her name means confidence. A little of that lives in you, too.</p>
+   <p class="intro-story" data-i18n="munjai.story">She loves trying new looks and is always herself. Start with her gingham dress, then see where your imagination takes her.</p>
+   <button id="customize-munjai" class="button button-primary" type="button" aria-controls="munjai-editor" aria-expanded="false" hidden><span data-i18n="munjai.customize">custom your own n’munjai</span><span aria-hidden="true">↗</span></button>
+   <noscript><p data-i18n="munjai.noScript">Meet N’Munjai in her first little look. Enable JavaScript to dress her up and download your character.</p></noscript>
+  </div>
+  <figure id="dress-up-fallback" class="intro-portrait"><span class="portrait-spark" aria-hidden="true">✳</span><img src="/assets/images/nmunjai/default-look.png" alt="N’Munjai with a black bob, pink gingham dress with puff sleeves and a lace hem, and pink shoes." data-i18n-alt="munjai.defaultAlt" width="1588" height="1552"><figcaption><span aria-hidden="true">♡</span> <span data-i18n="munjai.nameMeaning">Her name means confidence. A little of that lives in you, too.</span></figcaption></figure>
+ </section>
+ <p id="outfit-status" role="status" aria-live="polite" aria-atomic="true" class="outfit-status"></p>
+ <section id="munjai-editor" class="munjai-editor" aria-labelledby="munjai-editor-title" hidden>
+  <div class="studio-heading"><span data-i18n="munjai.studio">THE DRESSING ROOM</span><span aria-hidden="true">✳</span></div>
+  <h2 id="munjai-editor-title" tabindex="-1" data-i18n="munjai.wardrobe">A little dress-up, a little you</h2>
+  <p class="wardrobe-intro" data-i18n="munjai.instructions">Pick a style, then a color. Every look is another way to be yourself.</p>
+  <div class="dress-up-layout">
+   <div class="preview-card"><p class="preview-label" data-i18n="munjai.preview">Your N’Munjai</p><div class="preview-orbit" aria-hidden="true"></div><div id="mascot-stage" class="mascot-stage" role="img" aria-label="N’Munjai" hidden></div></div>
+   <div class="wardrobe-panel">
+    <div class="category-controls" role="group" aria-label="Choose an element" data-i18n-aria-label="munjai.categoryGroup"><button type="button" data-category-trigger="hair" aria-pressed="true" aria-controls="panel-hair"><span data-i18n="munjai.hair">Hair</span></button><button type="button" data-category-trigger="shirt" aria-pressed="false" aria-controls="panel-shirt"><span data-i18n="munjai.shirt">Outfit</span></button><button type="button" data-category-trigger="accessory" aria-pressed="false" aria-controls="panel-accessory"><span data-i18n="munjai.accessory">Accessories</span></button></div>
+    <form id="dress-up-form" class="dress-up-form" hidden><section id="panel-hair" data-category-panel="hair" aria-label="Hair" data-i18n-aria-label="munjai.hair"><fieldset><legend data-i18n="munjai.chooseStyle">1. Choose a style</legend><div class="wardrobe-options" data-styles="hair"></div></fieldset><fieldset data-colors-fieldset="hair"><legend data-i18n="munjai.chooseColor">2. Choose a color</legend><div class="color-options" data-colors="hair"></div></fieldset></section><section id="panel-shirt" data-category-panel="shirt" aria-label="Outfit" data-i18n-aria-label="munjai.shirt" hidden><fieldset><legend data-i18n="munjai.chooseStyle">1. Choose a style</legend><div class="wardrobe-options" data-styles="shirt"></div></fieldset><fieldset data-colors-fieldset="shirt"><legend data-i18n="munjai.chooseColor">2. Choose a color</legend><div class="color-options" data-colors="shirt"></div></fieldset></section><section id="panel-accessory" data-category-panel="accessory" aria-label="Accessories" data-i18n-aria-label="munjai.accessory" hidden><fieldset><legend data-i18n="munjai.chooseStyle">1. Choose a style</legend><div class="wardrobe-options" data-styles="accessory"></div></fieldset><fieldset data-colors-fieldset="accessory"><legend data-i18n="munjai.chooseColor">2. Choose a color</legend><div class="color-options" data-colors="accessory"></div></fieldset></section>
+     <div class="wardrobe-actions"><button id="reset-outfit" class="button button-outline" type="button"><span aria-hidden="true">↺</span><span data-i18n="munjai.reset">Reset to default</span></button><p data-i18n="munjai.resetHint">Your look stays here until you refresh this page.</p></div>
+     <button id="download-munjai" class="button button-primary download-open" type="button" aria-controls="munjai-export" aria-expanded="false" disabled><span data-i18n="munjai.download.open">Download your N’Munjai</span><span aria-hidden="true">↓</span></button>
+    </form>
+    <section id="munjai-export" class="export-panel" aria-labelledby="munjai-export-title" hidden>
+     <h3 id="munjai-export-title" tabindex="-1" data-i18n="munjai.download.heading">Keep a little confidence</h3>
+     <fieldset><legend data-i18n="munjai.format">Choose a file format</legend><label class="format-option"><input type="radio" name="export-format" value="png" checked><span data-i18n="munjai.download.png">PNG · transparent background</span></label><label class="format-option"><input type="radio" name="export-format" value="jpg"><span data-i18n="munjai.download.jpg">JPG · cream background</span></label></fieldset>
+     <div class="export-actions"><button id="export-munjai" class="button button-primary" type="button" data-i18n="munjai.download.save">Download</button><button id="back-to-styling" class="text-link" type="button" data-i18n="munjai.download.back">Back to styling</button></div>
+     <p id="export-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
-    <div class="studio-heading"><span data-i18n="munjai.studio">THE DRESSING ROOM</span><span aria-hidden="true">✳</span><span class="studio-heading-line" aria-hidden="true"></span><span aria-hidden="true">01 / 03</span></div>
-    <section class="dress-up-layout" aria-label="The dressing room" data-i18n-aria-label="munjai.studio">
-      <div class="preview-card">
-        <p class="preview-label" data-i18n="munjai.preview">Your little creation</p>
-        <div class="preview-orbit" aria-hidden="true"></div>
-        <span class="preview-spark spark-one" aria-hidden="true">✧</span><span class="preview-spark spark-two" aria-hidden="true">✳</span>
-        <figure id="dress-up-fallback" class="mascot-fallback">
-          <img src="/assets/images/nmunjai/draft-reference.png" alt="Draft illustration of N'Munjai with a brown bob, green tunic and pink shoes." data-i18n-alt="munjai.referenceAlt" width="794" height="776">
-        </figure>
-        <div id="mascot-stage" class="mascot-stage" role="img" aria-label="N'Munjai" hidden></div>
-        <p class="preview-bottom" data-i18n="munjai.note">A tiny moment of play, made for you.</p>
-      </div>
-      <div class="wardrobe-panel">
-        <h2 data-i18n="munjai.wardrobe">Make it her own</h2>
-        <p class="wardrobe-intro" data-i18n="munjai.instructions">Choose a little of this, a little of that. Every pick appears on her right away.</p>
-        <p id="outfit-status" role="status" aria-live="polite" aria-atomic="true" class="outfit-status"></p>
-        <noscript><p class="noscript-note" data-i18n="munjai.noScript">Meet our draft mascot below. Enable JavaScript to try different hairstyles and outfits.</p></noscript>
-        <form id="dress-up-form" class="dress-up-form" hidden>
-          <fieldset><legend><span class="category-number" aria-hidden="true">01</span><span data-i18n="munjai.hair">Hairstyle</span></legend><div class="wardrobe-options" data-category="hair"></div></fieldset>
-          <fieldset><legend><span class="category-number" aria-hidden="true">02</span><span data-i18n="munjai.shirt">Outfit</span></legend><div class="wardrobe-options" data-category="shirt"></div></fieldset>
-          <fieldset><legend><span class="category-number" aria-hidden="true">03</span><span data-i18n="munjai.accessory">Finishing touch</span></legend><div class="wardrobe-options" data-category="accessory"></div></fieldset>
-          <div class="wardrobe-actions"><button id="reset-outfit" class="button button-outline" type="button"><span aria-hidden="true">↺</span><span data-i18n="munjai.reset">Start fresh</span></button><p data-i18n="munjai.resetHint">Your choices stay here until you refresh the page.</p></div>
-        </form>
-      </div>
-    </section>
-    <aside class="draft-note"><span aria-hidden="true">✳</span><p data-i18n="munjai.draft">A little work in progress. This is our draft mascot; her final look is on the way.</p><img src="/assets/images/nmunjai/draft-reference.png" alt="" width="60" height="59" loading="lazy"></aside>
-    <div class="munjai-footer"><a href="/" class="text-link"><span aria-hidden="true">←</span> <span data-i18n="munjai.back">Back to MUNMUN</span></a><span class="mini-wordmark" aria-hidden="true"><img src="/assets/images/brand/munmun-logo.png" alt="" width="32" height="32"> / N'MUNJAI</span></div>
-  </main>
+   </div>
+  </div>
+  <aside class="draft-note"><span aria-hidden="true">✳</span><p data-i18n="munjai.draft">Some outfits and accessories are temporary artwork while N’Munjai’s wardrobe grows.</p></aside>
+ </section>
+ <div class="munjai-footer"><a href="/" class="text-link"><span aria-hidden="true">←</span> <span data-i18n="munjai.back">Back to MUNMUN</span></a><span aria-hidden="true">MUNMUN / N’MUNJAI</span></div>
+</main>
   <!-- site-footer:start -->
 <footer class="site-footer">
   <div class="container footer-main">
