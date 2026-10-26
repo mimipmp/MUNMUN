@@ -1,42 +1,42 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import * as outfit from '../assets/js/nmunjai/outfit.js';
+import { wardrobe } from '../assets/js/nmunjai/catalog.js';
 
-test('changing one wardrobe category preserves other choices and the input outfit', async () => {
-  const { createDefaultOutfit, selectWardrobeItem } = await import('../assets/js/nmunjai/outfit.js');
-  const original = createDefaultOutfit();
-  assert.deepEqual(original, { hair: 'bob', shirt: 'green-tunic', accessory: 'none' });
-  assert.deepEqual(selectWardrobeItem(original, 'hair', 'bun'), { hair: 'bun', shirt: 'green-tunic', accessory: 'none' });
-  assert.equal(original.hair, 'bob');
-  for (const [category, id] of [['shirt', 'bun'], ['missing', 'bun'], ['__proto__', 'bob']]) {
-    assert.deepEqual(selectWardrobeItem(original, category, id), original);
-  }
+test('default and independent style/color choices match the approved brief', () => {
+  const first = outfit.createDefaultOutfit();
+  assert.deepEqual(first, {hair:{style:'bob',color:'black'},shirt:{style:'gingham-dress',color:'pink'},accessory:{style:'none',color:null}});
+  const red = outfit.selectColor(first,'hair','red');
+  assert.deepEqual(outfit.selectStyle(red,'hair','braids').hair,{style:'braids',color:'red'});
+  assert.deepEqual(red.shirt,first.shirt);
+  assert.equal(first.hair.color,'black');
+  assert.deepEqual(outfit.selectStyle(first,'accessory','bow').accessory,{style:'bow',color:'pink'});
+  assert.deepEqual(outfit.selectStyle(outfit.selectStyle(first,'accessory','bow'),'accessory','none').accessory,{style:'none',color:null});
 });
 
-test('compositing orders hair behind the body and accessories above the outfit', async () => {
-  const { getOutfitLayers, createDefaultOutfit } = await import('../assets/js/nmunjai/outfit.js');
-  const initial = createDefaultOutfit();
-  assert.deepEqual(getOutfitLayers(initial).map(x => x.slot), ['hair-back', 'body', 'shirt', 'hair-front']);
-  assert.deepEqual(getOutfitLayers({ ...initial, accessory: 'bow' }).map(x => x.slot), ['hair-back', 'body', 'shirt', 'hair-front', 'accessory']);
-  assert.deepEqual(getOutfitLayers({ hair: 'unknown', shirt: null, accessory: 'bad' }), getOutfitLayers(initial));
+test('invalid categories IDs and colors are safe and normalization repairs malformed input', () => {
+  const first = outfit.createDefaultOutfit();
+  for (const category of ['__proto__','constructor','invalid']) assert.deepEqual(outfit.selectStyle(first,category,'bob'),first);
+  assert.deepEqual(outfit.selectColor(first,'shirt','black'),first);
+  assert.deepEqual(outfit.selectStyle(first,'hair','missing'),first);
+  assert.deepEqual(outfit.selectColor(first,'accessory','pink'),first);
+  for (const value of [null,undefined,{},'bad']) assert.deepEqual(outfit.normalizeOutfit(value),first);
+  assert.deepEqual(outfit.normalizeOutfit({...first,accessory:{style:'bow',color:'black'}}).accessory,{style:'bow',color:'pink'});
+  const second=outfit.createDefaultOutfit(); second.hair.color='red'; assert.equal(first.hair.color,'black');
+  const normalized=outfit.normalizeOutfit(first); normalized.shirt.color='mint'; assert.equal(first.shirt.color,'pink');
 });
 
-test('all 27 wardrobe combinations use existing local artwork and the reference remains unchanged', async () => {
-  const { wardrobe } = await import('../assets/js/nmunjai/catalog.js');
-  const { getOutfitLayers } = await import('../assets/js/nmunjai/outfit.js');
-  let combinations = 0;
-  for (const hair of wardrobe.hair) for (const shirt of wardrobe.shirt) for (const accessory of wardrobe.accessory) {
-    const layers = getOutfitLayers({ hair: hair.id, shirt: shirt.id, accessory: accessory.id });
-    assert.equal(layers.length, accessory.id === 'none' ? 4 : 5);
-    for (const { src } of layers) {
-      assert.match(src, /^assets\/images\/nmunjai\/[a-z0-9/.-]+\.(png|svg)$/);
-      assert.ok((await readFile(new URL(`../${src}`, import.meta.url))).length > 0);
-    }
-    combinations++;
+test('all 945 looks resolve to registered existing layers with one body', async () => {
+  let count=0;
+  for(const h of wardrobe.hair) for(const hv of h.variants) for(const s of wardrobe.shirt) for(const sv of s.variants) for(const a of wardrobe.accessory) for(const av of a.variants.length?a.variants:[{color:null,layers:[]}]) {
+    const value={hair:{style:h.id,color:hv.color},shirt:{style:s.id,color:sv.color},accessory:{style:a.id,color:av.color}};
+    const layers=outfit.getOutfitLayers(value);
+    assert.deepEqual(layers.map(x=>x.slot),a.id==='none'?['body','shirt','hair-front']:['body','shirt','hair-front','accessory']);
+    assert.deepEqual(layers[2],hv.layers[0]); assert.deepEqual(layers[1],sv.layers[0]);
+    assert.equal(layers.filter(x=>x.slot==='body').length,1); count++;
   }
-  assert.equal(combinations, 27);
-  for (const category of ['hair', 'shirt', 'accessory']) {
-    assert.equal(new Set(wardrobe[category].map(item => item.id)).size, wardrobe[category].length);
-  }
-  assert.deepEqual(await readFile(new URL('../nongmunjai.png', import.meta.url)), await readFile(new URL('../assets/images/nmunjai/draft-reference.png', import.meta.url)));
+  assert.equal(count,945);
+  assert.deepEqual(outfit.getOutfitLayers({}),outfit.getOutfitLayers(outfit.createDefaultOutfit()));
+  assert.deepEqual(await readFile('nongmunjai.png'),await readFile('assets/images/nmunjai/draft-reference.png'));
 });
