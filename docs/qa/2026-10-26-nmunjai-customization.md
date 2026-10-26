@@ -55,3 +55,7 @@ Full-stage placement is (0,0,794,776). Hair rectangles are bob (-162,-160,1100,1
 Native Safari/iOS and Chrome/Android saving dialogs were **not tested**: those devices are unavailable here. Edge responsive emulation verifies layout, not native mobile download behavior. Character garments/accessories remain temporary artwork; publication/final-art approval is separate. No merge, remote push, or publication was performed.
 
 Implementation decisions: used a dedicated feature branch in the supplied checkout rather than creating another worktree; used PowerShell/direct Node commands because the skill’s Bash helpers are unavailable; migrated the HTTP test’s old ASCII apostrophe to the approved title. These do not change the approved product behavior.
+
+## Independent final review
+
+Fresh reviewer inspected `16045fd..39c27a03`, the implementation/spec/plan, artwork sheet, Thai mobile screenshot, and test evidence. Verdict: **Ready**, with no Critical, Important, or Minor findings and no behaviors declined as outside scope. Reviewer independently reran all 12 feature tests and directly compared all 15 deployed hair PNGs against their supplied originals; every hash matched. The final committed implementation was also verified with 57/57 Node tests, 17/17 Edge browser groups, content checks, and shared markup checks. Native mobile limits and existing release warnings remain as described above.
