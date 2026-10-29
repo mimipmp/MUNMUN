@@ -1,9 +1,9 @@
 import { wardrobe, categories } from './catalog.js';
 /** @typedef {{style:string,color:string|null}} Choice */
-/** @typedef {{hair:Choice,shirt:Choice,accessory:Choice}} Outfit */
+/** @typedef {{hair:Choice,shirt:Choice,shoes:Choice,accessory:Choice}} Outfit */
 /** @returns {Outfit} */
 export function createDefaultOutfit() {
-  return { hair: { style: 'bob', color: 'black' }, shirt: { style: 'gingham-dress', color: 'pink' }, accessory: { style: 'none', color: null } };
+  return { hair: { style: 'bob', color: 'black' }, shirt: { style: 'original-dress', color: 'mint' }, shoes: { style: 'flats', color: 'pink' }, accessory: { style: 'none', color: null } };
 }
 /** @param {unknown} value @returns {Outfit} */
 export function normalizeOutfit(value) {
@@ -40,6 +40,6 @@ export function getOutfitLayers(outfit) {
     const style = wardrobe[category].find(item => item.id === choice.style);
     return style.variants.find(variant => variant.color === choice.color)?.layers ?? [];
   });
-  const order = ['hair-back', 'body', 'shirt', 'hair-front', 'accessory'];
-  return [wardrobe.baseLayer, ...layers].map(layer => ({ ...layer })).sort((a,b) => order.indexOf(a.slot) - order.indexOf(b.slot));
+  const order = ['body', 'shoes', 'shirt', 'head', 'hair-front', 'accessory'];
+  return [wardrobe.baseLayer, wardrobe.headLayer, ...layers].map(layer => ({ ...layer })).sort((a,b) => order.indexOf(a.slot) - order.indexOf(b.slot));
 }

@@ -1,0 +1,152 @@
+[
+  {
+    "source": "Black_munjai.png",
+    "deployed": "assets/images/nmunjai/hair/bob-black.png",
+    "sha256": "f951a52b811f698b5fdbb01b4259ebbb9756dbd019cdf69f765ff44d076a4e23"
+  },
+  {
+    "source": "Braids_black.png",
+    "deployed": "assets/images/nmunjai/hair/braids-black.png",
+    "sha256": "7525cb22d306061280cf6af812c8f7b95ab6beb5c92023894fcc9fe5c27209c3"
+  },
+  {
+    "source": "Muay_black.png",
+    "deployed": "assets/images/nmunjai/hair/double-buns-black.png",
+    "sha256": "8e4796112d97bb78fa60f0045468504a8e704817b4bf7a9972390638b14ffd3b"
+  },
+  {
+    "source": "Longhair_black.png",
+    "deployed": "assets/images/nmunjai/hair/long-hair-black.png",
+    "sha256": "1294e93865d0ac5ce2ed0546af76afa57c8e110742d74d16c826c763dcd8ab18"
+  },
+  {
+    "source": "Brown_munjai.png",
+    "deployed": "assets/images/nmunjai/hair/bob-brown.png",
+    "sha256": "d51cade006a971f225b11e45afeaf38bd6c5597550fdf2bf50dbb65ad3d7adce"
+  },
+  {
+    "source": "Braids_brown.png",
+    "deployed": "assets/images/nmunjai/hair/braids-brown.png",
+    "sha256": "689c25bbaae4a2e210daf5e860acc9db7511898419c1991c1c1a32a2b67f9267"
+  },
+  {
+    "source": "Muay_brown.png",
+    "deployed": "assets/images/nmunjai/hair/double-buns-brown.png",
+    "sha256": "49d31d81d683ff53358f01986c910ca1dbf838359d1eb934e181cf4d11a7cb17"
+  },
+  {
+    "source": "Linghair_brown.png",
+    "deployed": "assets/images/nmunjai/hair/long-hair-brown.png",
+    "sha256": "65a1647b99c21cf6300969a7d9ec23e98d8773a3a08ab5ce999b17825362ec9c"
+  },
+  {
+    "source": "Lightbrown_munjai.png",
+    "deployed": "assets/images/nmunjai/hair/bob-lightbrown.png",
+    "sha256": "58e1433a7212cad73df3a0e6d21863bf042931a0abb22e7e2ade4a50c3e92d99"
+  },
+  {
+    "source": "Braids_lightbrown.png",
+    "deployed": "assets/images/nmunjai/hair/braids-lightbrown.png",
+    "sha256": "041281c20d81c82d31bd4392cd9c073f9788b28bf79ce72a5107d9b879025836"
+  },
+  {
+    "source": "Muay_lightbrown.png",
+    "deployed": "assets/images/nmunjai/hair/double-buns-lightbrown.png",
+    "sha256": "cdb4ea26b59d1a43a88f76bca92add30f187daf2a14d032e955300fd3b13a830"
+  },
+  {
+    "source": "Longhair_lightbrown.png",
+    "deployed": "assets/images/nmunjai/hair/long-hair-lightbrown.png",
+    "sha256": "52a396fbbc3d42fefe0d45697dade2f2b32ae11613ac09a6ecffb6fac74fcf80"
+  },
+  {
+    "source": "Blond_munjai.png",
+    "deployed": "assets/images/nmunjai/hair/bob-blond.png",
+    "sha256": "e0740ba5d7194933edaeeb47ae9425837b249f8900d5a1a75054ad94c7c7304f"
+  },
+  {
+    "source": "Braids_blond.png",
+    "deployed": "assets/images/nmunjai/hair/braids-blond.png",
+    "sha256": "cb0546495afe949910fe9229f694cf9a77c9ad6dc5d3110903efb27f2f002115"
+  },
+  {
+    "source": "Muay_blond.png",
+    "deployed": "assets/images/nmunjai/hair/double-buns-blond.png",
+    "sha256": "8891bdadcc32bb9c804c87b984dd54e792913963dbc7fd5870ffb8a109208cce"
+  },
+  {
+    "source": "Longhair_blond.png",
+    "deployed": "assets/images/nmunjai/hair/long-hair-blond.png",
+    "sha256": "6f735b229154b228d9b9888af645187a66684023e0f7baee61ea5745165ed52f"
+  },
+  {
+    "source": "Red_munjai.png",
+    "deployed": "assets/images/nmunjai/hair/bob-red.png",
+    "sha256": "eeea5d89b0c19c3f38bcfd07dd9ced54e8a5854fb66bae60c0546c4709527049"
+  },
+  {
+    "source": "Braids_red.png",
+    "deployed": "assets/images/nmunjai/hair/braids-red.png",
+    "sha256": "2abeadebf728fe10a97b8da4be2531c82af1bd766999933c81d0fcb187db75eb"
+  },
+  {
+    "source": "Muay_red.png",
+    "deployed": "assets/images/nmunjai/hair/double-buns-red.png",
+    "sha256": "d993b1f3dacf7ab46d6ea4b2695916161aff62d8bc6522d2e4b6616ba5c23dfc"
+  },
+  {
+    "source": "Longhair_red.png",
+    "deployed": "assets/images/nmunjai/hair/long-hair-red.png",
+    "sha256": "4e05de6523c781c9e916523e9d8062c6853b11f1dc20159c409d37ecd93794ec"
+  },
+  {
+    "source": "Head_Munjai.png",
+    "deployed": "assets/images/nmunjai/head.png",
+    "sha256": "51a19f7c327225aa1e658f4d70bc77b41125d63f3abe9ce5c453e39b88540b8d"
+  },
+  {
+    "source": "Original_dress.png",
+    "deployed": "assets/images/nmunjai/outfits/original-dress-mint.png",
+    "sha256": "fc51c3b79853df865311c80ddd184201d2c19209a2410f62ed9c61cb62295536"
+  },
+  {
+    "source": "Purple dress.png",
+    "deployed": "assets/images/nmunjai/outfits/original-dress-purple.png",
+    "sha256": "98567139b247dbed1e6b9c423f5619d46681d231596bd2b755f14d6ef5dce7f3"
+  },
+  {
+    "source": "Pinkshirt.png",
+    "deployed": "assets/images/nmunjai/outfits/daisy-outfit-pink.png",
+    "sha256": "3f77a7cb592cc2efedf8ebb32223eabb70b66015c60d59cd1baf5fd46d4f0b77"
+  },
+  {
+    "source": "Blue shirt.png",
+    "deployed": "assets/images/nmunjai/outfits/daisy-outfit-blue.png",
+    "sha256": "05bc33b7bd7d692a4611a38f34c2653b54506e2a1ef92871a1ce434020ae996f"
+  },
+  {
+    "source": "Pink shoes.png",
+    "deployed": "assets/images/nmunjai/shoes/flats-pink.png",
+    "sha256": "2b356ac40b19f30de17e8ee7ed330dffbee1fabc05bfeca6d71def181e14a07b"
+  },
+  {
+    "source": "Brown shoes.png",
+    "deployed": "assets/images/nmunjai/shoes/flats-brown.png",
+    "sha256": "96af0520bbdef0b0f696405dbebc2743a0229785c5b77ee887d6a9ef3a58d189"
+  },
+  {
+    "source": "Bow.png",
+    "deployed": "assets/images/nmunjai/accessories/bow-pink.png",
+    "sha256": "08e9198a321cf601ccbaf6e02f671b7efd68af5775b2690e4050a8c4be4a6d22"
+  },
+  {
+    "source": "Daisy clip.png",
+    "deployed": "assets/images/nmunjai/accessories/daisy-clip-blue.png",
+    "sha256": "43e25002bd1a325a45be73d260afbbc7f13f14412b75e06898ca12be49c1e4ab"
+  },
+  {
+    "source": "Teddy.png",
+    "deployed": "assets/images/nmunjai/accessories/teddy-brown.png",
+    "sha256": "90f2ca9fd1bc73c0b649a10b481ed99e9bb2b63bf97b8355aa61c3162436bc8b"
+  }
+]

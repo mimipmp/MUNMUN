@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { mkdir, readFile } from 'node:fs/promises';
 import { createPreviewServer } from './serve.mjs';
-import { wardrobe } from '../assets/js/nmunjai/catalog.js';
+import { wardrobe, categories } from '../assets/js/nmunjai/catalog.js';
 import { createDefaultOutfit, getOutfitLayers } from '../assets/js/nmunjai/outfit.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.MUNJAI_PLAYWRIGHT_MODULE || 'playwright');
-const output='output/playwright/nmunjai/2026-10-26';
+const output='output/playwright/nmunjai/2026-10-29';
 await mkdir(output,{recursive:true});
 const server=createPreviewServer(); await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -31,7 +31,7 @@ try {
  await page.screenshot({path:output+'/intro-desktop.png',fullPage:true});
  await page.locator('#customize-munjai').click();
  assert.equal(await page.locator('#munjai-editor-title').evaluate(x=>x===document.activeElement),true);
- assert.equal(await page.locator('#mascot-stage img').count(),3);
+ assert.equal(await page.locator('#mascot-stage img').count(),5);
  pass('default story precedes explicit customization and focus enters editor');
  assert.ok(await page.locator('[data-element-thumbnail]').evaluateAll(xs=>xs.every(x=>x.querySelectorAll('image').length===1&&!/base\.png/.test(x.innerHTML))));
  assert.ok(await page.locator('[data-category-panel="hair"] fieldset').evaluateAll(xs=>xs[0].textContent.includes('Choose a style')&&xs[1].textContent.includes('Choose a color')));
@@ -40,9 +40,15 @@ try {
   await pick('hair','style',style.id);
   for(const v of style.variants){await pick('hair','color',v.color);assert.ok((await page.locator('#mascot-stage img[data-layer="hair-front"]').getAttribute('src')).endsWith(`${style.id}-${v.color}.png`));}
  }
- assert.equal((await values())['shirt-style'],'gingham-dress');pass('all 15 supplied hair variants load without changing the outfit');
- await pick('shirt','style','pinafore');await pick('shirt','color','mint');await pick('shirt','style','collared-dress');assert.equal((await values())['shirt-color'],'mint');
- await pick('accessory','style','bow');await pick('accessory','color','cream');await pick('accessory','style','none');
+ assert.equal((await values())['shirt-style'],'original-dress');pass('all 20 supplied hair variants load without changing the outfit');
+ for(const category of ['shirt','shoes','accessory'])for(const style of wardrobe[category]) {
+  await pick(category,'style',style.id);
+  for(const variant of style.variants){await pick(category,'color',variant.color);assert.equal((await values())[category+'-color'],variant.color);}
+ }
+ await pick('shirt','style','original-dress');await pick('shirt','color','purple');await pick('shirt','style','daisy-outfit');assert.equal((await values())['shirt-color'],'pink');
+ await pick('shirt','color','blue');await pick('shoes','color','brown');assert.equal((await values())['shirt-color'],'blue');
+ await pick('hair','style','long-hair');assert.equal((await values())['hair-color'],'red');assert.equal((await values())['shoes-color'],'brown');
+ await pick('accessory','style','bow');assert.equal((await values())['accessory-color'],'pink');await pick('accessory','style','none');
  assert.equal(await page.locator('[data-colors-fieldset="accessory"]').isVisible(),false);assert.equal(await page.locator('#mascot-stage img[data-layer="accessory"]').count(),0);
  pass('style keeps color and other categories; None removes accessory and color controls');
  const before=await values();await page.locator('[data-language="th"]').click();assert.deepEqual(await values(),before);assert.match(await page.title(),/น้องมั่นใจ/);await page.locator('[data-language="en"]').click();
@@ -66,9 +72,9 @@ try {
  await resetPage.route('**/bob-red.png',async route=>{await resetGate;await route.continue();});await open(resetPage);
  await resetPage.locator('label[for="wardrobe-hair-color-red"]').click();await resetPage.locator('#reset-outfit').click();await ready(resetPage);releaseReset();await resetPage.waitForTimeout(200);
  assert.equal((await values(resetPage))['hair-color'],'black');await resetContext.close();pass('Reset cancels pending choices and restores the approved default');
- const failed=await browser.newContext();const fp=await failed.newPage();await fp.route('**/base.png',route=>route.abort());await fp.goto(base+'/nmunjai/');await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));
+ const failed=await browser.newContext();const fp=await failed.newPage();await fp.route('**/body-support.svg',route=>route.abort());await fp.goto(base+'/nmunjai/');await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));
  assert.equal(await fp.locator('#customize-munjai').isVisible(),false);assert.equal(await fp.locator('#dress-up-fallback img').isVisible(),true);
- await fp.unroute('**/base.png');await open(fp);await fp.route('**/bob-red.png',route=>route.abort());await fp.locator('label[for="wardrobe-hair-color-red"]').click();await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));assert.equal((await values(fp))['hair-color'],'black');await failed.close();
+ await fp.unroute('**/body-support.svg');await open(fp);await fp.route('**/bob-red.png',route=>route.abort());await fp.locator('label[for="wardrobe-hair-color-red"]').click();await fp.waitForFunction(()=>document.querySelector('#outfit-status').textContent.includes('could not load'));assert.equal((await values(fp))['hair-color'],'black');await failed.close();
  pass('failed initial and subsequent loads retain default or committed complete character');
 
  await page.locator('#reset-outfit').click();await ready();
@@ -80,7 +86,7 @@ try {
   const a=pixels(generated),b=pixels(original);return a.every((v,i)=>v===b[i]);
  });
  assert.ok(defaultPixels);pass('intro artwork and editable default export are pixel-identical');
- await pick('hair','style','double-buns');await pick('hair','color','brown');await pick('shirt','style','pinafore');await pick('shirt','color','mint');await pick('accessory','style','bow');await pick('accessory','color','cream');
+ await pick('hair','style','double-buns');await pick('hair','color','brown');await pick('shirt','style','daisy-outfit');await pick('shirt','color','blue');await pick('shoes','color','brown');await pick('accessory','style','teddy');
  await page.locator('#download-munjai').click();assert.equal(await page.locator('#munjai-export-title').evaluate(x=>x===document.activeElement),true);
  const downloads=[];page.on('download',d=>downloads.push(d));
  for(const format of ['png','jpg']) {
@@ -120,18 +126,18 @@ try {
  pass('in-flight export locks reset and prevents duplicate downloads; Back restores styling focus');
 
 
- // Inspect all artwork variants and overlap stress cases without generating 945 composite files.
+ // Inspect all artwork variants and overlap stress cases without generating 640 composite files.
  const looks=[];const initial=createDefaultOutfit();
- for(const category of ['hair','shirt','accessory'])for(const style of wardrobe[category])for(const variant of style.variants){looks.push({name:category+' / '+style.id+' / '+variant.color,outfit:{...initial,[category]:{style:style.id,color:variant.color}}});}
- for(const hair of ['braids','double-buns'])for(const accessory of ['bow','headband'])looks.push({name:hair+' + '+accessory,outfit:{...initial,hair:{style:hair,color:'brown'},accessory:{style:accessory,color:'pink'}}});
+ for(const category of categories)for(const style of wardrobe[category])for(const variant of style.variants){looks.push({name:category+' / '+style.id+' / '+variant.color,outfit:{...initial,[category]:{style:style.id,color:variant.color}}});}
+ for(const hair of ['braids','double-buns','long-hair'])for(const accessory of ['bow','daisy-clip','teddy'])looks.push({name:hair+' + '+accessory,outfit:{...initial,hair:{style:hair,color:'brown'},accessory:{style:accessory,color:wardrobe.accessory.find(s=>s.id===accessory).defaultColor}}});
  const sheet=await context.newPage();
  const layerHtml=layer=>'<img src="/'+layer.src+'" style="left:'+layer.x/794*100+'%;top:'+layer.y/776*100+'%;width:'+layer.width/794*100+'%;height:'+layer.height/776*100+'%">';
  await sheet.setContent('<base href="'+base+'/"><style>body{margin:0;padding:12px;background:#fff5d0;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;font:11px sans-serif;color:#294337}.look{background:#e5ead0;border-radius:10px;padding:6px;text-align:center}.stage{position:relative;aspect-ratio:794/776;overflow:hidden}.stage img{position:absolute;max-width:none}</style>'+looks.map(look=>'<div class="look"><div class="stage">'+getOutfitLayers(look.outfit).map(layerHtml).join('')+'</div>'+look.name+'</div>').join(''));
- await sheet.setViewportSize({width:1800,height:1500});await sheet.locator('img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));await sheet.screenshot({path:output+'/all-artwork.png',fullPage:true});await sheet.close();pass('30 artwork variants and four overlap cases load for visual inspection');
+ await sheet.setViewportSize({width:1800,height:1500});await sheet.locator('img').evaluateAll(xs=>Promise.all(xs.map(x=>x.decode())));await sheet.screenshot({path:output+'/all-artwork.png',fullPage:true});await sheet.close();pass('29 selectable artwork variants and nine overlap cases load for visual inspection');
  for(const width of [320,390,768,1024,1440]) {
   await page.setViewportSize({width,height:1000});
   for(const language of ['en','th']) {
-   await page.locator('[data-language="'+language+'"]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+' '+language);
+   await page.locator('[data-language="'+language+'"]').click();for(const category of categories){await page.locator('[data-category-trigger="'+category+'"]').click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+' '+language+' '+category);}assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,width+' '+language);
    await page.locator('#download-munjai').click();assert.equal(await page.locator('#export-munjai').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'export '+width+' '+language);await page.locator('#back-to-styling').click();
    if(width===390||width===1440){await page.evaluate(()=>{document.activeElement.blur();window.scrollTo({top:0,behavior:'instant'});});await page.screenshot({path:output+'/'+width+'-'+language+'.png',fullPage:true});}
   }

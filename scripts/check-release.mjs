@@ -5,7 +5,7 @@ import { validateDestinations } from '../assets/js/external-links.js';
 import { siteConfig } from '../assets/js/site-config.js';
 import { translations } from '../assets/js/content.js';
 import { validateContent } from './check-content.mjs';
-import { wardrobe } from '../assets/js/nmunjai/catalog.js';
+import { wardrobe, categories } from '../assets/js/nmunjai/catalog.js';
 import { sitePages, getContactChannels } from '../assets/js/site-structure.js';
 import { syncSiteChrome } from './sync-site-chrome.mjs';
 import { homeSocialPosts } from '../assets/js/home-social-config.js';
@@ -50,7 +50,7 @@ export async function validateImageFile(source, projectRoot) {
 }
 
 export function collectWardrobeReleaseIssues(catalog) {
-  return catalog.artworkStatus === 'final' ? [] : ["Mascot artwork: N'Munjai uses temporary draft art; replace and approve the coordinated layers before publication."];
+  return catalog.artworkStatus === 'final' ? [] : ["Mascot artwork: N'Munjai uses supplied elements with a draft supporting body; approve the complete composition before publication."];
 }
 
 export function collectHomeSocialReleaseIssues(posts) {
@@ -59,8 +59,8 @@ export function collectHomeSocialReleaseIssues(posts) {
 }
 
 export function collectWardrobeAssetSources(catalog) {
-  const sources = new Set([catalog.referenceSrc, catalog.defaultSrc, catalog.baseLayer.src]);
-  for (const category of ['hair', 'shirt', 'accessory']) for (const style of catalog[category]) {
+  const sources = new Set([catalog.referenceSrc, catalog.defaultSrc, catalog.baseLayer.src, catalog.headLayer.src]);
+  for (const category of categories) for (const style of catalog[category]) {
     if (style.thumbnailSrc) sources.add(style.thumbnailSrc);
     for (const variant of style.variants) for (const layer of variant.layers) sources.add(layer.src);
   }
