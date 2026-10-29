@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+  <!-- Temporary connecting body only; supplied head, clothes, shoes and hair sit above it. -->
+  <g fill="#f3d0bc">
+    <path d="M1008 1080h84v104h-84z"/>
+    <path d="M829 1125Q817 1107 802 1139L749 1292Q734 1332 759 1343Q784 1353 797 1319L856 1170Z"/>
+    <path d="M1267 1125Q1282 1107 1298 1139L1352 1292Q1367 1332 1342 1343Q1317 1353 1304 1319L1241 1170Z"/>
+    <path d="M949 1380h87v85q0 25-43 25t-44-25zM1090 1380h82v85q0 25-41 25t-41-25z"/>
+  </g>
+</svg>

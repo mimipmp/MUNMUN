@@ -3,36 +3,38 @@ const root = 'assets/images/nmunjai/';
 /** @typedef {Rect & {slot:string,src:string}} RenderedLayer */
 /** @typedef {{color:string,layers:RenderedLayer[]}} Variant */
 /** @typedef {{id:string,labelKey:string,defaultColor:string|null,thumbnailSrc:string|null,thumbnailViewBox:Rect|null,variants:Variant[]}} Style */
-export const categories = ['hair', 'shirt', 'accessory'];
-const full = { x: 0, y: 0, width: 794, height: 776 };
+export const categories = ['hair', 'shirt', 'shoes', 'accessory'];
+// All supplied PNGs use the same 2048px canvas. Keep their original registration.
+const placement = { x: -259, y: -220, width: 1280, height: 1280 };
 const hairColors = ['black', 'brown', 'lightbrown', 'blond', 'red'];
-const colors = ['pink', 'mint', 'cream'];
-const placements = {
-  bob: { x: -162, y: -160, width: 1100, height: 1100 },
-  braids: { x: -235, y: -260, width: 1210, height: 1210 },
-  'double-buns': { x: -238, y: -288, width: 1260, height: 1260 },
-};
 const crops = {
   bob: { x: 566, y: 371, width: 947, height: 774 },
   braids: { x: 652, y: 499, width: 818, height: 772 },
   'double-buns': { x: 644, y: 517, width: 785, height: 466 },
+  'long-hair': { x: 566, y: 371, width: 947, height: 914 },
 };
-const makeStyle = (id, directory, slot, palette, placement, crop) => ({
+const makeStyle = (id, directory, slot, palette, crop) => ({
   id, labelKey: `munjai.style.${id}`, defaultColor: palette[0],
-  thumbnailSrc: `${root}${directory}/${id}-${palette[0]}.${directory === 'hair' ? 'png' : 'svg'}`,
+  thumbnailSrc: `${root}${directory}/${id}-${palette[0]}.png`,
   thumbnailViewBox: crop,
-  variants: palette.map(color => ({ color, layers: [{ slot, src: `${root}${directory}/${id}-${color}.${directory === 'hair' ? 'png' : 'svg'}`, ...placement }] })),
+  variants: palette.map(color => ({ color, layers: [{ slot, src: `${root}${directory}/${id}-${color}.png`, ...placement }] })),
 });
-/** Original hair files are unchanged; placement is shared by preview and export. */
+/** Owner-supplied PNGs are unchanged; only the supporting body remains draft artwork. */
 export const wardrobe = {
   artworkStatus: 'draft', canvas: { width: 794, height: 776 },
   referenceSrc: root + 'draft-reference.png', defaultSrc: root + 'default-look.png',
-  baseLayer: { slot: 'body', src: root + 'base.png', ...full },
-  hair: ['bob', 'braids', 'double-buns'].map(id => makeStyle(id, 'hair', 'hair-front', hairColors, placements[id], crops[id])),
-  shirt: ['gingham-dress', 'collared-dress', 'pinafore'].map(id => makeStyle(id, 'shirts', 'shirt', colors, full, { x: 245, y: 435, width: 305, height: 245 })),
+  baseLayer: { slot: 'body', src: root + 'body-support.svg', ...placement },
+  headLayer: { slot: 'head', src: root + 'head.png', ...placement },
+  hair: ['bob', 'braids', 'double-buns', 'long-hair'].map(id => makeStyle(id, 'hair', 'hair-front', hairColors, crops[id])),
+  shirt: [
+    makeStyle('original-dress', 'outfits', 'shirt', ['mint', 'purple'], { x: 754, y: 1053, width: 596, height: 390 }),
+    makeStyle('daisy-outfit', 'outfits', 'shirt', ['pink', 'blue'], { x: 760, y: 1066, width: 566, height: 379 }),
+  ],
+  shoes: [makeStyle('flats', 'shoes', 'shoes', ['pink', 'brown'], { x: 920, y: 1409, width: 282, height: 111 })],
   accessory: [
     { id: 'none', labelKey: 'munjai.style.none', defaultColor: null, thumbnailSrc: null, thumbnailViewBox: null, variants: [] },
-    makeStyle('bow', 'accessories', 'accessory', colors, full, { x: 470, y: 110, width: 140, height: 95 }),
-    makeStyle('headband', 'accessories', 'accessory', colors, full, { x: 175, y: 45, width: 440, height: 235 }),
+    makeStyle('bow', 'accessories', 'accessory', ['pink'], { x: 728, y: 522, width: 192, height: 185 }),
+    makeStyle('daisy-clip', 'accessories', 'accessory', ['blue'], { x: 841, y: 561, width: 122, height: 130 }),
+    makeStyle('teddy', 'accessories', 'accessory', ['brown'], { x: 1309, y: 1143, width: 300, height: 386 }),
   ],
 };

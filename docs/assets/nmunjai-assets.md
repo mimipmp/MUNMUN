@@ -1,5 +1,19 @@
 # N'Munjai artwork handoff
 
+## Current: 29 October supplied element set
+
+This section supersedes the historical contracts below. The owner supplied 30 transparent 2048×2048 PNGs in `D:/Mimi/3rd year/(SHE)EO/Website/nmunjai_element`. All are copied without raster edits. `nmunjai-supplied-assets.json` maps every source filename to its deployed path and SHA-256. The source typo `Linghair_brown.png` maps to `hair/long-hair-brown.png`; `Muay` is labeled Double buns. The existing 15 hair copies were already byte-identical and remain unchanged.
+
+The catalog uses four hair styles × five supplied colors; Original dress in mint/purple; Daisy tee & shorts in pink/blue; Flats in pink/brown; and None/Bow/Daisy clips/Teddy. Accessories are mutually exclusive and each exposes its single supplied color. This gives 640 complete combinations with independently selected shoes. Thumbnails crop only the element's transparent canvas, never show the whole character, and all source images remain intact.
+
+Every supplied layer shares the full-canvas rectangle **(-259,-220,1280,1280)** on the retained 794×776 stage. The uniform scale preserves the source aspect ratio and registration. Order: supporting body → shoes → outfit → supplied head → hair → accessory. The complete art fits within the export including Teddy. Preview and export use the same layer descriptors.
+
+`Head_Munjai.png` contains only the head; no body was supplied. `body-support.svg` is a temporary, code-native layer containing a hidden neck, simple arms, and legs in the supplied head's sampled skin tone (#f3d0bc). It adds no face, hair, garment, or shoes. The previous generated `base.png` and temporary SVG outfits/accessories are retained as historical assets but are no longer referenced by the active catalog. Final approval of the complete composition remains outstanding, so `artworkStatus` stays `draft`.
+
+The default now uses the supplied black bob, original mint dress with pink sleeves and cream collar, pink shoes, and no accessory. `default-look.png` is composed by the application's download renderer at 1588×1552; regenerate with `node scripts/render-nmunjai-default.mjs` using development-only Playwright and Edge. PNG is transparent; JPG remains cream (#fff5d0) at quality 0.92. The original root reference and `draft-reference.png` remain unchanged.
+
+## Historical implementation before the supplied element set
+
 The original `nongmunjai.png` is unchanged. `assets/images/nmunjai/draft-reference.png` is a byte-for-byte deployed copy. The dressing stage uses a derived base so original hair and clothing cannot show through replacements.
 
 The base was edited with the built-in imagegen tool using the supplied illustration as the edit target: preserve the frontal face, huge glossy eyes, blush, skin, pose, and shoes; remove hair and reconstruct a bald head; replace original clothes with a cream underdress; transparent background, no props/text. Prompt and output are recorded in the implementation conversation. Output source: `exec-9e1bbd7e-c855-4c7b-99b2-eb04dd07cd0d.png`. This generated image is a temporary interpretation, not final approved character art.

@@ -3,7 +3,7 @@ import { createDefaultOutfit, getOutfitLayers, selectStyle, selectColor } from '
 import { translations } from '../content.js';
 import { getExportOptions, renderOutfitBlob, downloadBlob } from './export.js';
 
-const swatches = { black:'#151313', brown:'#584034', lightbrown:'#a77d5f', blond:'#d5c596', red:'#ad503d', pink:'#ed91b1', mint:'#92b7a1', cream:'#f3db9f' };
+const swatches = { black:'#000000', brown:'#3e2d21', lightbrown:'#90643e', blond:'#fffbd8', red:'#842219', pink:'#ed5b98', mint:'#98cfb1', purple:'#cca9de', blue:'#a2dce2' };
 const svgNS = 'http://www.w3.org/2000/svg';
 
 /** Initialize once; controls always describe either the pending or committed complete look. */
@@ -76,7 +76,7 @@ export function initDressUp(root) {
         art=root.createElementNS(svgNS,'svg'); art.classList.add('element-art'); art.dataset.elementThumbnail=''; art.setAttribute('aria-hidden','true');
         const r=style.thumbnailViewBox; art.setAttribute('viewBox',`${r.x} ${r.y} ${r.width} ${r.height}`);
         const image=root.createElementNS(svgNS,'image'); image.setAttribute('href',`/${style.thumbnailSrc}`);
-        image.setAttribute('width',category==='hair'?'2048':'794'); image.setAttribute('height',category==='hair'?'2048':'776');
+        image.setAttribute('width','2048'); image.setAttribute('height','2048');
         art.append(image);
       } else {
         art=root.createElement('span'); art.className='none-art'; art.textContent='∅'; art.setAttribute('aria-hidden','true');

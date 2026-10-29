@@ -24,8 +24,8 @@ test('render snapshots choices and shares registered layer geometry',async()=>{
  const {root,log}=fixture();const outfit=createDefaultOutfit();const pending=renderOutfitBlob(outfit,'jpg',root);outfit.hair.color='red';
  assert.equal((await pending).type,'image/jpeg');
  assert.deepEqual(log[0],['fill','#fff5d0',0,0,1588,1552]);
- assert.match(log.filter(x=>x[0]==='draw')[2][1],/bob-black.png$/);
- assert.deepEqual(log.filter(x=>x[0]==='draw')[2].slice(2),[-324,-320,2200,2200]);
+ assert.match(log.filter(x=>x[0]==='draw')[4][1],/bob-black.png$/);
+ assert.deepEqual(log.filter(x=>x[0]==='draw')[4].slice(2),[-518,-440,2560,2560]);
  assert.deepEqual(log.at(-1),['encode','image/jpeg',0.92,1588,1552]);
 });
 
