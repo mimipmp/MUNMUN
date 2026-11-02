@@ -1,0 +1,42 @@
+/* The full presentation sticks; the canvas never consumes vertical page scrolling. */
+.comb-section { padding-block: 0; border-block: 1px solid var(--color-rule); }
+.comb-presentation { padding-block: 2rem; }
+.comb-copy .eyebrow { margin-bottom: .8rem; }
+.comb-copy h2 { font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.12; margin: 0 0 .8rem; }
+.comb-copy .lead { font-size: 1rem; margin: 0 0 .65rem; max-width: 34rem; }
+.comb-hint { color: var(--color-ink); font-size: .875rem; line-height: 1.5; margin: 0 0 1rem; }
+.comb-stage { position: relative; height: clamp(14rem, calc(100svh - var(--comb-header-height, 4rem) - 20rem), 32rem); min-width: 0; overflow: hidden; border-radius: 1.5rem; background: radial-gradient(ellipse at 50% 45%, #fffdf1, var(--color-surface-mint)); touch-action: pan-y pinch-zoom; }
+.comb-fallback, .comb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.comb-fallback { object-fit: contain; padding: .75rem; box-sizing: border-box; }
+.comb-canvas { display: block; cursor: grab; user-select: none; touch-action: pan-y pinch-zoom; }
+.comb-canvas:active { cursor: grabbing; }
+.comb-controls { margin-top: .7rem; }
+.comb-rotation { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+.comb-rotation button { min-width: 44px; min-height: 44px; padding: .45rem .7rem; border: 1px solid var(--color-rule-strong); border-radius: 2rem; background: transparent; color: var(--color-ink); font: inherit; font-size: .8rem; cursor: pointer; }
+.comb-rotation button:hover { background: var(--color-surface-mint); }
+.comb-assembly { display: block; max-width: 27rem; margin: .75rem auto 0; font-size: .8rem; }
+.comb-assembly-title { display: block; text-align: center; }
+.comb-assembly input { display: block; width: 100%; min-height: 30px; margin: 0; accent-color: var(--color-ink); cursor: pointer; }
+.comb-endpoints { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; }
+.comb-status { min-height: 1.5em; margin: .5rem 0 0; font-size: .8rem; line-height: 1.5; text-align: center; }
+.comb-load-actions { display: flex; justify-content: center; }
+.comb-load-actions button { margin-top: .65rem; min-height: 44px; }
+.comb-section.is-comb-enhanced { height: calc(var(--comb-presentation-height) + var(--comb-travel)); }
+.is-comb-enhanced > .comb-presentation { position: sticky; top: var(--comb-header-height); }
+@media (min-width: 64rem) {
+  .comb-presentation { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: var(--space-6); }
+  .comb-copy h2 { max-width: 12ch; }
+  .comb-copy .lead { max-width: 26rem; }
+  .comb-hint { max-width: 25rem; }
+}
+@media (max-width: 63.999rem) {
+  .comb-presentation { padding-block: 1.25rem; }
+  .comb-copy .eyebrow { margin-bottom: .4rem; }
+  .comb-copy h2 { font-size: 1.8rem; margin-bottom: .5rem; }
+  .comb-copy .lead { font-size: .9rem; }
+  .comb-hint { font-size: .8rem; margin-bottom: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .comb-section.is-comb-enhanced { height: auto; }
+  .is-comb-enhanced > .comb-presentation { position: static; }
+}
