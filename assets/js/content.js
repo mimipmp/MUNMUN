@@ -389,3 +389,25 @@ Object.assign(translations.th, {"comb.eyebrow":"ทุกชิ้นส่ว�
 
 Object.assign(translations.en, {"comb.readyManual":"Use Assembly to separate the parts."});
 Object.assign(translations.th, {"comb.readyManual":"ใช้แถบการประกอบเพื่อแยกชิ้นส่วน"});
+
+// Owner-selected existing homepage photographs.
+Object.assign(translations.en, {
+  "image.moment-commute": "A woman looking out of a train window.",
+  "image.moment-classes": "Two students carrying books and chatting outside a brick building.",
+  "image.moment-presentation": "A woman holding a marker beside a flip chart showing a graph.",
+  "image.moment-friends": "Two women sitting together with coffee at a café.",
+  "image.step-go": "A woman smiling gently while touching her dark hair.",
+  "image.step-brush": "A woman brushing her long dark hair with a wooden hairbrush.",
+  "image.story-team": "People stacking their hands together over a wooden table.",
+  "image.combNote": "Illustrative brushing photo."
+});
+Object.assign(translations.th, {
+  "image.moment-commute": "ผู้หญิงมองออกไปนอกหน้าต่างรถไฟ",
+  "image.moment-classes": "นักศึกษาสองคนถือหนังสือและพูดคุยกันหน้าอาคารอิฐ",
+  "image.moment-presentation": "ผู้หญิงถือปากกาอยู่ข้างกระดานฟลิปชาร์ตที่มีกราฟ",
+  "image.moment-friends": "ผู้หญิงสองคนนั่งด้วยกันพร้อมกาแฟในคาเฟ่",
+  "image.step-go": "ผู้หญิงยิ้มอ่อน ๆ ขณะจับผมสีเข้มของตัวเอง",
+  "image.step-brush": "ผู้หญิงใช้หวีไม้แปรงผมยาวสีเข้ม",
+  "image.story-team": "หลายคนวางมือซ้อนกันบนโต๊ะไม้",
+  "image.combNote": "ภาพประกอบการหวีผม"
+});

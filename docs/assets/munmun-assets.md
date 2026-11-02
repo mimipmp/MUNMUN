@@ -1,6 +1,14 @@
 # MUNMUN asset replacement guide
 
-All current image figures are deliberately labeled placeholders. Supply the final photographs/illustrations before replacing them; the current artwork does not represent a finalized product. Keep each `data-asset-slot` unique.
+Seven figures now use the owner's selected Pexels photographs. The main/secondary product views and Press remain deliberately labeled placeholders, reserved for real MUNMUN photos. Keep each `data-asset-slot` unique.
+
+## Selected homepage photographs — 3 November 2026
+
+Installed selections from the review board: commuting A, classes A, presentation A, friends B, Fresh A, Comb A, and brand story B. `homepage-photo-sources.json` records every selection, Pexels ID, photographer, original page, public download URL, license link, source/deployed hashes, and exact deployed dimensions. Local WebPs and a deployable credit record are in `assets/images/home/`. All seven files together are 676,650 bytes (about 661 KiB).
+
+Edits are limited to EXIF orientation normalization, proportional resizing within 1600×1600, and WebP encoding (quality 82, method 6). Source downloads are archived under ignored `output/playwright/homepage-photos/2026-11-03/sources/`. Images are not hotlinked and no generative editing was used. CSS applies the reviewed crop within the existing square/4:3 figure ratios. The ordinary brushing photo is marked as illustrative; the collaboration photo shows anonymous hands and is not presented as the actual MUNMUN team. Alt text describes visible content in English and Thai.
+
+The [Pexels license](https://www.pexels.com/license/) was rechecked on 3 November 2026 and allows free website use and modifications with optional attribution; it prohibits implying endorsement by depicted people or brands. Preserve `PHOTO-CREDITS.txt` with the deployed image directory. Final local paths are in the source manifest; repeat simple processing with Pillow using `ImageOps.exif_transpose`, `convert('RGB')`, `thumbnail((1600,1600), Image.Resampling.LANCZOS)`, then `save(..., 'WEBP', quality=82, method=6)`.
 
 | Slot | CSS ratio/class | Intended subject |
 |---|---|---|
