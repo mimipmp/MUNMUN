@@ -46,3 +46,16 @@ test('homepage navigation exposes a single mascot destination', async () => {
   const navigation = html.match(/<nav id="primary-navigation"[\s\S]*?<\/nav>/)?.[0];
   assert.equal((navigation.match(/href="\/nmunjai\/"/g) || []).length, 1);
 });
+
+test('preview serves the comb model and manifest with correct MIME types and unchanged bytes', async () => {
+  const {createPreviewServer}=await import('../scripts/serve.mjs');
+  const server=createPreviewServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try {
+    const base='http://127.0.0.1:'+server.address().port;
+    for(const [path,type] of [['/assets/models/comb/munmun-comb-v1.glb','model/gltf-binary'],['/assets/models/comb/assembly.json','application/json']]) {
+      const response=await fetch(base+path);assert.equal(response.status,200);
+      assert.ok(response.headers.get('content-type').startsWith(type));
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile('.'+path));
+    }
+  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+});

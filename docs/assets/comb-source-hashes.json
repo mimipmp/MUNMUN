@@ -1,0 +1,42 @@
+[
+  {
+    "file": "Prototype/Assem1.SLDASM",
+    "bytes": 864752,
+    "sha256": "a16fd36d2b9e3d04af4ab2516fa72937d9c5fd6215f011a45d3c41b832d2ae95"
+  },
+  {
+    "file": "Prototype/FH01.SLDPRT",
+    "bytes": 191582,
+    "sha256": "750810003eae75acea395955b8765631eee4b8065c13b2e5370bc38354e9b642"
+  },
+  {
+    "file": "Prototype/FH02.SLDPRT",
+    "bytes": 173227,
+    "sha256": "88fe9358026083a15be92cd136368acce166886339731daf36e023860c2e6504"
+  },
+  {
+    "file": "Prototype/FH03.SLDPRT",
+    "bytes": 1281649,
+    "sha256": "09ea20dd975a803498e0ef2e6513b8286bd1a7965cc2e5c1d22d4dac9999a91d"
+  },
+  {
+    "file": "Prototype/FH04.SLDPRT",
+    "bytes": 283661,
+    "sha256": "ecda7c4cb5ad3ee0cdc31e155e6c42346439a4e195cffb1de3ebf311b9d82618"
+  },
+  {
+    "file": "Prototype/FH06.SLDPRT",
+    "bytes": 94017,
+    "sha256": "b638a97b0eec10c46c26450b4069f26096fd2ef952310212bbef9737efb023c7"
+  },
+  {
+    "file": "Prototype/FH07.stl",
+    "bytes": 29484,
+    "sha256": "5b1dd688e1382cdb78a965119a2f874570009d1b5f08023e53102f072fa5f85a"
+  },
+  {
+    "file": "comb.jpg",
+    "bytes": 55328,
+    "sha256": "1b10351378edd8b6a6eb80521af982053048947f2e408ad966fd01e64e6be53b"
+  }
+]

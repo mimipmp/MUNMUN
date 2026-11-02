@@ -6,6 +6,7 @@ import { sitePages } from '../assets/js/site-structure.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const types = {
+  '.glb': 'model/gltf-binary', '.json': 'application/json',
   '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif', '.ico': 'image/x-icon',
