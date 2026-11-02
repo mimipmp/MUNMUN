@@ -6,7 +6,7 @@ import { wardrobe, categories } from '../assets/js/nmunjai/catalog.js';
 import { createDefaultOutfit, getOutfitLayers } from '../assets/js/nmunjai/outfit.js';
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.MUNJAI_PLAYWRIGHT_MODULE || 'playwright');
-const output='output/playwright/nmunjai/2026-10-29';
+const output='output/playwright/nmunjai/2026-11-02';
 await mkdir(output,{recursive:true});
 const server=createPreviewServer(); await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base=`http://127.0.0.1:${server.address().port}`;
@@ -36,6 +36,27 @@ try {
  assert.ok(await page.locator('[data-element-thumbnail]').evaluateAll(xs=>xs.every(x=>x.querySelectorAll('image').length===1&&!/base\.png/.test(x.innerHTML))));
  assert.ok(await page.locator('[data-category-panel="hair"] fieldset').evaluateAll(xs=>xs[0].textContent.includes('Choose a style')&&xs[1].textContent.includes('Choose a color')));
  pass('cards contain isolated elements and style precedes color');
+ const outfitPixels=await page.evaluate(async()=>{
+  const {wardrobe}=await import('/assets/js/nmunjai/catalog.js');
+  const {createDefaultOutfit,getOutfitLayers}=await import('/assets/js/nmunjai/outfit.js');
+  const results=[];
+  for(const style of wardrobe.shirt)for(const variant of style.variants){
+   const canvas=document.createElement('canvas');canvas.width=2048;canvas.height=2048;const ctx=canvas.getContext('2d');
+   const look={...createDefaultOutfit(),shirt:{style:style.id,color:variant.color}};
+   for(const layer of getOutfitLayers(look)){const img=new Image();img.src='/'+layer.src;await img.decode();ctx.drawImage(img,0,0,2048,2048);}
+   const pixel=(x,y)=>[...ctx.getImageData(x,y,1,1).data];
+   results.push({name:style.id+' '+variant.color,leftOldArm:pixel(759,1320)[3],rightOldArm:pixel(1342,1320)[3],leftHand:pixel(810,1250),rightHand:pixel(1266,1250),bottom:pixel(1050,1360)});
+  }
+  return results;
+ });
+ for(const look of outfitPixels){
+  assert.equal(look.leftOldArm,0,look.name+' must not retain the temporary left arm');
+  assert.equal(look.rightOldArm,0,look.name+' must not retain the temporary right arm');
+  assert.deepEqual(look.leftHand,[243,208,188,255],look.name+' supplied left hand');
+  assert.deepEqual(look.rightHand,[243,208,188,255],look.name+' supplied right hand');
+  assert.equal(look.bottom[3],255,look.name+' remains a complete outfit');
+ }
+ pass('all four revised outfits keep supplied hands, remove old arms, and retain complete bottoms');
  for(const style of wardrobe.hair) {
   await pick('hair','style',style.id);
   for(const v of style.variants){await pick('hair','color',v.color);assert.ok((await page.locator('#mascot-stage img[data-layer="hair-front"]').getAttribute('src')).endsWith(`${style.id}-${v.color}.png`));}

@@ -1,6 +1,18 @@
 # N'Munjai artwork handoff
 
-## Current: 29 October supplied element set
+## Current: 2 November outfits with hands and source naming
+
+The four revised 2048×2048 PNGs replace the active mint/purple dress and pink/blue daisy shirt images without changing their pixels or canvas registration. Their previous filenames were `Dressori.png`, `Dresspurple.png`, `Untitled_Artwork 2.png`, and `Blueshirt.png`. All four now include the supplied hands. The temporary arms were removed from `body-support.svg`; it contains only the existing neck and legs.
+
+The revised daisy shirt images omit the shorts that were in the previous tee-and-shorts artwork. Two small companion SVGs retain the previous shorts shape and colors (#575d69 charcoal with the pink tee, #354872 navy with the blue tee). They are automatic parts of those outfit variants, rendered below the supplied shirt. Dresses have no shorts layer. The updated order is neck/legs → shoes → optional shorts → outfit with hands → head → hair → accessory. All layers retain (-259,-220,1280,1280) placement on the 794×776 stage. The daisy thumbnail crop fits the supplied shirt and hands; it contains no head or whole character.
+
+All 30 files in the supplied `nmunjai_element` folder were renamed in place using lowercase descriptive names and hyphens, with category first: `hair-bob-black.png`, `hair-braids-blonde.png`, `hair-long-light-brown.png`, `hair-double-buns-red.png`, `outfit-original-dress-mint.png`, `outfit-daisy-shirt-blue.png`, `shoes-flats-pink.png`, `accessory-daisy-clips-blue.png`, `accessory-teddy-brown.png`, and `character-head.png`. No files were deleted or overwritten during renaming. Every file's hash was checked before and after the rename.
+
+`nmunjai-source-renames.json` records all 30 previous names, new names, and SHA-256 hashes. `nmunjai-supplied-assets.json` maps the new source names to deployed filenames and current hashes. Only the four outfit hashes changed from the October set; the other 26 deployed PNGs are unchanged. Runtime asset URLs and existing option IDs remain stable. The external source folder is not a Git repository, so its filename changes are documented in the committed rename record; the revised deployed images are committed in the website repository.
+
+The static default portrait was regenerated from the same compositor as PNG/JPG downloads. The default choices, 640 combinations, 1588×1552 output, and style-then-color flow remain unchanged. The neck/legs and companion shorts remain draft supporting artwork.
+
+## Historical: 29 October supplied element set
 
 This section supersedes the historical contracts below. The owner supplied 30 transparent 2048×2048 PNGs in `D:/Mimi/3rd year/(SHE)EO/Website/nmunjai_element`. All are copied without raster edits. `nmunjai-supplied-assets.json` maps every source filename to its deployed path and SHA-256. The source typo `Linghair_brown.png` maps to `hair/long-hair-brown.png`; `Muay` is labeled Double buns. The existing 15 hair copies were already byte-identical and remain unchanged.
 

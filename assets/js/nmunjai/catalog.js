@@ -19,6 +19,11 @@ const makeStyle = (id, directory, slot, palette, crop) => ({
   thumbnailViewBox: crop,
   variants: palette.map(color => ({ color, layers: [{ slot, src: `${root}${directory}/${id}-${color}.png`, ...placement }] })),
 });
+const daisyOutfit = makeStyle('daisy-outfit', 'outfits', 'shirt', ['pink', 'blue'], { x: 760, y: 1066, width: 566, height: 286 });
+// Revised shirts include hands but no bottoms. Keep the existing tee-and-shorts look.
+for (const variant of daisyOutfit.variants) {
+  variant.layers.unshift({ slot: 'bottoms', src: `${root}outfits/daisy-shorts-${variant.color}.svg`, ...placement });
+}
 /** Owner-supplied PNGs are unchanged; only the supporting body remains draft artwork. */
 export const wardrobe = {
   artworkStatus: 'draft', canvas: { width: 794, height: 776 },
@@ -28,7 +33,7 @@ export const wardrobe = {
   hair: ['bob', 'braids', 'double-buns', 'long-hair'].map(id => makeStyle(id, 'hair', 'hair-front', hairColors, crops[id])),
   shirt: [
     makeStyle('original-dress', 'outfits', 'shirt', ['mint', 'purple'], { x: 754, y: 1053, width: 596, height: 390 }),
-    makeStyle('daisy-outfit', 'outfits', 'shirt', ['pink', 'blue'], { x: 760, y: 1066, width: 566, height: 379 }),
+    daisyOutfit,
   ],
   shoes: [makeStyle('flats', 'shoes', 'shoes', ['pink', 'brown'], { x: 920, y: 1409, width: 282, height: 111 })],
   accessory: [
