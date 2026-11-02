@@ -1,18 +1,18 @@
-# FreshHer Pre-launch Website Design Brief
+# MUNMUN Pre-launch Website Design Brief
 
 Date: 5 October 2026 (Asia/Bangkok)
 Status: Proposed design for review; the confirmed requirements below come from this chat. This document does not authorize implementation or publication.
 
 ## Purpose and source
 
-Introduce FreshHer before launch, explain its everyday use, build brand connection, and direct interested visitors to an existing signup form. The visitor should understand the product and next action within a brief first visit.
+Introduce MUNMUN before launch, explain its everyday use, build brand connection, and direct interested visitors to an existing signup form. The visitor should understand the product and next action within a brief first visit.
 
 The source is the requirements in this chat and the referenced conversation, **Beat the Biz CEO 2026**, conversation ID `6a749c1d-37f4-83ec-a431-a2eccc25c58d`. Its assistant-generated suggestions provide context, rather than evidence of tested product performance. The accessible reference describes a product still in prototype development. Do not present proposed benefits, an OEM route, launch dates, user-testing milestones, or patent status as proven facts.
 
 ## Confirmed requirements
 
-- Eight sections in order: What is FreshHer? / Problem / Meet FreshHer / How It Works / Why FreshHer / Everyday Moments / Our Story / Coming Soon + Join Waitlist.
-- Header: Home | Why FreshHer | How It Works | Our Story | Coming Soon.
+- Eight sections in order: What is MUNMUN? / Problem / Meet MUNMUN / How It Works / Why MUNMUN / Everyday Moments / Our Story / Coming Soon + Join Waitlist.
+- Header: Home | Why MUNMUN | How It Works | Our Story | Coming Soon.
 - Footer: About | Product | Contact | Instagram | TikTok.
 - Tone: Clean + Fresh + Feminine + Modern + Everyday Lifestyle.
 - A single-page website using plain HTML, CSS, and JavaScript; no application framework.
@@ -39,17 +39,17 @@ Serve the site over HTTP during development. ES modules are not supported by sim
 
 Write for people who spend long days commuting, studying, working, and meeting others, and want to refresh their hair between activities. The reference discusses a Gen Z / 18–25 audience, but that remains research context rather than a verified market segment or an exclusion rule.
 
-The hero gives a quick definition. The body then follows the requested sequence: recognize the problem → understand FreshHer → understand everyday use → see a reason to care → imagine a use moment → connect with the story → follow the launch.
+The hero gives a quick definition. The body then follows the requested sequence: recognize the problem → understand MUNMUN → understand everyday use → see a reason to care → imagine a use moment → connect with the story → follow the launch.
 
 ## Section design
 
 | Section / fragment | Visitor question | Layout and content | Action |
 |---|---|---|---|
-| Hero / `#home` | What is FreshHer? | Wordmark, short product definition, large product placeholder; two-column desktop, copy-first mobile | Discover FreshHer → `#meet-freshher`; Join Waitlist → configured form |
+| Hero / `#home` | What is MUNMUN? | Wordmark, short product definition, large product placeholder; two-column desktop, copy-first mobile | Discover MUNMUN → `#meet-munmun`; Join Waitlist → configured form |
 | Problem / `#problem` | Is this my everyday problem? | Brief empathetic statement and three situations: heat/commute, long day, next appointment | Natural scroll into product reveal |
-| Meet FreshHer / `#meet-freshher` | What is the product? | Large product placeholder; explain brush + powder; three intent-based benefits: everyday use, powder inside, simple routine | How It Works → `#how-it-works` |
+| Meet MUNMUN / `#meet-munmun` | What is the product? | Large product placeholder; explain brush + powder; three intent-based benefits: everyday use, powder inside, simple routine | How It Works → `#how-it-works` |
 | How It Works / `#how-it-works` | Can I understand how to use it? | Three numbered steps: Press, Brush, Go on with your day. One labeled visual placeholder per step | Natural scroll into reasons to care |
-| Why FreshHer / `#why-freshher` | Why is the idea interesting? | Three quiet cards: familiar brushing routine, powder and brush together, designed around days away from home | No competitor scorecard or unsupported superiority claims |
+| Why MUNMUN / `#why-munmun` | Why is the idea interesting? | Three quiet cards: familiar brushing routine, powder and brush together, designed around days away from home | No competitor scorecard or unsupported superiority claims |
 | Everyday Moments / `#everyday-moments` | When would I use it? | Four captioned lifestyle placeholders: commuting, between classes, before a presentation, before meeting friends | Natural scroll into brand story |
 | Our Story / `#our-story` | Does this brand understand me? | Short brand-origin proposal; one team/story placeholder; copy awaiting factual founder review | Coming Soon → `#coming-soon` |
 | Coming Soon / `#coming-soon` | What can I do now? | Honest development status, launch-update invitation, prominent Join Waitlist, signup destination disclosure | Existing external signup form |
@@ -64,10 +64,10 @@ Do not add extra top-level sections from the reference, such as an exploded engi
 - Mobile navigation is an inline disclosure below the header, not a modal. Enter/Space toggles it; Escape closes it and returns focus to the menu button. Selecting a section closes it; do not trap focus.
 - At desktop widths, the navigation is always visible and the mobile menu button is hidden.
 - Use native anchors, stable fragment IDs, and `scroll-margin-top: 7rem` on targets. EN/TH switches preserve the current fragment, focus, and reading position as far as text reflow permits.
-- Footer About → `#our-story`; Product → `#meet-freshher`. Contact, Instagram, and TikTok use supplied external destinations. Unconfigured destinations are labeled unavailable in previews and cannot navigate.
+- Footer About → `#our-story`; Product → `#meet-munmun`. Contact, Instagram, and TikTok use supplied external destinations. Unconfigured destinations are labeled unavailable in previews and cannot navigate.
 - External waitlist and social destinations open a new tab with `rel="noopener noreferrer"`. Clearly disclose that signup opens an external form. Contact email uses a normal `mailto:` link.
 - EN / TH are buttons with `aria-pressed`; retain the short labels in both languages. Update the document language, title, description, accessible labels, and all user-facing content.
-- Store explicit language choice under `freshher.language`. Accept only `en` and `th`. Missing/invalid saved choice defaults to `en`; unavailable storage does not break switching. Do not auto-select Thai from browser or location.
+- Store explicit language choice under `munmun.language`. Accept only `en` and `th`. Missing/invalid saved choice defaults to `en`; unavailable storage does not break switching. Do not auto-select Thai from browser or location.
 - Before JavaScript initializes, English content and native navigation remain usable. Hide language controls until functional. With JavaScript disabled, show a short English note that language switching and external destinations require JavaScript; do not show a working-looking waitlist button with no destination.
 
 ## Visual system
@@ -90,14 +90,14 @@ This is implementation-ready draft copy for review, not a claim that brand wordi
 
 | Key | English | Thai |
 |---|---|---|
-| `meta.title` | FreshHer — Your everyday hair refresh | FreshHer — รีเฟรชผมระหว่างวัน |
-| `meta.description` | Meet FreshHer, a brush designed to bring powder and brushing together for a simple hair refresh during the day. Follow our launch. | รู้จัก FreshHer หวีที่ออกแบบให้แป้งและการหวีผมอยู่ด้วยกัน เพื่อรีเฟรชผมระหว่างวันได้ง่ายขึ้น ติดตามการเปิดตัวของเรา |
+| `meta.title` | MUNMUN — Your everyday hair refresh | MUNMUN — รีเฟรชผมระหว่างวัน |
+| `meta.description` | Meet MUNMUN, a brush designed to bring powder and brushing together for a simple hair refresh during the day. Follow our launch. | รู้จัก MUNMUN หวีที่ออกแบบให้แป้งและการหวีผมอยู่ด้วยกัน เพื่อรีเฟรชผมระหว่างวันได้ง่ายขึ้น ติดตามการเปิดตัวของเรา |
 | `nav.home` | Home | หน้าแรก |
-| `nav.why` | Why FreshHer | ทำไมต้อง FreshHer |
+| `nav.why` | Why MUNMUN | ทำไมต้อง MUNMUN |
 | `nav.how` | How It Works | วิธีใช้ |
 | `nav.story` | Our Story | เรื่องราวของเรา |
 | `nav.soon` | Coming Soon | พบกันเร็ว ๆ นี้ |
-| `action.discover` | Discover FreshHer | รู้จัก FreshHer |
+| `action.discover` | Discover MUNMUN | รู้จัก MUNMUN |
 | `action.waitlist` | Join Waitlist | ลงชื่อรับข่าวเปิดตัว |
 | `action.how` | See how to use it | ดูวิธีใช้ |
 | `hero.eyebrow` | Meet your next everyday essential | ไอเทมใหม่สำหรับทุกวันของคุณ |
@@ -108,14 +108,14 @@ This is implementation-ready draft copy for review, not a claim that brand wordi
 | `problem.commute` | After a warm commute | หลังเดินทางท่ามกลางอากาศร้อน |
 | `problem.day` | In the middle of a busy day | ระหว่างวันที่มีกิจกรรมต่อเนื่อง |
 | `problem.next` | Before your next appointment | ก่อนถึงนัดถัดไป |
-| `meet.title` | Meet FreshHer | รู้จัก FreshHer |
-| `meet.body` | FreshHer brings powder and brushing together in one brush. A familiar routine, reimagined for life between moments. | FreshHer รวมแป้งและการหวีผมไว้ในหวีเดียว เปลี่ยนกิจวัตรที่คุ้นเคยให้เข้ากับช่วงเวลาระหว่างวัน |
+| `meet.title` | Meet MUNMUN | รู้จัก MUNMUN |
+| `meet.body` | MUNMUN brings powder and brushing together in one brush. A familiar routine, reimagined for life between moments. | MUNMUN รวมแป้งและการหวีผมไว้ในหวีเดียว เปลี่ยนกิจวัตรที่คุ้นเคยให้เข้ากับช่วงเวลาระหว่างวัน |
 | `meet.everyday` | Made for everyday moments | ออกแบบเพื่อช่วงเวลาในทุกวัน |
 | `meet.powder` | Powder stored inside | มีแป้งอยู่ภายในหวี |
 | `meet.simple` | A simple brushing routine | ใช้ง่ายในกิจวัตรการหวีผม |
 | `how.title` | One press. Brush. Go on with your day. | กดหนึ่งครั้ง หวีผม แล้วไปต่อ |
 | `how.press.title` | 01 — Press | 01 — กด |
-| `how.press.body` | Press once to dispense the powder stored inside FreshHer. | กดหนึ่งครั้งเพื่อจ่ายแป้งที่อยู่ภายใน FreshHer |
+| `how.press.body` | Press once to dispense the powder stored inside MUNMUN. | กดหนึ่งครั้งเพื่อจ่ายแป้งที่อยู่ภายใน MUNMUN |
 | `how.brush.title` | 02 — Brush | 02 — หวี |
 | `how.brush.body` | Brush the area you want to refresh. | หวีบริเวณที่ต้องการรีเฟรช |
 | `how.go.title` | 03 — Go on with your day | 03 — พร้อมไปต่อ |
@@ -132,10 +132,10 @@ This is implementation-ready draft copy for review, not a claim that brand wordi
 | `moments.classes` | Between classes | ระหว่างคาบเรียน |
 | `moments.presentation` | Before a presentation | ก่อนพรีเซนต์งาน |
 | `moments.friends` | Before meeting friends | ก่อนเจอเพื่อน |
-| `story.title` | Why we are creating FreshHer | ทำไมเราถึงเริ่มสร้าง FreshHer |
-| `story.body` | We started with a simple question: what if refreshing hair during the day could feel as familiar as brushing it? FreshHer is our way of exploring that idea, one step at a time. | เราเริ่มจากคำถามง่าย ๆ ว่าถ้าการรีเฟรชผมระหว่างวันทำได้ง่ายเหมือนการหวีผมล่ะ FreshHer คือการค่อย ๆ เปลี่ยนไอเดียนี้ให้เป็นจริง |
-| `soon.title` | FreshHer is in the making. | FreshHer กำลังอยู่ระหว่างการพัฒนา |
-| `soon.body` | We are developing FreshHer. Join our waitlist to follow the journey and receive launch updates. | เรากำลังพัฒนา FreshHer ลงชื่อเพื่อติดตามเรื่องราวและรับข่าวการเปิดตัว |
+| `story.title` | Why we are creating MUNMUN | ทำไมเราถึงเริ่มสร้าง MUNMUN |
+| `story.body` | We started with a simple question: what if refreshing hair during the day could feel as familiar as brushing it? MUNMUN is our way of exploring that idea, one step at a time. | เราเริ่มจากคำถามง่าย ๆ ว่าถ้าการรีเฟรชผมระหว่างวันทำได้ง่ายเหมือนการหวีผมล่ะ MUNMUN คือการค่อย ๆ เปลี่ยนไอเดียนี้ให้เป็นจริง |
+| `soon.title` | MUNMUN is in the making. | MUNMUN กำลังอยู่ระหว่างการพัฒนา |
+| `soon.body` | We are developing MUNMUN. Join our waitlist to follow the journey and receive launch updates. | เรากำลังพัฒนา MUNMUN ลงชื่อเพื่อติดตามเรื่องราวและรับข่าวการเปิดตัว |
 | `soon.external` | Opens our signup form in a new tab. | เปิดแบบฟอร์มลงชื่อในแท็บใหม่ |
 | `soon.unavailable` | The signup form link will be added before launch. | เราจะเพิ่มลิงก์แบบฟอร์มลงชื่อก่อนเปิดตัวเว็บไซต์ |
 | `footer.about` | About | เกี่ยวกับเรา |
@@ -156,7 +156,7 @@ This is implementation-ready draft copy for review, not a claim that brand wordi
 | `placeholder.lifestyle` | Lifestyle image placeholder | พื้นที่สำหรับภาพไลฟ์สไตล์ |
 | `placeholder.story` | Brand story image placeholder | พื้นที่สำหรับภาพเรื่องราวแบรนด์ |
 
-Use the wordmark `FreshHer` and copyright `© 2026 FreshHer` in both locales. Do not add testimonials, certifications, guaranteed results, residue/leakage claims, “first in Thailand,” a price, or an invented launch date. The story copy needs founder factual review before public release.
+Use the wordmark `MUNMUN` and copyright `© 2026 MUNMUN` in both locales. Do not add testimonials, certifications, guaranteed results, residue/leakage claims, “first in Thailand,” a price, or an invented launch date. The story copy needs founder factual review before public release.
 
 ## Placeholder and replacement contract
 

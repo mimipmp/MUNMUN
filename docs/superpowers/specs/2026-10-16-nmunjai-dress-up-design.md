@@ -21,7 +21,7 @@ These are planning defaults for owner review, rather than additional owner reque
 - Accessories: none, bow, headband. This produces 27 possible combinations.
 - Default selection: bob, green tunic, no accessory.
 - One choice per category; choosing another item replaces that category only. A Reset button restores all defaults.
-- Selections live in memory and reset on reload. Language preference keeps using the existing `freshher.language` storage key.
+- Selections live in memory and reset on reload. Language preference keeps using the existing `munmun.language` storage key.
 - Every visitor can play without signing in. Downloads, sharing, saved wardrobes, animation, scores, payments, and backend services are outside this first version.
 
 ## Approach and alternatives
@@ -60,7 +60,7 @@ Show the supplied draft image and explanatory English content without JavaScript
 
 The site is currently a static landing page, with 20 passing Node tests and no runtime dependencies. Keep that stack and Node.js 24+ tooling.
 
-Add the new navigation entry after Coming Soon on the homepage and on the mascot page. The mascot page uses `/#home`, `/#why-freshher`, `/#how-it-works`, `/#our-story`, and `/#coming-soon` for the existing destinations; its wordmark links to `/`. Mark the mascot link `aria-current="page"` there. Retain the mobile disclosure and EN/TH controls.
+Add the new navigation entry after Coming Soon on the homepage and on the mascot page. The mascot page uses `/#home`, `/#why-munmun`, `/#how-it-works`, `/#our-story`, and `/#coming-soon` for the existing destinations; its wordmark links to `/`. Mark the mascot link `aria-current="page"` there. Retain the mobile disclosure and EN/TH controls.
 
 Fix `assets/js/navigation.js`: it currently calls `querySelector(link.hash)` for every mobile link, which can throw on the empty hash of a page link. Close the mobile menu for all links; move focus to a section only when the URL refers to the current document and the section exists. Cross-page links with fragments must not focus an unrelated section in the current document.
 

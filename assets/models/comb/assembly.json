@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "modelUrl": "/assets/models/comb/munmun-comb-v1.glb",
+  "parts": [
+    {
+      "id": "FH01",
+      "nodeName": "FH01",
+      "explodedOffset": [
+        0,
+        0,
+        0.22
+      ]
+    },
+    {
+      "id": "FH02",
+      "nodeName": "FH02",
+      "explodedOffset": [
+        0,
+        0.02,
+        0.02
+      ]
+    },
+    {
+      "id": "FH03",
+      "nodeName": "FH03",
+      "explodedOffset": [
+        0,
+        0.015,
+        0.47
+      ]
+    },
+    {
+      "id": "FH04",
+      "nodeName": "FH04",
+      "explodedOffset": [
+        0,
+        0,
+        -0.25
+      ]
+    },
+    {
+      "id": "FH06",
+      "nodeName": "FH06",
+      "explodedOffset": [
+        0.17,
+        0.025,
+        -0.08
+      ]
+    }
+  ]
+}

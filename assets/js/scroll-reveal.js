@@ -3,7 +3,7 @@ export function initScrollReveal(root) {
   const view = root.defaultView;
   const motion = view.matchMedia('(prefers-reduced-motion: reduce)');
   if (motion.matches || !view.IntersectionObserver) return;
-  const sections = [...root.querySelectorAll('.section:not(#home) > .container')];
+  const sections = [...root.querySelectorAll('.section:not(#home):not(#inside-munmun) > .container')];
   let observer;
   function show(section, immediate = false) {
     if (immediate) section.classList.add('reveal-immediate');

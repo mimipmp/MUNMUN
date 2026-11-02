@@ -23,7 +23,7 @@ Footer clarification: **"Social platforms only: Instagram and TikTok"**. The com
 
 - Current revision at inspection: `228bc49`, branch `codex/nmunjai-dress-up`, clean working tree before planning.
 - Plain static HTML, CSS, vanilla JavaScript ES modules, Node.js 24+ development tooling; no framework, backend, runtime packages, or deployment build.
-- Existing pages: `/` and `/nmunjai/`. Existing language preference: `freshher.language`, with English first-visit default and blocked-storage fallback.
+- Existing pages: `/` and `/nmunjai/`. Existing language preference: `munmun.language`, with English first-visit default and blocked-storage fallback.
 - The three requested identity colors already exist in `assets/css/tokens.css`. This change is an application/consistency audit rather than replacing a different base palette.
 - `site-config.js` already contains the owner-provided email, Instagram, TikTok, and signup destinations. Preserve their exact configured URL strings, including query parameters.
 - The current Home footer has email, Instagram, and TikTok links. N'Munjai currently has only a page-local mini footer.
@@ -56,7 +56,7 @@ The existing dark text has calculated contrast of approximately 9.85:1 on yellow
 - Maintain **44 × 44 CSS px** minimum interaction areas for the hamburger, language buttons, nav links, social controls, and other standalone buttons.
 - Use the expanded desktop navigation from **75rem (1200 CSS px)**; below it, use the disclosure menu. Match the media query used in CSS and `navigation.js`. The current 64rem trigger is too optimistic once a seventh link is added.
 - Final order: Home, Why MUNMUN, How It Works, Our Story, Coming Soon, N'Munjai, Contact Us. Contact Us is the last/rightmost menu before EN/TH. On compact layouts it is the final item in the opened menu.
-- Shared destination URLs: `/#home`, `/#why-freshher`, `/#how-it-works`, `/#our-story`, `/#coming-soon`, `/nmunjai/`, `/contact/`.
+- Shared destination URLs: `/#home`, `/#why-munmun`, `/#how-it-works`, `/#our-story`, `/#coming-soon`, `/nmunjai/`, `/contact/`.
 - Keep English and Thai labels, keyboard disclosure, Escape-to-close, resize focus handling, and safe cross-page fragment handling. Mark the current page appropriately. A smaller header must not hide the language controls or require tiny labels.
 - Tie section scroll offsets and the mascot sticky preview offset to the new closed-header heights so anchors/preview content are not hidden behind it.
 

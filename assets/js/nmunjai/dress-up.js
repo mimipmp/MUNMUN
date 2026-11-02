@@ -155,7 +155,7 @@ export function initDressUp(root) {
       exporting = false; syncControls(); localize();
     }
   });
-  root.addEventListener('freshher:languagechange',localize);
+  root.addEventListener('munmun:languagechange',localize);
   syncControls(); localize();
   void showOutfit(committed,'munjai.ready');
 }

@@ -59,7 +59,7 @@ export function initExternalLinks(root, config) {
     });
   };
   updateNotices();
-  root.addEventListener('freshher:languagechange', updateNotices);
+  root.addEventListener('munmun:languagechange', updateNotices);
 }
 
 export function validateDestinations(config) {

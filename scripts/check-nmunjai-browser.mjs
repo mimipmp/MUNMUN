@@ -55,7 +55,7 @@ try {
  await page.locator('#reset-outfit').click();await ready();
  await page.locator('[data-category-trigger="hair"]').click();await page.locator('#wardrobe-hair-style-bob').focus();await page.keyboard.press('ArrowRight');await ready();assert.equal((await values())['hair-style'],'braids');assert.equal(await page.locator('#wardrobe-hair-style-braids').evaluate(x=>x===document.activeElement),true);
  // Dispatch the same event used by the shared language module without shifting radio focus.
- await page.evaluate(async()=>{const {applyLanguage}=await import('/assets/js/language.js');applyLanguage('th',document,{titleKey:'munjai.meta.title',descriptionKey:'munjai.meta.description'});document.dispatchEvent(new CustomEvent('freshher:languagechange'));});
+ await page.evaluate(async()=>{const {applyLanguage}=await import('/assets/js/language.js');applyLanguage('th',document,{titleKey:'munjai.meta.title',descriptionKey:'munjai.meta.description'});document.dispatchEvent(new CustomEvent('munmun:languagechange'));});
  assert.equal(await page.locator('#wardrobe-hair-style-braids').evaluate(x=>x===document.activeElement),true);
  pass('language and keyboard selection preserve state and focused inputs');
  await page.locator('[data-language="en"]').click();

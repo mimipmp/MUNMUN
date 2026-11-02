@@ -37,14 +37,14 @@
 | `assets/js/content.js` | Spec’s seven EN/TH routine strings; remove retired keys |
 | `tests/home-routine.test.mjs` (new) | Exact labels/order, fallback copy, semantic three-card structure and retained slots |
 | `tests/site-structure.test.mjs` | Keep historical content protection with the routine-specific exception |
-| `docs/assets/freshher-assets.md` | Existing `step-brush` and `step-go` slots now mean Comb and Fresh |
+| `docs/assets/munmun-assets.md` | Existing `step-brush` and `step-go` slots now mean Comb and Fresh |
 | `docs/qa/2026-10-26-home-routine.md` (new) | Commands/results and bilingual layout evidence |
 
 Paths are relative to `C:/Users/prima/Documents/VSCode/MUNMUN`. No public function or stylesheet change is required.
 
 ### Task 1: Update and verify the three-step routine
 
-**Files:** Modify `index.html`, `assets/js/content.js`, `tests/site-structure.test.mjs`, `docs/assets/freshher-assets.md`; create `tests/home-routine.test.mjs` and `docs/qa/2026-10-26-home-routine.md`.
+**Files:** Modify `index.html`, `assets/js/content.js`, `tests/site-structure.test.mjs`, `docs/assets/munmun-assets.md`; create `tests/home-routine.test.mjs` and `docs/qa/2026-10-26-home-routine.md`.
 
 **Interfaces:** Consume the existing `translations` export, `#how-it-works`, and `.steps-grid > .step-card`. Produce the spec’s `how.title`, `how.press.*`, `how.comb.*`, and `how.fresh.*` keys. No JavaScript public API changes.
 

@@ -1,3 +1,5 @@
+import {checkCombModel} from './check-comb-model.mjs';
+export {checkCombModel as collectCombReleaseIssues};
 import { readFile, stat } from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { resolve, extname, sep } from 'node:path';
@@ -71,6 +73,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const issues = [...collectReleaseIssues(html, siteConfig), ...collectWardrobeReleaseIssues(wardrobe), ...collectHomeSocialReleaseIssues(homeSocialPosts)];
   const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+  issues.push(...await checkCombModel(projectRoot));
   issues.push(...(await syncSiteChrome({ projectRoot, check: true })).errors);
   issues.push(...(await syncHomeSocial({ projectRoot, check: true })).errors);
   const sources = new Set(collectWardrobeAssetSources(wardrobe));

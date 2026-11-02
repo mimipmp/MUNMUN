@@ -19,7 +19,7 @@
 - Footer: two outer columns from **48rem**; below that stack them. Left section has three left-aligned rows; right menu always uses a two-column grid.
 - Community grid uses three CSS columns but only **Instagram and TikTok** cells. No email, dummy third item, or invented account.
 - All final menus contain the same seven destinations, with **Contact Us last**, linking to **`/contact/`**.
-- Preserve all owner-provided destination strings and query parameters in `site-config.js`; `freshher.language`, existing section IDs, and mascot outfit behavior remain compatible.
+- Preserve all owner-provided destination strings and query parameters in `site-config.js`; `munmun.language`, existing section IDs, and mascot outfit behavior remain compatible.
 - Saved HTML must contain usable navigation, social/contact links, and English fallback content without JavaScript.
 - Reuse the existing MUNMUN wordmark/dot; a new official product-logo design and final mascot/marketing imagery are outside this refresh.
 - No contact form, submission backend, invented contact details/response promise, new runtime package, or publication.

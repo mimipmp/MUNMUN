@@ -50,15 +50,37 @@ test('missing, duplicated, still-labeled, and unlabeled image slots fail release
 
 test('release image files must exist inside deployed assets and must not be directories or documents', async () => {
   const { validateImageFile } = await import('../scripts/check-release.mjs');
-  const root = await mkdtemp(join(tmpdir(), 'freshher-release-'));
+  const root = await mkdtemp(join(tmpdir(), 'munmun-release-'));
   try {
     await mkdir(join(root, 'assets/images'), { recursive: true });
     await writeFile(join(root, 'assets/images/product.webp'), 'file-existence fixture, not a decodable image');
     await writeFile(join(root, 'README.md'), 'not deployed');
     await writeFile(join(root, 'assets/document.html'), 'not an image');
     assert.equal(await validateImageFile('assets/images/product.webp', root), null);
-    for (const source of ['./', '#hero', 'README.md', 'docs/qa/freshher-prelaunch.md', 'assets/images/', 'assets/document.html', 'assets/../README.md', 'assets/%2e%2e/README.md', 'assets/images/missing.webp', 'https://example.org/product.webp']) {
+    for (const source of ['./', '#hero', 'README.md', 'docs/qa/munmun-prelaunch.md', 'assets/images/', 'assets/document.html', 'assets/../README.md', 'assets/%2e%2e/README.md', 'assets/images/missing.webp', 'https://example.org/product.webp']) {
       assert.ok(await validateImageFile(source, root), `reject ${source}`);
     }
   } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('release comb checks require valid local model manifest and fallback assets', async () => {
+  const {collectCombReleaseIssues}=await import('../scripts/check-release.mjs');
+  assert.equal(typeof collectCombReleaseIssues,'function');
+  const root=await mkdtemp(join(tmpdir(),'munmun-comb-release-'));
+  try{
+    const fs=await import('node:fs/promises');
+    for(const path of ['assets/models/comb/munmun-comb-v1.glb','assets/models/comb/assembly.json','assets/images/comb/assembled-reference.jpg']){
+      await mkdir(join(root,path.substring(0,path.lastIndexOf('/'))),{recursive:true});
+      await fs.copyFile(path,join(root,path));
+    }
+    assert.deepEqual(await collectCombReleaseIssues(root),[]);
+    const modelPath=join(root,'assets/models/comb/munmun-comb-v1.glb'),original=await readFile(modelPath);
+    await fs.unlink(modelPath);assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('GLB')));
+    await writeFile(modelPath,'bad');assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('GLB')));
+    await writeFile(modelPath,Buffer.alloc(5*1024*1024+1));assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('5 MiB')));
+    await writeFile(modelPath,original);
+    const manifestPath=join(root,'assets/models/comb/assembly.json'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));manifest.parts.pop();
+    await writeFile(manifestPath,JSON.stringify(manifest));assert.ok((await collectCombReleaseIssues(root)).some(issue=>/part/i.test(issue)));
+    await fs.unlink(join(root,'assets/images/comb/assembled-reference.jpg'));assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('reference image')));
+  }finally{await rm(root,{recursive:true,force:true});}
 });

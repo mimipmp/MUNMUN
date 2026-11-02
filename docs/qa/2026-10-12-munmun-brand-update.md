@@ -1,6 +1,6 @@
 # MUNMUN brand update — 12 October 2026
 
-Owner request: rename FreshHer to MUNMUN; cream `#fff5d0`, mint `#92b7a1`, pink `#f490b1`; English Montserrat and Thai Itim; connect supplied signup and Instagram destinations. This supersedes the initial branding in the 5 October design brief and QA records.
+Owner request: rename MUNMUN to MUNMUN; cream `#fff5d0`, mint `#92b7a1`, pink `#f490b1`; English Montserrat and Thai Itim; connect supplied signup and Instagram destinations. This supersedes the initial branding in the 5 October design brief and QA records.
 
 ## Changes
 
@@ -21,7 +21,7 @@ Owner request: rename FreshHer to MUNMUN; cream `#fff5d0`, mint `#92b7a1`, pink 
 - Font files and local HTML returned HTTP 200. Sandbox socket restrictions initially prevented preview access; restarting the localhost-only server outside that socket restriction restored browser access. No firewall or system security setting was changed.
 - Independent read-only review confirmed valid font containers/declarations, correct supplied links, contrast, tests, and no important regressions.
 
-Screenshots: `output/playwright/munmun-english-desktop.jpg`, `munmun-en-mobile.jpg`, and `munmun-th-mobile.jpg`. Earlier FreshHer screenshots/QA remain historical evidence, not the current branding.
+Screenshots: `output/playwright/munmun-english-desktop.jpg`, `munmun-en-mobile.jpg`, and `munmun-th-mobile.jpg`. Earlier MUNMUN screenshots/QA remain historical evidence, not the current branding.
 
 Native-device/200% zoom/OS motion/screen-reader checks from the original release checklist remain pending. Final logo/images, contact/TikTok, copy approval, and hosting/publication remain owner inputs. No website was published in this update.
 

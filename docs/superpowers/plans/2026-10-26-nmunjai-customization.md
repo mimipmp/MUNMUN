@@ -21,7 +21,7 @@
 - Both formats are **1588×1552 pixels**. PNG has a transparent background; JPG uses **`#fff5d0`** and quality **0.92**.
 - Files are **`my-nmunjai.png`** and **`my-nmunjai.jpg`** with MIME types `image/png` and `image/jpeg`.
 - Keep catalog `artworkStatus:'draft'` until the owner approves final artwork.
-- Keep EN/TH support through `freshher:languagechange` and `freshher.language`, current Montserrat and ChulaNarak fonts, and brand tokens `#fff5d0`, `#92b7a1`, `#f490b1`, `#294337`.
+- Keep EN/TH support through `munmun:languagechange` and `munmun.language`, current Montserrat and ChulaNarak fonts, and brand tokens `#fff5d0`, `#92b7a1`, `#f490b1`, `#294337`.
 - No backend, account, new runtime package, or publication. Selections live in memory and reset on refresh.
 
 ## Review Focus
