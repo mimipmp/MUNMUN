@@ -1,21 +1,21 @@
-# FreshHer Pre-launch Website Implementation Plan
+# MUNMUN Pre-launch Website Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task, or superpowers:subagent-driven-development if the user explicitly chooses delegation. Steps use checkbox (`- [ ]`) syntax for tracking. The user authorized Parts 1–5, then Parts 6–8 on 5 October 2026. Public deployment remains a separate instruction.
 
-**Goal:** Build a bilingual, eight-section FreshHer pre-launch landing page that explains everyday use and directs visitors to an existing signup form.
+**Goal:** Build a bilingual, eight-section MUNMUN pre-launch landing page that explains everyday use and directs visitors to an existing signup form.
 
 **Architecture:** A semantic static HTML page contains the English content, with CSS providing responsive layout and small ES modules handling translation, mobile navigation, and external destinations. Shared content, brand tokens, and configuration are isolated so final assets can replace placeholders without redesigning the page. There is no signup backend or application framework.
 
 **Tech Stack:** HTML5, CSS, vanilla JavaScript ES modules; Node.js built-in HTTP and test modules for development only. Local Node.js was verified as `v24.19.0`; no npm packages are required for the site or unit checks.
 
-**Spec:** [FreshHer Pre-launch Website Design Brief](../specs/2026-10-05-freshher-prelaunch-design.md). Read it before executing this plan; it contains the exact bilingual copy, visual tokens, fragment IDs, and asset-slot contract.
+**Spec:** [MUNMUN Pre-launch Website Design Brief](../specs/2026-10-05-munmun-prelaunch-design.md). Read it before executing this plan; it contains the exact bilingual copy, visual tokens, fragment IDs, and asset-slot contract.
 
-**Current status:** Parts 1–8 are implemented for local preview. Twenty automated tests pass; content hooks resolve in both languages; the release checker intentionally flags four missing destinations and ten placeholders. See [full QA](../../qa/freshher-prelaunch.md) for evidence and manual verification limits. Test command: `node --test --test-isolation=none`.
+**Current status:** Parts 1–8 are implemented for local preview. Twenty automated tests pass; content hooks resolve in both languages; the release checker intentionally flags four missing destinations and ten placeholders. See [full QA](../../qa/munmun-prelaunch.md) for evidence and manual verification limits. Test command: `node --test --test-isolation=none`.
 
 ## Global Constraints
 
-- Eight sections in order: What is FreshHer? / Problem / Meet FreshHer / How It Works / Why FreshHer / Everyday Moments / Our Story / Coming Soon + Join Waitlist.
-- Header: Home | Why FreshHer | How It Works | Our Story | Coming Soon.
+- Eight sections in order: What is MUNMUN? / Problem / Meet MUNMUN / How It Works / Why MUNMUN / Everyday Moments / Our Story / Coming Soon + Join Waitlist.
+- Header: Home | Why MUNMUN | How It Works | Our Story | Coming Soon.
 - Footer: About | Product | Contact | Instagram | TikTok.
 - Tone: Clean + Fresh + Feminine + Modern + Everyday Lifestyle.
 - A single-page website using plain HTML, CSS, and JavaScript; no application framework.
@@ -55,8 +55,8 @@ scripts/check-release.mjs          Required destination and placeholder checks
 tests/content.test.mjs             Dictionary/hook coverage checks
 tests/language.test.mjs            Language fallback and persistence logic
 tests/links.test.mjs               HTTPS/email validation and required destinations
-docs/qa/freshher-prelaunch.md      Browser evidence and release checklist
-docs/assets/freshher-assets.md     Slot inventory and replacement instructions
+docs/qa/munmun-prelaunch.md      Browser evidence and release checklist
+docs/assets/munmun-assets.md     Slot inventory and replacement instructions
 README.md                         Preview, tests, configuration, static hosting handoff
 output/playwright/                 Local QA screenshots, ignored by Git
 package.json                      Private ESM marker and convenience scripts only
@@ -88,8 +88,8 @@ These parts map directly to Tasks 1–8 below. Complete them in order; each row 
 
 1. **Header + footer:** wordmark, requested navigation entries, language-control position, section targets, and footer destination slots.
 2. **Hero + Problem:** introduce the brush immediately, then make the everyday pain recognizable.
-3. **Meet FreshHer + How It Works:** reveal the product and explain Press → Brush → Go on with your day using three consumer-facing steps.
-4. **Why FreshHer + Everyday Moments:** explain the intended convenience and show the four everyday usage moments.
+3. **Meet MUNMUN + How It Works:** reveal the product and explain Press → Brush → Go on with your day using three consumer-facing steps.
+4. **Why MUNMUN + Everyday Moments:** explain the intended convenience and show the four everyday usage moments.
 5. **Our Story + Coming Soon:** build connection, state development status, and place the external waitlist action.
 
 ### Preview and release checkpoints
@@ -139,10 +139,10 @@ The external signup service handles signup collection. Coding here covers the la
 
 **Interfaces:**
 - `resolveLanguage(saved: unknown): 'en'|'th'` accepts only exact `en`/`th`, otherwise returns `en`.
-- `readLanguagePreference(storage: Pick<Storage,'getItem'>|null): 'en'|'th'` reads `freshher.language` and safely catches denied reads.
+- `readLanguagePreference(storage: Pick<Storage,'getItem'>|null): 'en'|'th'` reads `munmun.language` and safely catches denied reads.
 - `saveLanguagePreference(language: 'en'|'th', storage: Pick<Storage,'setItem'>|null): boolean` writes that key and reports false on unavailable storage.
 - `applyLanguage(language: 'en'|'th', root: Document): void` updates text via `textContent`, accessible labels, document language/title/description, and EN/TH `aria-pressed` states. It must not replace structural HTML or change the fragment.
-- `initLanguage(root: Document): { getLanguage(): 'en'|'th' }` applies preference, exposes the controls, and dispatches `freshher:languagechange` with `{ language }` after explicit switches.
+- `initLanguage(root: Document): { getLanguage(): 'en'|'th' }` applies preference, exposes the controls, and dispatches `munmun:languagechange` with `{ language }` after explicit switches.
 - `main.js` initializes independent features; denied local storage must not prevent navigation or link initialization.
 
 - [x] Add tests named `defaults_to_english`, `restores_thai_only_when_explicitly_saved`, `invalid_saved_value_defaults_to_english`, `denied_read_defaults_to_english`, and `denied_write_reports_failure_without_throwing`. Use an injected storage double that throws, rather than a DOM imitation.
@@ -158,7 +158,7 @@ The external signup service handles signup collection. Coding here covers the la
 
 **Interfaces:**
 - `initNavigation(root: Document): void` operates `#menu-toggle` and `#primary-navigation` using `aria-expanded`, a shared `matchMedia('(min-width: 64rem)')` breakpoint, and a CSS `.is-open` state.
-- Menu labels use `a11y.menuOpen`/`a11y.menuClose` from the active locale and update on `freshher:languagechange`.
+- Menu labels use `a11y.menuOpen`/`a11y.menuClose` from the active locale and update on `munmun:languagechange`.
 - All internal targets remain native anchors; no scroll framework or custom history manager.
 
 - [x] Wire the disclosure button so click, Enter, and Space toggle the menu; Escape closes it and returns focus; selecting a header anchor closes it. Returning to desktop resets the mobile disclosure state while keeping desktop links visible.
@@ -204,7 +204,7 @@ The external signup service handles signup collection. Coding here covers the la
 
 ### Task 7: Whole-site verification and evidence
 
-**Files:** Create `docs/qa/freshher-prelaunch.md`; screenshots in `output/playwright/`. Modify product files only to correct observed issues.
+**Files:** Create `docs/qa/munmun-prelaunch.md`; screenshots in `output/playwright/`. Modify product files only to correct observed issues.
 
 **Interfaces:** QA record lists environment, checks performed, evidence paths, observed failures/fixes, and preview-ready versus release-ready status.
 
@@ -220,14 +220,14 @@ The external signup service handles signup collection. Coding here covers the la
 
 ### Task 8: Asset replacement and release handoff
 
-**Files:** Create `docs/assets/freshher-assets.md`, `README.md`; finish `docs/qa/freshher-prelaunch.md`.
+**Files:** Create `docs/assets/munmun-assets.md`, `README.md`; finish `docs/qa/munmun-prelaunch.md`.
 
 **Interfaces:** A future implementer can preview locally, change translations/brand tokens, replace each figure, configure destinations, and prepare portable static hosting without discovering hidden dependencies.
 
 - [x] Document each of the ten asset slots, aspect ratio, intended subject, localized alt-text requirement, and replacement procedure. Include logo and final-font replacement locations; do not choose a logo or download fonts on the owner's behalf.
 - [x] Document preview and verification commands, translation key rules, language persistence behavior, actual deployment payload, and configuration fields. Explain that the site links to an external signup service and stores no visitor signup data.
 - [x] Add a release checklist: actual four destinations supplied and verified; founder story and bilingual copy reviewed; final logo/colors/fonts applied; all ten placeholders replaced; real-image performance/layout rechecked; native-device smoke checks; chosen host/domain; domain metadata/share image set when available; release check passes.
-- [x] Explain the bilingual SEO boundary: one client-side-switch URL defaults to English; dedicated indexed locale URLs are a separate scope decision. Do not invent `freshher.com` ownership, canonical URLs, a host account, or a launch date.
+- [x] Explain the bilingual SEO boundary: one client-side-switch URL defaults to English; dedicated indexed locale URLs are a separate scope decision. Do not invent `munmun.com` ownership, canonical URLs, a host account, or a launch date.
 - [x] Review the docs from a new implementer's perspective: all named modules/hooks/functions exist, commands match package scripts, and missing owner inputs are listed explicitly. Checkpoint the deliverable if Git is writable.
 
 ## Definition of done
@@ -239,7 +239,7 @@ The external signup service handles signup collection. Coding here covers the la
 ## Plan self-review
 
 - Coverage: hero/problem/reveal/use/reasons/moments/story/coming-soon are owned by Tasks 1 and 5; header/footer by Tasks 1, 4, and 6; bilingual behavior by Tasks 2–3; placeholders/brand replacement by Tasks 5 and 8; waitlist by Tasks 2 and 6; QA by Task 7.
-- Interface consistency: translation hook names, `freshher.language`, `freshher:languagechange`, eight fragments, ten slots, and four configuration fields are shared without alternate spellings.
+- Interface consistency: translation hook names, `munmun.language`, `munmun:languagechange`, eight fragments, ten slots, and four configuration fields are shared without alternate spellings.
 - Review focus: each listed failure mode has an owning task and concrete verification.
 - Scope: this plan contains decisions and checkable deliverables, not product implementation bodies. It adds no commerce, signup backend, or speculative engineering visualization.
 - Owner inputs: missing URLs and assets are explicit preview/release states rather than guessed values or hidden assumptions.

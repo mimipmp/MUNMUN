@@ -1,8 +1,8 @@
 # MUNMUN pre-launch website
 
-A static nine-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `freshher.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+A static nine-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `munmun.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
-Parts 1–9 are implemented for local preview, including the owner-selected Instagram and TikTok previews. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final marketing images and native-device checks remain pending. The site has no signup backend or runtime packages; social previews load provider-hosted content in iframes. Signup happens on the owner's external form; local application storage holds only the language preference. The legacy storage key and fragment IDs remain compatible with earlier previews.
+Parts 1–9 are implemented for local preview, including the owner-selected Instagram and TikTok previews. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final marketing images and native-device checks remain pending. The site has no signup backend or runtime packages; social previews load provider-hosted content in iframes. Signup happens on the owner's external form; local application storage holds only the language preference. The canonical language key is munmun.language and the branded fragments are #meet-munmun / #why-munmun. A preference saved only under the previous key resets to English until the visitor chooses a language again.
 
 ## Preview and checks
 
@@ -106,8 +106,8 @@ The default browser is installed Microsoft Edge (Chromium). `MUNMUN_BROWSER=webk
 - `assets/css/tokens.css`: palette `#fff5d0`, `#92b7a1`, `#f490b1`; dark green text `#294337` preserves contrast; Montserrat English and ChulaNarak Thai font stacks, spacing, and maximum width.
 - `assets/fonts/`: local Montserrat with its OFL notice, plus the complete supplied ChulaNarak folders and notices. No external font requests are needed; preserve the supplied font files and notices. See the brand asset record for the ChulaNarak public-hosting prerequisite.
 - `index.html`: section structure, anchor IDs, image slots, saved logo/icon markup and generated header/footer.
-- [Asset replacement guide](docs/assets/freshher-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
-- [Full QA record](docs/qa/freshher-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-freshher-prelaunch-design.md) contains the draft bilingual copy.
+- [Asset replacement guide](docs/assets/munmun-assets.md): all ten image slots, sizes, alt hooks, logo/font instructions.
+- [Full QA record](docs/qa/munmun-prelaunch.md): test evidence and limits; [original design brief](docs/superpowers/specs/2026-10-05-munmun-prelaunch-design.md) contains the draft bilingual copy.
 - [12 October MUNMUN update QA](docs/qa/2026-10-12-munmun-brand-update.md): current branding, fonts, supplied links, and verification; supersedes earlier branding/release-count notes.
 
 The site uses one URL with a client-side language switch. English is the initial HTML and primary indexing content. Dedicated indexed Thai/English URLs and `hreflang` would require a separate scope decision.

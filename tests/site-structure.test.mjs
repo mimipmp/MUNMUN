@@ -4,8 +4,8 @@ import { stat, readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { siteConfig } from '../assets/js/site-config.js';
 
-const expectedMenu = ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/'];
-const expectedSections = ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon', 'social-media'];
+const expectedMenu = ['/#home', '/#why-munmun', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/'];
+const expectedSections = ['home', 'problem', 'meet-munmun', 'why-munmun', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon', 'social-media'];
 
 test('four Home groups describe the full reading order and produce six menu destinations', async () => {
   const { homeGroups, navigationItems } = await import('../assets/js/site-structure.js');
@@ -16,8 +16,18 @@ test('four Home groups describe the full reading order and produce six menu dest
 
 test('nine Home sections retain approved content, image slots, actions and deep links', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const baseline = execFileSync('git', ['show', '05d5362:index.html'], { encoding: 'utf8' });
+  let baseline = execFileSync('git', ['show', '05d5362:index.html'], { encoding: 'utf8' });
   const sections = source => [...source.matchAll(/<section id="([^"]+)"[\s\S]*?<\/section>/g)];
+  // Compare historical bodies after only the approved fragment/link rename.
+  for (const oldSection of sections(baseline)) {
+    const heading = oldSection[0].match(/aria-labelledby="([^"]+)"/)?.[1];
+    const current = sections(html).find(section => section[0].includes('aria-labelledby="' + heading + '"'));
+    if (current && current[1] !== oldSection[1]) {
+      baseline = baseline.replaceAll('id="' + oldSection[1] + '"', 'id="' + current[1] + '"')
+        .replaceAll('href="#' + oldSection[1] + '"', 'href="#' + current[1] + '"')
+        .replaceAll('href="/#' + oldSection[1] + '"', 'href="/#' + current[1] + '"');
+    }
+  }
   assert.deepEqual(sections(html).map(match => match[1]), expectedSections);
   const normalize = source => source
     .replace(/(<span class="section-number"[^>]*>)\d+(<\/span>)/g, '$1NUMBER$2')

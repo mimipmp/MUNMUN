@@ -3,14 +3,14 @@ import { translations } from './content.js';
 export function resolveLanguage(saved) { return saved === 'th' ? 'th' : 'en'; }
 
 export function readLanguagePreference(storage) {
-  try { return resolveLanguage(storage?.getItem('freshher.language')); }
+  try { return resolveLanguage(storage?.getItem('munmun.language')); }
   catch { return 'en'; }
 }
 
 export function saveLanguagePreference(language, storage) {
   try {
     if (!storage || !['en', 'th'].includes(language)) return false;
-    storage.setItem('freshher.language', language);
+    storage.setItem('munmun.language', language);
     return true;
   } catch { return false; }
 }
@@ -46,7 +46,7 @@ export function initLanguage(root, metadata = { titleKey: 'meta.title', descript
     language = resolveLanguage(button.dataset.language);
     applyLanguage(language, root, metadata);
     saveLanguagePreference(language, storage);
-    root.dispatchEvent(new root.defaultView.CustomEvent('freshher:languagechange', { detail: { language } }));
+    root.dispatchEvent(new root.defaultView.CustomEvent('munmun:languagechange', { detail: { language } }));
   }));
   root.querySelector('#language-controls').hidden = false;
   return { getLanguage: () => language };

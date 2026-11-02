@@ -52,7 +52,7 @@ export function initHomeSocialPreviews(root, posts) {
     } catch { /* The other panel and saved item/profile links remain usable. */ }
   }
   if (!initializedRoots.has(root)) {
-    root.addEventListener('freshher:languagechange', localize);
+    root.addEventListener('munmun:languagechange', localize);
     initializedRoots.add(root);
   }
   localize();

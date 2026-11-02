@@ -34,9 +34,9 @@ test('first visits and invalid saved values default to English', async () => {
   assert.equal(readLanguagePreference(null), 'en');
 });
 
-test('Thai restores only from the explicit freshher.language preference', async () => {
+test('Thai restores only from the explicit munmun.language preference', async () => {
   const { readLanguagePreference } = await import('../assets/js/language.js');
-  const storage = { getItem(key) { return key === 'freshher.language' ? 'th' : null; } };
+  const storage = { getItem(key) { return key === 'munmun.language' ? 'th' : null; } };
   assert.equal(readLanguagePreference(storage), 'th');
 });
 
@@ -55,6 +55,6 @@ test('explicit locale choices persist under the expected preference key', async 
   const { saveLanguagePreference } = await import('../assets/js/language.js');
   const saved = new Map();
   assert.equal(saveLanguagePreference('th', { setItem(key, value) { saved.set(key, value); } }), true);
-  assert.equal(saved.get('freshher.language'), 'th');
+  assert.equal(saved.get('munmun.language'), 'th');
 });
 

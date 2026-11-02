@@ -50,14 +50,14 @@ test('missing, duplicated, still-labeled, and unlabeled image slots fail release
 
 test('release image files must exist inside deployed assets and must not be directories or documents', async () => {
   const { validateImageFile } = await import('../scripts/check-release.mjs');
-  const root = await mkdtemp(join(tmpdir(), 'freshher-release-'));
+  const root = await mkdtemp(join(tmpdir(), 'munmun-release-'));
   try {
     await mkdir(join(root, 'assets/images'), { recursive: true });
     await writeFile(join(root, 'assets/images/product.webp'), 'file-existence fixture, not a decodable image');
     await writeFile(join(root, 'README.md'), 'not deployed');
     await writeFile(join(root, 'assets/document.html'), 'not an image');
     assert.equal(await validateImageFile('assets/images/product.webp', root), null);
-    for (const source of ['./', '#hero', 'README.md', 'docs/qa/freshher-prelaunch.md', 'assets/images/', 'assets/document.html', 'assets/../README.md', 'assets/%2e%2e/README.md', 'assets/images/missing.webp', 'https://example.org/product.webp']) {
+    for (const source of ['./', '#hero', 'README.md', 'docs/qa/munmun-prelaunch.md', 'assets/images/', 'assets/document.html', 'assets/../README.md', 'assets/%2e%2e/README.md', 'assets/images/missing.webp', 'https://example.org/product.webp']) {
       assert.ok(await validateImageFile(source, root), `reject ${source}`);
     }
   } finally { await rm(root, { recursive: true, force: true }); }

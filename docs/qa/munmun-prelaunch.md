@@ -1,10 +1,10 @@
-# FreshHer Parts 1–8 verification record
+# MUNMUN Parts 1–8 verification record
 
 Date: 5 October 2026, Asia/Bangkok. Parts 6–8 were authorized after the initial Parts 1–5 delivery. The owner will supply destination URLs later.
 
 ## Environment and scope
 
-Windows, Node 24.19.0, localhost `http://127.0.0.1:4173/`, Codex in-app Chromium browser via browser-control tools. No runtime packages or framework. Browser interaction used the available control tool because `npx`/Playwright CLI prerequisites were unavailable. This record extends [the Parts 1–5 evidence](freshher-parts-1-to-5.md); earlier checks remain recorded with their limitations.
+Windows, Node 24.19.0, localhost `http://127.0.0.1:4173/`, Codex in-app Chromium browser via browser-control tools. No runtime packages or framework. Browser interaction used the available control tool because `npx`/Playwright CLI prerequisites were unavailable. This record extends [the Parts 1–5 evidence](munmun-parts-1-to-5.md); earlier checks remain recorded with their limitations.
 
 ## Automated results
 
@@ -42,7 +42,7 @@ The site is implemented for local preview. Native 200% zoom, OS-level reduced-mo
 
 Actual destinations, ten supplied images, final logo/palette/fonts, founder/copy approval, and chosen domain/host remain owner inputs. Image replacement code and guide are provided; actual imagery/performance cannot be approved until those assets exist. The automated release check is structural/syntactic and does not establish brand approval, account ownership, external service access, or hosting readiness. No site has been published.
 
-See [README](../../README.md) for preview/verification commands, the static deployment payload, and the complete release checklist; see [asset guide](../assets/freshher-assets.md) for replacement instructions.
+See [README](../../README.md) for preview/verification commands, the static deployment payload, and the complete release checklist; see [asset guide](../assets/munmun-assets.md) for replacement instructions.
 
 ## Final review and affected checks
 

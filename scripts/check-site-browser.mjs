@@ -34,7 +34,7 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     for (const language of ['en', 'th']) {
-      for (const id of ['home', 'why-freshher', 'how-it-works', 'our-story']) {
+      for (const id of ['home', 'why-munmun', 'how-it-works', 'our-story']) {
         await page.goto(base + origin.pathname);
         await page.locator('#language-controls').waitFor({ state: 'visible' });
         await page.locator(`[data-language="${language}"]`).click();
@@ -55,7 +55,7 @@ try {
   await check('all historical Home fragments retain visible content and the launch/signup flow', async () => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const id of ['home', 'problem', 'meet-freshher', 'why-freshher', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon']) {
+    for (const id of ['home', 'problem', 'meet-munmun', 'why-munmun', 'how-it-works', 'everyday-moments', 'our-story', 'coming-soon']) {
       await page.goto(`${base}/#${id}`);
       assert.equal(await page.locator(`#${id}`).count(), 1);
       assert.equal(await page.locator(`#${id}`).isVisible(), true);
@@ -71,6 +71,8 @@ try {
     await page.locator('#language-controls').waitFor({ state: 'visible' });
     let outfit;
     if (sitePage.id === 'munjai') {
+      await page.locator('#customize-munjai').waitFor({ state: 'visible' });
+      await page.locator('#customize-munjai').click();
       await page.locator('#dress-up-form').waitFor({ state: 'visible' });
       outfit = await page.locator('#dress-up-form input:checked').evaluateAll(inputs => inputs.map(input => input.value));
     }
@@ -269,7 +271,7 @@ try {
   await check('all page menus include Contact Us last', async () => {
     for (const sitePage of pages) {
       await page.goto(base + sitePage.pathname);
-      assert.deepEqual(await page.locator('#primary-navigation a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/#home', '/#why-freshher', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/']);
+      assert.deepEqual(await page.locator('#primary-navigation a').evaluateAll(links => links.map(link => link.getAttribute('href'))), ['/#home', '/#why-munmun', '/#how-it-works', '/#our-story', '/nmunjai/', '/contact/']);
     }
   });
   await check('Contact Us has actionable email, synchronized social cards, and localized metadata', async () => {

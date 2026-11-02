@@ -94,7 +94,7 @@ test('preview initializer is idempotent localizes titles and keeps existing fram
   const original = mounts.map(x => x.frames[0]);
   initHomeSocialPreviews(root, homeSocialPosts);
   assert.deepEqual(mounts.map(x => x.frames.length), [1,1]);
-  assert.equal(events['freshher:languagechange'].length, 1);
+  assert.equal(events['munmun:languagechange'].length, 1);
   for (const mount of mounts) {
     const frame = mount.frames[0];
     assert.equal(frame.src, resolveSocialPost(mount.dataset.socialMedia, homeSocialPosts[mount.dataset.socialMedia]).embedSrc);
@@ -102,7 +102,7 @@ test('preview initializer is idempotent localizes titles and keeps existing fram
     assert.equal(frame.title, translations.en[`social.${mount.dataset.socialMedia}.frameTitle`]);
     assert.ok(!frame.allow.includes('autoplay'));
   }
-  root.documentElement.lang = 'th'; events['freshher:languagechange'][0]();
+  root.documentElement.lang = 'th'; events['munmun:languagechange'][0]();
   assert.deepEqual(mounts.map(x => x.frames[0]), original);
   for (const mount of mounts) assert.equal(mount.frames[0].title, translations.th[`social.${mount.dataset.socialMedia}.frameTitle`]);
 });

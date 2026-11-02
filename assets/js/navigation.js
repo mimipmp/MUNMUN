@@ -57,7 +57,7 @@ export function initNavigation(root) {
     if (!desktop.matches && focusInMenu) button.focus();
     if (desktop.matches && focusOnButton) nav.querySelector('a')?.focus();
   });
-  root.addEventListener('freshher:languagechange', label);
+  root.addEventListener('munmun:languagechange', label);
   label();
   button.hidden = false;
   root.documentElement.classList.add('nav-ready');

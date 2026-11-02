@@ -1,11 +1,11 @@
-# FreshHer Parts 1–5 Verification Record
+# MUNMUN Parts 1–5 Verification Record
 
 Date: 5 October 2026 (Asia/Bangkok)
 Scope: HTML structure, shared bilingual content/configuration, language switching, navigation, and responsive styling. Parts 6–8 remain outside this implementation request.
 
 ## Environment
 
-- Windows workspace: `C:\Users\prima\Documents\ChatGPT\FreshHer`.
+- Windows workspace: `[historical workspace path omitted]`.
 - Node.js `v24.19.0`; no runtime or test dependencies installed.
 - Preview: `node scripts/serve.mjs`, `http://127.0.0.1:4173/`.
 - Real-browser interaction through the Codex in-app browser and its browser-control API.

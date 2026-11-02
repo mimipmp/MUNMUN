@@ -9,8 +9,8 @@ export const sitePages = [
 
 /** Contiguous Home content groups, in the same order as the shared menu. */
 export const homeGroups = [
-  { id: 'home', labelKey: 'nav.home', href: '/#home', sectionIds: ['home', 'problem', 'meet-freshher'] },
-  { id: 'why', labelKey: 'nav.why', href: '/#why-freshher', sectionIds: ['why-freshher'] },
+  { id: 'home', labelKey: 'nav.home', href: '/#home', sectionIds: ['home', 'problem', 'meet-munmun'] },
+  { id: 'why', labelKey: 'nav.why', href: '/#why-munmun', sectionIds: ['why-munmun'] },
   { id: 'how', labelKey: 'nav.how', href: '/#how-it-works', sectionIds: ['how-it-works', 'everyday-moments'] },
   { id: 'story', labelKey: 'nav.story', href: '/#our-story', sectionIds: ['our-story', 'coming-soon', 'social-media'] },
 ];

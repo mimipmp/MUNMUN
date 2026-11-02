@@ -33,6 +33,6 @@ export function initContactPage(root, config) {
     button.disabled = false;
   });
   button.hidden = !email;
-  root.addEventListener('freshher:languagechange', render);
+  root.addEventListener('munmun:languagechange', render);
   render();
 }

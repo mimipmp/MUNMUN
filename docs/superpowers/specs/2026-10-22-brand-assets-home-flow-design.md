@@ -20,7 +20,7 @@ Recommended menu, left to right:
 | Order | English / Thai | Destination | Existing Home content in this group, in reading order |
 | --- | --- | --- | --- |
 | 1 | Home / หน้าแรก | `/#home` | Hero → everyday problem → Meet MUNMUN |
-| 2 | Why MUNMUN / ทำไมต้อง MUNMUN | `/#why-freshher` | Benefits / thoughtfully simple |
+| 2 | Why MUNMUN / ทำไมต้อง MUNMUN | `/#why-munmun` | Benefits / thoughtfully simple |
 | 3 | How It Works / วิธีใช้ | `/#how-it-works` | Press–Brush–Go steps → everyday moments |
 | 4 | Our Story / เรื่องราวของเรา | `/#our-story` | Brand story → development/launch invitation and waitlist |
 | 5 | N'Munjai / existing translated label | `/nmunjai/` | Separate mascot page |
@@ -28,7 +28,7 @@ Recommended menu, left to right:
 
 Only the first four represent Home groups. Do not insert mascot/contact content into Home to simulate section destinations. The logo links to `/` from every page.
 
-Move the existing benefits section before the usage section. The complete Home section sequence becomes `home`, `problem`, `meet-freshher`, `why-freshher`, `how-it-works`, `everyday-moments`, `our-story`, `coming-soon`. Correct the visible section numbers to 01–08 in that order. Keep native semantic sections; no redundant wrapper headings or new marketing copy are needed.
+Move the existing benefits section before the usage section. The complete Home section sequence becomes `home`, `problem`, `meet-munmun`, `why-munmun`, `how-it-works`, `everyday-moments`, `our-story`, `coming-soon`. Correct the visible section numbers to 01–08 in that order. Keep native semantic sections; no redundant wrapper headings or new marketing copy are needed.
 
 Remove only the Coming Soon **menu item** from the shared menu definition, hence from every header/footer. Preserve its section, signup button, development note, translation strings, and existing story-to-launch link. The `#coming-soon` anchor remains a valid direct bookmark. Preserve every existing anchor ID, all ten Home image slots, all narrative paragraphs/cards/quotes, the exact bilingual Home headline, and all configured destinations. The menu's Home link continues to have the current-page treatment on Home; this batch adds no scroll-tracking subsystem.
 
