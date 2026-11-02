@@ -40,3 +40,6 @@
   .comb-section.is-comb-enhanced { height: auto; }
   .is-comb-enhanced > .comb-presentation { position: static; }
 }
+
+/* Reserve the final toolbar space through idle/loading/error to keep later anchors stable. */
+.comb-actions-region { min-height: 12rem; }

@@ -10,9 +10,22 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
   const view=root.defaultView,presentation=section.querySelector('[data-comb-presentation]'),stage=section.querySelector('[data-comb-stage]');
   const fallback=section.querySelector('[data-comb-fallback]'),status=section.querySelector('[data-comb-status]'),range=section.querySelector('[data-comb-assembly]'),controls=section.querySelector('[data-comb-controls]');
   const actions=Object.fromEntries([...section.querySelectorAll('[data-comb-action]')].map(element=>[element.dataset.combAction,element]));
-  const motion=view.matchMedia('(prefers-reduced-motion: reduce)'),cleanups=[];
+  const motion=view.matchMedia('(prefers-reduced-motion: reduce)'),cleanups=[],layoutFrames=new Set();
+  let layoutProtected=false,layoutEpoch=0;
   let viewer=null,attempt=null,observer,resizeObserver,frame=null,disposed=false,serial=0,manual=null,manualMode=null,lastScroll=view.scrollY,lastSize='';
   function listen(target,type,handler,options){target.addEventListener(type,handler,options);cleanups.push(()=>target.removeEventListener(type,handler,options));}
+  function protectLayout(){
+    const epoch=++layoutEpoch;layoutProtected=true;
+    Promise.resolve(root.fonts?.ready).then(()=>{
+      if(disposed)return;
+      const first=view.requestAnimationFrame(()=>{
+        layoutFrames.delete(first);
+        const second=view.requestAnimationFrame(()=>{layoutFrames.delete(second);if(epoch===layoutEpoch)layoutProtected=false;});
+        layoutFrames.add(second);
+      });
+      layoutFrames.add(first);
+    });
+  }
   function localize(){
     const key='comb.'+(section.dataset.combState==='ready' && manualMode?'readyManual':section.dataset.combState);
     status.dataset.i18n=key;status.textContent=translations[root.documentElement.lang==='th'?'th':'en'][key];
@@ -38,7 +51,6 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
     }
     const fits=Math.max(presentationHeight,presentation.scrollHeight||0)<=available+1;
     const nextMode=motion.matches || !fits;
-    if(manualMode!==null && manualMode!==nextMode)manual=null;
     manualMode=nextMode;localize();
     section.style.setProperty('--comb-header-height',header+'px');
     section.style.setProperty('--comb-presentation-height',presentationHeight+'px');
@@ -86,12 +98,15 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
   listen(section,'focusin',()=>{void start();});
   listen(range,'input',()=>{manual=Math.min(1,Math.max(0,Number(range.value)/100));measure();});
   listen(view,'scroll',()=>{
-    if(view.scrollY!==lastScroll){lastScroll=view.scrollY;if(!manualMode)manual=null;}
+    if(view.scrollY!==lastScroll){lastScroll=view.scrollY;if(!manualMode && !layoutProtected)manual=null;}
     schedule();
   },{passive:true});
-  listen(view,'resize',schedule);
+  listen(view,'resize',()=>{protectLayout();schedule();});
+  listen(view,'wheel',()=>{layoutProtected=false;},{passive:true});
+  listen(view,'touchmove',()=>{layoutProtected=false;},{passive:true});
+  listen(view,'keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key) && !['INPUT','SELECT','TEXTAREA'].includes(event.target?.tagName))layoutProtected=false;});
   listen(root,'visibilitychange',()=>{if(root.hidden)viewer?.setVisible(false);else schedule();});
-  listen(root,'munmun:languagechange',localize);
+  listen(root,'munmun:languagechange',()=>{protectLayout();localize();schedule();});
   listen(motion,'change',()=>{manual=null;measure();});
   if(view.IntersectionObserver){
     observer=new view.IntersectionObserver(entries=>{
@@ -105,6 +120,7 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
   const controller={dispose(){
     if(disposed)return;disposed=true;serial++;attempt?.abort();viewer?.dispose();viewer=null;
     if(frame!==null)view.cancelAnimationFrame(frame);frame=null;
+    layoutFrames.forEach(id=>view.cancelAnimationFrame(id));layoutFrames.clear();
     observer?.disconnect();resizeObserver?.disconnect();cleanups.forEach(cleanup=>cleanup());
     section.classList.remove('is-comb-enhanced');fallback.hidden=false;controls.hidden=true;actions.load.hidden=true;actions.retry.hidden=true;
     controllers.delete(section);

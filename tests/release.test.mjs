@@ -62,3 +62,25 @@ test('release image files must exist inside deployed assets and must not be dire
     }
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test('release comb checks require valid local model manifest and fallback assets', async () => {
+  const {collectCombReleaseIssues}=await import('../scripts/check-release.mjs');
+  assert.equal(typeof collectCombReleaseIssues,'function');
+  const root=await mkdtemp(join(tmpdir(),'munmun-comb-release-'));
+  try{
+    const fs=await import('node:fs/promises');
+    for(const path of ['assets/models/comb/munmun-comb-v1.glb','assets/models/comb/assembly.json','assets/images/comb/assembled-reference.jpg']){
+      await mkdir(join(root,path.substring(0,path.lastIndexOf('/'))),{recursive:true});
+      await fs.copyFile(path,join(root,path));
+    }
+    assert.deepEqual(await collectCombReleaseIssues(root),[]);
+    const modelPath=join(root,'assets/models/comb/munmun-comb-v1.glb'),original=await readFile(modelPath);
+    await fs.unlink(modelPath);assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('GLB')));
+    await writeFile(modelPath,'bad');assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('GLB')));
+    await writeFile(modelPath,Buffer.alloc(5*1024*1024+1));assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('5 MiB')));
+    await writeFile(modelPath,original);
+    const manifestPath=join(root,'assets/models/comb/assembly.json'),manifest=JSON.parse(await readFile(manifestPath,'utf8'));manifest.parts.pop();
+    await writeFile(manifestPath,JSON.stringify(manifest));assert.ok((await collectCombReleaseIssues(root)).some(issue=>/part/i.test(issue)));
+    await fs.unlink(join(root,'assets/images/comb/assembled-reference.jpg'));assert.ok((await collectCombReleaseIssues(root)).some(issue=>issue.includes('reference image')));
+  }finally{await rm(root,{recursive:true,force:true});}
+});

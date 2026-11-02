@@ -99,24 +99,26 @@
           <div class="comb-stage" data-comb-stage aria-busy="false">
             <img class="comb-fallback" data-comb-fallback src="/assets/images/comb/assembled-reference.jpg" alt="The assembled MUNMUN comb, showing its bristles, handle and slider." data-i18n-alt="comb.posterAlt" width="373" height="714" loading="lazy" decoding="async">
           </div>
-          <div class="comb-controls" data-comb-controls hidden>
-            <div class="comb-rotation">
-              <button type="button" data-comb-action="left" data-i18n="comb.left">Rotate left</button>
-              <button type="button" data-comb-action="right" data-i18n="comb.right">Rotate right</button>
-              <button type="button" data-comb-action="reset" data-i18n="comb.reset">Reset view</button>
+          <div class="comb-actions-region">
+            <div class="comb-controls" data-comb-controls hidden>
+              <div class="comb-rotation">
+                <button type="button" data-comb-action="left" data-i18n="comb.left">Rotate left</button>
+                <button type="button" data-comb-action="right" data-i18n="comb.right">Rotate right</button>
+                <button type="button" data-comb-action="reset" data-i18n="comb.reset">Reset view</button>
+              </div>
+              <label class="comb-assembly" for="comb-assembly">
+                <span class="comb-assembly-title" data-i18n="comb.assembly">Assembly</span>
+                <input id="comb-assembly" data-comb-assembly type="range" min="0" max="100" step="1" value="100">
+                <span class="comb-endpoints"><span data-i18n="comb.separated">Separated</span><span data-i18n="comb.assembled">Assembled</span></span>
+              </label>
             </div>
-            <label class="comb-assembly" for="comb-assembly">
-              <span class="comb-assembly-title" data-i18n="comb.assembly">Assembly</span>
-              <input id="comb-assembly" data-comb-assembly type="range" min="0" max="100" step="1" value="100">
-              <span class="comb-endpoints"><span data-i18n="comb.separated">Separated</span><span data-i18n="comb.assembled">Assembled</span></span>
-            </label>
+            <div class="comb-load-actions">
+              <button type="button" class="button button-outline" data-comb-action="load" data-i18n="comb.load" hidden>Load 3D view</button>
+              <button type="button" class="button button-outline" data-comb-action="retry" data-i18n="comb.retry" hidden>Retry 3D view</button>
+            </div>
+            <p class="comb-status" data-comb-status data-i18n="comb.idle" role="status" aria-live="polite">A closer look at MUNMUN.</p>
+            <noscript><p data-i18n="comb.noScript">The assembled product image is shown. Enable JavaScript to explore the 3D model.</p></noscript>
           </div>
-          <div class="comb-load-actions">
-            <button type="button" class="button button-outline" data-comb-action="load" data-i18n="comb.load" hidden>Load 3D view</button>
-            <button type="button" class="button button-outline" data-comb-action="retry" data-i18n="comb.retry" hidden>Retry 3D view</button>
-          </div>
-          <p class="comb-status" data-comb-status data-i18n="comb.idle" role="status" aria-live="polite">A closer look at MUNMUN.</p>
-          <noscript><p data-i18n="comb.noScript">The assembled product image is shown. Enable JavaScript to explore the 3D model.</p></noscript>
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ Status: Approved for Native implementation on 2026-11-02; owner subsequently con
 
 ## Intent and evidence
 
-Visitors should be able to inspect the real MUNMUN comb from every side and understand its construction through a reversible assembly animation. The owner requested one additional homepage section: 360-degree rotation, disassembly when scrolling upward, and assembly when scrolling downward. The owner subsequently required the complete MUNMUN rename across the website and codebase as the very first implementation step. This is a planning-only request.
+Visitors should be able to inspect the real MUNMUN comb from every side and understand its construction through a reversible assembly animation. The owner requested one additional homepage section: 360-degree rotation, disassembly when scrolling upward, and assembly when scrolling downward. The owner subsequently required the complete MUNMUN rename across the website and codebase as the very first implementation step. The owner approved Native implementation on 2026-11-02.
 
 The current checkout is a buildless HTML/CSS/vanilla-JavaScript site. Home has nine sections, English/Thai translation hooks, independently initialized features, four navigation groups, and local static assets. Reference commit inspected: `81c8e6b`. No repository AGENTS.md instructions were found in the inspected ancestor paths.
 

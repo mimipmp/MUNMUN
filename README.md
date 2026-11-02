@@ -1,8 +1,8 @@
 # MUNMUN pre-launch website
 
-A static nine-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `munmun.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
+A static ten-section Home page, N'Munjai dress-up page, and Contact Us page in HTML, CSS, and vanilla JavaScript. English is the first-visit default; the top-right EN / TH controls switch the complete page and remember an explicit choice using `munmun.language` in localStorage. If storage is unavailable, switching still works for the current visit. Sections fade upward once as they enter view during normal scrolling, with reduced-motion and script-failure fallbacks.
 
-Parts 1–9 are implemented for local preview, including the owner-selected Instagram and TikTok previews. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final marketing images and native-device checks remain pending. The site has no signup backend or runtime packages; social previews load provider-hosted content in iframes. Signup happens on the owner's external form; local application storage holds only the language preference. The canonical language key is munmun.language and the branded fragments are #meet-munmun / #why-munmun. A preference saved only under the previous key resets to English until the visitor chooses a language again.
+Parts 1–10 are implemented for local preview, including the owner-selected Instagram and TikTok previews. On 12 October 2026 the owner renamed the brand to MUNMUN and supplied its palette, fonts, and all four destinations. Final marketing images and native-device checks remain pending. The site has no signup backend or deployment build; the 3D comb uses self-hosted Three.js modules; social previews load provider-hosted content in iframes. Signup happens on the owner's external form; local application storage holds only the language preference. The canonical language key is munmun.language and the branded fragments are #meet-munmun / #why-munmun. A preference saved only under the previous key resets to English until the visitor chooses a language again.
 
 ## Preview and checks
 
@@ -45,6 +45,20 @@ node scripts/check-release.mjs
 `sync-home-social.mjs` owns only the `home-social` marker region in Home; header/footer markup remains owned by `sync-site-chrome.mjs`. Run **both generators** after changing an account/profile URL. A null/invalid selection creates an unavailable card, not an empty iframe, and the release check reports the missing selection. Public media availability and embedding permissions require a real browser check; links remain available if a provider cannot show its content.
 
 Optional deterministic browser checks use `node scripts/check-home-social-browser.mjs` with `MUNMUN_PLAYWRIGHT_MODULE` pointing to the same existing Playwright module as whole-site QA below. They intercept providers with test fixtures and do not depend on live availability. Real selected embeds were separately viewed in Edge, and TikTok playback was checked after a user click. See [routine QA](docs/qa/2026-10-26-home-routine.md) and [social preview QA](docs/qa/2026-10-26-home-social.md). With a restrictive hosting CSP, permit frames from `https://www.instagram.com` and `https://www.tiktok.com`; the host page needs no external script source for these previews.
+
+## Interactive 3D comb
+
+Home includes “Explore MUNMUN in 3D” after Meet MUNMUN. Drag for 360-degree rotation; scroll down to assemble and up to separate. Wheel/trackpad and vertical touch gestures scroll the page; horizontal touch drag rotates. Rotate left/right, Reset view, and the Assembly range support keyboard/manual inspection. Reduced motion and viewports too short for the full presentation use manual assembly, defaulting to assembled.
+
+The section loads near the viewport or on focus/Load 3D view. The supplied image remains available without JavaScript or WebGL2, on failed loading, and after graphics-context loss. Retry reinitializes the viewer. EN/TH changes and resize preserve the camera/manual pose; rendering stops while idle, offscreen, and document-hidden. The model stage shrinks to at least 160 CSS pixels before using manual layout.
+
+The saved native assembly supplies FH01, FH02, FH03, FH04, FH06 and all their placements: 97,236 triangles in a 2,405,848-byte GLB. FH05 is retired; standalone FH07 is absent from the assembly. Original CAD/STL files were neither modified nor uploaded. See [model provenance](docs/assets/comb-model.md), [source hashes](docs/assets/comb-source-hashes.json), [vendor record](docs/assets/three-vendor.md), and [QA](docs/qa/2026-11-02-home-3d-comb.md).
+
+Replace the component-preserving GLB, assembly.json offsets and provenance records together, preserving the normalized shared-parent coordinate contract. The provenance guide records the offline extractor/preparation commands. Native CAD and authoring tools stay outside the deployment payload.
+
+Run `node scripts/check-comb-model.mjs` and the normal full Node/content/sync/release checks. For browser checks, set `MUNMUN_PLAYWRIGHT_MODULE` to an existing Playwright installation and run `node scripts/check-comb-browser.mjs`; `MUNMUN_BROWSER` selects an installed engine. Chromium touch profiles are not native iOS/Android certification.
+
+Static deployment still copies the three pages and all assets, including models/comb and vendor/three. Serve .glb as model/gltf-binary, .json as application/json, and .js as JavaScript. For restrictive CSP, allow local modules and authorize the exact homepage import map with a script hash or matching nonce. Preserve the Three.js MIT license.
 
 ## N'Munjai dressing room
 

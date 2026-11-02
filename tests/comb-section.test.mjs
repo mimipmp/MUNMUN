@@ -43,7 +43,7 @@ test('controller loads lazily once, honors restored progress, and preserves manu
  f.state.top=-336;f.observers[0].callback([{isIntersecting:true}]);f.observers[0].callback([{isIntersecting:true}]);await settle(f);
  assert.equal(f.state.creates,1);assert.equal(f.state.progress,.5);assert.equal(f.fallback.hidden,true);
  f.range.value='30';f.range.dispatchEvent(new Event('input'));assert.equal(f.state.progress,.3);
- f.root.documentElement.lang='th';f.root.dispatchEvent(new Event('munmun:languagechange'));f.view.dispatchEvent(new Event('resize'));f.flush();assert.equal(f.state.progress,.3);assert.equal(f.state.creates,1);
+ f.root.documentElement.lang='th';f.root.dispatchEvent(new Event('munmun:languagechange'));f.view.scrollY=1;f.view.dispatchEvent(new Event('scroll'));f.view.dispatchEvent(new Event('resize'));await settle(f);assert.equal(f.state.progress,.3);assert.equal(f.state.creates,1);
  f.state.top=-136;f.view.scrollY=100;f.view.dispatchEvent(new Event('scroll'));f.flush();assert.equal(f.state.progress,.25);
  f.actions.right.dispatchEvent(new Event('click'));assert.equal(f.state.orbit.yaw,50);assert.equal(f.state.progress,.25);
  f.actions.reset.dispatchEvent(new Event('click'));assert.equal(f.state.orbit.yaw,35);assert.equal(f.state.progress,.25);
