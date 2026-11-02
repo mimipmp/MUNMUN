@@ -40,6 +40,6 @@ export function getOutfitLayers(outfit) {
     const style = wardrobe[category].find(item => item.id === choice.style);
     return style.variants.find(variant => variant.color === choice.color)?.layers ?? [];
   });
-  const order = ['body', 'shoes', 'shirt', 'head', 'hair-front', 'accessory'];
+  const order = ['body', 'shoes', 'bottoms', 'shirt', 'head', 'hair-front', 'accessory'];
   return [wardrobe.baseLayer, wardrobe.headLayer, ...layers].map(layer => ({ ...layer })).sort((a,b) => order.indexOf(a.slot) - order.indexOf(b.slot));
 }

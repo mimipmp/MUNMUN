@@ -32,8 +32,9 @@ test('all 640 looks resolve to registered existing layers with supplied head and
   for(const h of wardrobe.hair) for(const hv of h.variants) for(const s of wardrobe.shirt) for(const sv of s.variants) for(const shoe of wardrobe.shoes) for(const shoev of shoe.variants) for(const a of wardrobe.accessory) for(const av of a.variants.length?a.variants:[{color:null,layers:[]}]) {
     const value={hair:{style:h.id,color:hv.color},shirt:{style:s.id,color:sv.color},shoes:{style:shoe.id,color:shoev.color},accessory:{style:a.id,color:av.color}};
     const layers=outfit.getOutfitLayers(value);
-    assert.deepEqual(layers.map(x=>x.slot),a.id==='none'?['body','shoes','shirt','head','hair-front']:['body','shoes','shirt','head','hair-front','accessory']);
-    assert.deepEqual(layers[4],hv.layers[0]); assert.deepEqual(layers[2],sv.layers[0]); assert.deepEqual(layers[1],shoev.layers[0]);
+    const order=['body','shoes',...(s.id==='daisy-outfit'?['bottoms']:[]),'shirt','head','hair-front',...(a.id==='none'?[]:['accessory'])];
+    assert.deepEqual(layers.map(x=>x.slot),order);
+    assert.deepEqual(layers.find(x=>x.slot==='hair-front'),hv.layers[0]); assert.deepEqual(layers.find(x=>x.slot==='shirt'),sv.layers.find(x=>x.slot==='shirt')); assert.deepEqual(layers[1],shoev.layers[0]);
     assert.equal(layers.filter(x=>x.slot==='body').length,1); count++;
   }
   assert.equal(count,640);
