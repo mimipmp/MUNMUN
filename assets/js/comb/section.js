@@ -11,9 +11,18 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
   const fallback=section.querySelector('[data-comb-fallback]'),status=section.querySelector('[data-comb-status]'),range=section.querySelector('[data-comb-assembly]'),controls=section.querySelector('[data-comb-controls]');
   const actions=Object.fromEntries([...section.querySelectorAll('[data-comb-action]')].map(element=>[element.dataset.combAction,element]));
   const motion=view.matchMedia('(prefers-reduced-motion: reduce)'),cleanups=[],layoutFrames=new Set();
-  let layoutProtected=false,layoutEpoch=0;
+  let layoutProtected=false,layoutEpoch=0,recordedHeight=null;
   let viewer=null,attempt=null,observer,resizeObserver,frame=null,disposed=false,serial=0,manual=null,manualMode=null,lastScroll=view.scrollY,lastSize='';
   function listen(target,type,handler,options){target.addEventListener(type,handler,options);cleanups.push(()=>target.removeEventListener(type,handler,options));}
+  function rememberHeight(height,scrollY){
+    if(scrollY===undefined && recordedHeight!==null && Math.abs(recordedHeight-height)<.5)return;
+    try{
+      const previous=view.history?.state;
+      if(!view.history?.replaceState || (previous!==null && typeof previous!=='object') || Array.isArray(previous))return;
+      view.history.replaceState({...previous,munmunComb:height>0?{height,...(Number.isFinite(scrollY)?{scrollY}:{} )}:null},'');
+      recordedHeight=height;
+    }catch { /* History can be unavailable; normal loading still works. */ }
+  }
   function protectLayout(){
     const epoch=++layoutEpoch;layoutProtected=true;
     Promise.resolve(root.fonts?.ready).then(()=>{
@@ -57,6 +66,7 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
     section.style.setProperty('--comb-travel',Math.max(view.innerHeight,480)+'px');
     section.classList.toggle('is-comb-enhanced',!manualMode);
     const rect=section.getBoundingClientRect();
+    rememberHeight(manualMode?0:rect.height);
     const scrollProgress=getAssemblyProgress(rect.top,rect.height,presentationHeight,header);
     const progress=getEffectiveAssembly(scrollProgress,manual,manualMode);
     section.dataset.combProgress=String(progress);range.value=String(Math.round(progress*100));
@@ -71,7 +81,7 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
   function fail(error,id){
     if(disposed || id!==serial)return;
     viewer?.dispose();viewer=null;lastSize='';
-    section.classList.remove('is-comb-enhanced');state('error');
+    section.style.minHeight='';section.classList.remove('is-comb-enhanced');rememberHeight(0);state('error');
   }
   async function start(){
     if(disposed || section.dataset.combState!=='idle')return;
@@ -85,9 +95,22 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
       if(disposed || id!==serial)return;
       const created=await module.createCombViewer({mount:stage,manifest,signal:attempt.signal,onUnavailable:error=>fail(error,id)});
       if(disposed || id!==serial){created.dispose();return;}
-      viewer=created;state('ready');measure();
+      viewer=created;section.style.minHeight='';state('ready');measure();
     }catch(error){fail(error,id);}
   }
+  // Restored pixel offsets need the previous geometry before lazy-loading can see the section.
+  try{
+    const navigation=view.performance?.getEntriesByType('navigation')?.[0]?.type;
+    const saved=view.history?.state?.munmunComb;
+    const height=saved?.height;
+    if(['reload','back_forward'].includes(navigation) && !motion.matches && Number.isFinite(height) && height>0){
+      section.style.minHeight=height+'px';recordedHeight=height;
+      if(Number.isFinite(saved.scrollY)){
+        section.getBoundingClientRect(); // Flush anchoring before restoring the saved pixel offset.
+        view.scrollTo({top:saved.scrollY,behavior:'instant'});
+      }
+    }
+  }catch { /* A fresh visit keeps the ordinary fallback geometry. */ }
   for(const [action,button] of Object.entries(actions))listen(button,'click',()=>{
     if(action==='load'){void start();return;}
     if(action==='retry'){attempt?.abort();state('idle');void start();return;}
@@ -101,6 +124,7 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
     if(view.scrollY!==lastScroll){lastScroll=view.scrollY;if(!manualMode && !layoutProtected)manual=null;}
     schedule();
   },{passive:true});
+  listen(view,'pagehide',()=>{if(viewer)rememberHeight(manualMode?0:section.getBoundingClientRect().height,view.scrollY);});
   listen(view,'resize',()=>{protectLayout();schedule();});
   listen(view,'wheel',()=>{layoutProtected=false;},{passive:true});
   listen(view,'touchmove',()=>{layoutProtected=false;},{passive:true});
@@ -122,7 +146,7 @@ export function initCombSection(root,loadViewer=()=>import('./viewer.js')) {
     if(frame!==null)view.cancelAnimationFrame(frame);frame=null;
     layoutFrames.forEach(id=>view.cancelAnimationFrame(id));layoutFrames.clear();
     observer?.disconnect();resizeObserver?.disconnect();cleanups.forEach(cleanup=>cleanup());
-    section.classList.remove('is-comb-enhanced');fallback.hidden=false;controls.hidden=true;actions.load.hidden=true;actions.retry.hidden=true;
+    section.style.minHeight='';section.classList.remove('is-comb-enhanced');rememberHeight(0);fallback.hidden=false;controls.hidden=true;actions.load.hidden=true;actions.retry.hidden=true;
     controllers.delete(section);
   }};
   controllers.set(section,controller);

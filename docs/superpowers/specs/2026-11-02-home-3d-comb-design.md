@@ -96,3 +96,7 @@ First verify the complete rename checkpoint before introducing the viewer. Run t
 ## Verified source inventory update
 
 The owner confirmed FH05 is retired and no further exports are available. Offline decoding of Assem1.SLDASM recovered its complete saved configuration: five visible positioned components, FH01/FH02/FH03/FH04/FH06, totaling 97,236 triangles. Use that native assembly inventory and its cached display meshes, preserving placements. FH07.stl is a separate supplied source absent from this assembly; preserve it externally without inventing its placement. Native SLDPRT/STL sources remain unchanged. The original seven-group expectation is superseded by this verified five-group contract. The offline reader is an authoring tool only; the deployed page still loads GLB and self-hosted Three.js.
+
+## Restoration correction from final review
+
+A restored pixel offset may lie beyond the collapsed fallback section, preventing its lazy observer from seeing it. Preserve the last enhanced height and page-hide scroll offset in the namespaced munmunComb field of the current browser history entry, retaining other state. On reload/back-forward only, reserve that previous height before lazy observation and restore the saved offset. Remove the temporary reservation after the first successful frame or on failure/disposal; fresh visits retain ordinary fallback height. History unavailability must not break normal initialization. Update height metadata only when geometry changes, not on every scroll frame; save the offset on pagehide.

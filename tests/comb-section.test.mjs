@@ -21,7 +21,7 @@ function fixture({observer=true,fail=false}={}){
  const motion=new EventTarget();motion.matches=false;view.matchMedia=()=>motion;
  if(observer)view.IntersectionObserver=class {constructor(callback){this.callback=callback;observers.push(this);}observe(){}disconnect(){}};
  presentation.scrollHeight=480;stage.clientWidth=500;stage.clientHeight=360;
- section.getBoundingClientRect=()=>{const height=480+(section.classList.contains('is-comb-enhanced')?Math.max(view.innerHeight,480):0);return {top:state.top,height,bottom:state.top+height,width:500};};
+ section.getBoundingClientRect=()=>{const height=Math.max(480+(section.classList.contains('is-comb-enhanced')?Math.max(view.innerHeight,480):0),parseFloat(section.style.minHeight)||0);return {top:state.top,height,bottom:state.top+height,width:500};};
  root.defaultView=view;root.documentElement={lang:'en'};root.hidden=false;root.activeElement=null;
  root.querySelector=selector=>selector==='#inside-munmun'?section:selector==='.site-header'?{getBoundingClientRect:()=>({height:64})}:null;
  const manifest={schemaVersion:1,modelUrl:'/assets/models/comb/munmun-comb-v1.glb',parts:['FH01','FH02','FH03','FH04','FH06'].map((id,i)=>({id,nodeName:id,explodedOffset:[0,0,i*.1]}))};
@@ -67,4 +67,19 @@ test('disposing during a pending load ignores its eventual result',async()=>{
  const control=initCombSection(f.root,()=>pending);f.observers[0].callback([{isIntersecting:true}]);control.dispose();
  resolve({async createCombViewer(){throw Error('should not initialize after disposal');}});await settle(f);
  assert.equal(f.state.creates,0);assert.equal(f.fallback.hidden,false);
+});
+
+test('restored history reserves the enhanced geometry without overwriting other entry state',async()=>{
+ const f=fixture();f.view.innerHeight=1800;f.state.top=-1286;
+ f.view.performance={getEntriesByType:()=>[{type:'reload'}]};
+ f.view.history={state:{other:'preserved',munmunComb:{height:2280,scrollY:4000}},replaceState(state){this.state=state;}};
+ f.view.scrollTo=options=>{f.state.restoredOffset=options.top;f.view.scrollY=options.top;};
+ const controller=initCombSection(f.root,f.load);
+ assert.equal(f.section.style.minHeight,'2280px');assert.equal(f.state.restoredOffset,4000);
+ assert.equal(f.state.creates,0);
+ f.observers[0].callback([{isIntersecting:true}]);await settle(f);
+ assert.equal(f.state.progress,.75);assert.equal(f.section.style.minHeight,'');
+ assert.equal(f.view.history.state.other,'preserved');assert.equal(f.view.history.state.munmunComb.height,2280);
+ f.view.scrollY=4100;f.view.dispatchEvent(new Event('pagehide'));assert.equal(f.view.history.state.munmunComb.scrollY,4100);assert.equal(f.view.history.state.other,'preserved');
+ controller.dispose();
 });

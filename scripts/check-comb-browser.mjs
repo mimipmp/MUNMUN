@@ -37,6 +37,17 @@ try{
  await page.goto(base+'/',{waitUntil:'domcontentloaded'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(100);
  await check('3D vendor and model requests stay lazy above the section',async()=>assert.equal(requests.length,0));
  await page.locator('#inside-munmun').scrollIntoViewIfNeeded();await ready(page);
+ for(const fragment of ['', '/#inside-munmun'])await check('restored mid-assembly scroll survives reload '+(fragment?'with fragment':'without fragment'),async()=>{
+   const ctx=await context({viewport:{width:1440,height:1800}}),page=await ctx.newPage();
+   try{
+    await page.goto(base+(fragment||'/'),{waitUntil:'domcontentloaded'});
+    await page.locator('#inside-munmun').scrollIntoViewIfNeeded();await ready(page);await position(page,.75);
+    assert.ok(Math.abs(await progress(page)-.75)<.02);
+    await page.reload({waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(800);await settled(page);
+    assert.equal(await page.locator('#inside-munmun').getAttribute('data-comb-state'),'ready');
+    assert.ok(Math.abs(await progress(page)-.75)<.02,'Restored assembly progress: '+await progress(page));
+   }finally{await ctx.close();}
+ });
  await check('menu navigation stays below the header while the model loads',async()=>{
    for(const motion of ['reduce','no-preference']){
     const ctx=await context({viewport:{width:390,height:844},reducedMotion:motion}),page=await ctx.newPage();
