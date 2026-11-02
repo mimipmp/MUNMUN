@@ -22,7 +22,7 @@ node scripts/check-content.mjs
 node scripts/check-release.mjs
 ```
 
-The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. HTTP integration tests need localhost loopback access. The release check currently exits 1 with **11 expected issues**: ten homepage placeholder figures plus the draft mascot supporting body. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
+The equivalent package scripts are `dev`, `test`, `check:content`, and `check:release` if npm is available. Tests use the in-process runner because worker spawning is restricted in this Windows environment. HTTP integration tests need localhost loopback access. The release check currently exits 1 with **4 expected issues**: the two product views and Press image reserved for actual MUNMUN photography, plus the draft mascot supporting body. All four destinations are configured. Unit/content checks may pass while release checks remain blocked.
 
 ## Home routine and social previews
 
@@ -45,6 +45,10 @@ node scripts/check-release.mjs
 `sync-home-social.mjs` owns only the `home-social` marker region in Home; header/footer markup remains owned by `sync-site-chrome.mjs`. Run **both generators** after changing an account/profile URL. A null/invalid selection creates an unavailable card, not an empty iframe, and the release check reports the missing selection. Public media availability and embedding permissions require a real browser check; links remain available if a provider cannot show its content.
 
 Optional deterministic browser checks use `node scripts/check-home-social-browser.mjs` with `MUNMUN_PLAYWRIGHT_MODULE` pointing to the same existing Playwright module as whole-site QA below. They intercept providers with test fixtures and do not depend on live availability. Real selected embeds were separately viewed in Edge, and TikTok playback was checked after a user click. See [routine QA](docs/qa/2026-10-26-home-routine.md) and [social preview QA](docs/qa/2026-10-26-home-social.md). With a restrictive hosting CSP, permit frames from `https://www.instagram.com` and `https://www.tiktok.com`; the host page needs no external script source for these previews.
+
+## Selected homepage photographs
+
+Seven homepage photos selected by the owner on 3 November are installed under `assets/images/home/`. They are existing Pexels photos with only simple resizing/compression and CSS crops. The two product views and Press remain reserved for actual product photography. See [photo sources and credits](docs/assets/homepage-photo-sources.json) and [photo QA](docs/qa/2026-11-03-homepage-selected-photos.md). Run `node scripts/check-homepage-photos-browser.mjs` with `MUNMUN_PLAYWRIGHT_MODULE` for focused responsive/alt-text checks.
 
 ## Interactive 3D comb
 
@@ -138,7 +142,7 @@ Choose a static host and domain when ready. There is no deployment account, doma
 - [ ] Approve English/Thai copy and confirm Our Story reflects the founder's actual story and product status.
 - [x] Integrate supplied logo/PNG icons, existing palette, and local ChulaNarak typography for local review.
 - [ ] Verify ChulaNarak public-hosting permission against its preserved embedded notice before publishing.
-- [ ] Replace all ten placeholders with supplied images and bilingual alt text; check cropping, dimensions, loading, and page performance with real files.
+- [ ] Supply real MUNMUN photos for the two product views and Press. Seven owner-selected stock photographs are installed with bilingual alt text; verify their final presentation before publishing.
 - [ ] Run tests, content check, and release check successfully. The automated release checker inspects this project's figure structure, alt hooks, local image-file existence, and destination syntax; it cannot approve image content, brand facts, or account ownership.
 - [ ] Verify native 200% zoom, reduced-motion preference, JavaScript disabled, keyboard/screen-reader use, and iOS Safari / Android browser behavior.
 - [ ] Select host/domain and set approved canonical/share metadata and social preview image in `index.html`; verify on staging.
