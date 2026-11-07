@@ -31,7 +31,7 @@ test('ten Home sections retain approved content, image slots, actions and deep l
   assert.deepEqual(sections(html).map(match => match[1]), expectedSections);
   const normalize = source => source
     // Approved photo replacements change figure content, not the surrounding Home copy/order.
-    .replace(/<figure\b[^>]*data-asset-slot="(step-brush|step-go|moment-commute|moment-classes|moment-presentation|moment-friends|story-team)"[^>]*>[\s\S]*?<\/figure>/g, '<figure data-asset-slot="$1"></figure>')
+    .replace(/<figure\b[^>]*data-asset-slot="(hero-product|meet-product|step-brush|step-go|moment-commute|moment-classes|moment-presentation|moment-friends|story-team)"[^>]*>[\s\S]*?<\/figure>/g, '<figure data-asset-slot="$1"></figure>')
     .replace(/(<span class="section-number"[^>]*>)\d+(<\/span>)/g, '$1NUMBER$2')
     .replace(/<figcaption class="asset-signature"[\s\S]*?<\/figcaption>/g, '')
     .replace(/<span class="mini-wordmark"[\s\S]*?<\/span>/g, '')

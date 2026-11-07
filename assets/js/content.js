@@ -159,6 +159,7 @@ export const translations = {
 };
 
 Object.assign(translations.en, {
+  "image.product": "A white MUNMUN brush standing beside a window.",
   'nav.contact': 'Contact Us',
   'contact.meta.title': 'Contact Us — MUNMUN',
   'contact.meta.description': 'Contact MUNMUN by email or find our Instagram and TikTok channels.',
@@ -392,22 +393,27 @@ Object.assign(translations.th, {"comb.readyManual":"ใช้แถบการ�
 
 // Owner-selected existing homepage photographs.
 Object.assign(translations.en, {
+  "image.meet-display": "Tan and white MUNMUN brushes displayed with yellow packaging on pastel stands.",
   "image.moment-commute": "A woman looking out of a train window.",
   "image.moment-classes": "Two students carrying books and chatting outside a brick building.",
   "image.moment-presentation": "A woman holding a marker beside a flip chart showing a graph.",
   "image.moment-friends": "Two women sitting together with coffee at a café.",
-  "image.step-go": "A woman smiling gently while touching her dark hair.",
-  "image.step-brush": "A woman brushing her long dark hair with a wooden hairbrush.",
-  "image.story-team": "People stacking their hands together over a wooden table.",
+  "image.step-press": "A hand pressing the button on a white MUNMUN brush.",
+  "image.step-go": "A woman smiling and touching her hair outdoors.",
+  "image.step-brush": "A woman brushing her dark hair with a white MUNMUN brush.",
+  "image.story-team": "Four MUNMUN team members holding a MUNMUN sign and an award at an event.",
   "image.combNote": "Illustrative brushing photo."
 });
 Object.assign(translations.th, {
+  "image.product": "หวี MUNMUN สีขาววางตั้งอยู่ริมหน้าต่าง",
+  "image.meet-display": "หวี MUNMUN สีแทนและสีขาวจัดแสดงพร้อมบรรจุภัณฑ์สีเหลืองบนแท่นสีพาสเทล",
   "image.moment-commute": "ผู้หญิงมองออกไปนอกหน้าต่างรถไฟ",
   "image.moment-classes": "นักศึกษาสองคนถือหนังสือและพูดคุยกันหน้าอาคารอิฐ",
   "image.moment-presentation": "ผู้หญิงถือปากกาอยู่ข้างกระดานฟลิปชาร์ตที่มีกราฟ",
   "image.moment-friends": "ผู้หญิงสองคนนั่งด้วยกันพร้อมกาแฟในคาเฟ่",
-  "image.step-go": "ผู้หญิงยิ้มอ่อน ๆ ขณะจับผมสีเข้มของตัวเอง",
-  "image.step-brush": "ผู้หญิงใช้หวีไม้แปรงผมยาวสีเข้ม",
-  "image.story-team": "หลายคนวางมือซ้อนกันบนโต๊ะไม้",
+  "image.step-press": "มือกดปุ่มบนหวี MUNMUN สีขาว",
+  "image.step-go": "ผู้หญิงยิ้มและจับผมของตัวเองขณะอยู่กลางแจ้ง",
+  "image.step-brush": "ผู้หญิงใช้หวี MUNMUN สีขาวหวีผมสีเข้ม",
+  "image.story-team": "สมาชิกทีม MUNMUN สี่คนถือป้าย MUNMUN และป้ายรางวัลภายในงาน",
   "image.combNote": "ภาพประกอบการหวีผม"
 });
