@@ -23,13 +23,13 @@ const slots = ['hero-product', 'meet-product', 'step-press', 'step-brush', 'step
 const config = { waitlistUrl: 'https://example.org/signup', contactEmail: 'team@example.org', instagramUrl: 'https://instagram.com/example/', tiktokUrl: 'https://tiktok.com/@example' };
 const imageMarkup = slots.map(slot => `<figure class="asset-media" data-asset-slot="${slot}"><img src="assets/images/${slot}.webp" alt="Approved photograph" data-i18n-alt="image.${slot}" width="800" height="1000"></figure>`).join('');
 
-test('the selected-photo preview reserves only product views and Press', async () => {
+test('the homepage has real images in every required slot', async () => {
   const { collectReleaseIssues } = await import('../scripts/check-release.mjs');
   const { siteConfig } = await import('../assets/js/site-config.js');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const issues = collectReleaseIssues(html, siteConfig);
   assert.equal(issues.filter(issue => issue.startsWith('Destination:')).length, 0);
-  assert.deepEqual(issues.filter(issue => issue.startsWith('Image slot:')).map(issue => issue.split(' ')[2]), ['hero-product', 'meet-product', 'step-press']);
+  assert.deepEqual(issues.filter(issue => issue.startsWith('Image slot:')), []);
 });
 
 test('complete destinations and properly labeled replacement images pass structural release checks', async () => {
