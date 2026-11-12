@@ -47,7 +47,7 @@ export const translations = {
     "story.body": "MUNMUN began with a simple question: what if oil control and styling could fit into one brush? We’re developing that idea to give you less to carry and more time and confidence for the moments that matter.",
     "soon.title": "Your next everyday essential is in the making.",
     "soon.body": "We’re refining the MUNMUN brush and oil-control powder refill. Join the waitlist for development news and launch updates, and be part of our next chapter.",
-    "soon.external": "Opens our signup form in a new tab.",
+    "soon.external": " ",
     "soon.unavailable": "The signup form link will be added before launch.",
     "footer.about": "About",
     "footer.product": "Product",
