@@ -150,6 +150,7 @@ html[lang="th"] h1, html[lang="th"] h2, html[lang="th"] h3 { font-weight: 400; }
 html[lang="th"] h1, html[lang="th"] h2 { letter-spacing: 0; line-height: 1.35; }
 html[lang="th"] .eyebrow { letter-spacing: 0; text-transform: none; }
 html[lang="th"] h1 { max-width: 13ch; font-size: clamp(2.8rem, 5.4vw, 4.8rem); }
+html[lang="th"] .hero h1 { text-wrap: pretty; }
 .scroll-reveal { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2, .65, .25, 1); }
 .is-reveal-pending { opacity: 0; transform: translateY(20px); }
 .scroll-reveal:focus-within, .scroll-reveal.reveal-immediate { opacity: 1; transform: none; transition: none; }

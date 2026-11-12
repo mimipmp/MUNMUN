@@ -11,8 +11,8 @@ test('Home routine has exactly Press Comb Fresh in static HTML and both language
   assert.deepEqual(['press','comb','fresh'].map(id => translations.en[`how.${id}.title`]), ['01 — Press','02 — Comb','03 — Fresh']);
   assert.deepEqual(['press','comb','fresh'].map(id => translations.th[`how.${id}.title`]), ['01 — กด','02 — หวี','03 — เฟรช']);
   const expected = {
-    en: ['Press. Comb. Fresh.', 'Press once to dispense the powder stored inside MUNMUN.', 'Comb through the area you want to refresh.', 'Enjoy a little refresh, then carry on with your day.'],
-    th: ['กด หวี เฟรช', 'กดหนึ่งครั้งเพื่อจ่ายแป้งที่อยู่ภายใน MUNMUN', 'หวีบริเวณที่ต้องการเติมความเฟรช', 'เติมความเฟรชเล็ก ๆ แล้วพร้อมไปต่อกับวันของคุณ'],
+    en: ['Press. Comb. Fresh.', 'Press the control to release powder from the chamber.', 'Comb through the area you want to refresh, spreading the powder as you style.', 'A little refresh. A little more confidence for whatever comes next.'],
+    th: ['กด หวี เฟรช', 'กดปุ่มเพื่อจ่ายแป้งจากช่องแป้งภายในหวี', 'หวีบริเวณที่ต้องการรีเฟรช เพื่อกระจายแป้งพร้อมจัดทรง', 'เติมความเฟรช พร้อมความมั่นใจ แล้วไปต่อกับโมเมนต์ถัดไป'],
   };
   for (const locale of ['en','th']) {
     assert.deepEqual(['how.title','how.press.body','how.comb.body','how.fresh.body'].map(key => translations[locale][key]), expected[locale]);

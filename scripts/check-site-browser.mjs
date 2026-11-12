@@ -164,7 +164,7 @@ try {
       await page.locator('#language-controls').waitFor({ state: 'visible' });
       await page.locator(`[data-language="${language}"]`).click();
       if (sitePage.id === 'home') await check(`headline ${language}`, async () => {
-        assert.equal(await page.locator('#hero-title').innerText(), language === 'en' ? 'Munjai with MUNMUN' : 'มั่นใจกับมันมัน');
+        assert.equal(await page.locator('#hero-title').innerText(), language === 'en' ? 'From oily hair to confidence' : 'เปลี่ยนผมมัน เป็นมั่นใจ');
       });
       for (const width of [390, 1199, 1200, 1440]) {
         await page.setViewportSize({ width, height: 900 });

@@ -16,7 +16,7 @@ test('intro shows approved default before explicitly opening the editor', async 
  assert.match(html,/id="outfit-status"[^>]*role="status"/);
  assert.match(html,/<!-- site-header:start -->/); assert.match(html,/<!-- site-footer:start -->/);
  assert.deepEqual(validateContent(html,translations),[]);
- assert.equal(translations.en['munjai.customize'],'custom your own n’munjai');
+ assert.equal(translations.en['munjai.customize'],'Create your N’Munjai');
  for(const key of ['munjai.style.double-buns','munjai.color.red','munjai.download.failed','munjai.chooseStyle','munjai.defaultAlt']) {
   assert.ok(translations.en[key]);assert.ok(translations.th[key]);
  }
