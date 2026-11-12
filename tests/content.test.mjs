@@ -14,12 +14,12 @@ test('Contact Us fallback and page-specific metadata have complete matching tran
   assert.ok(validateContent(html, missing, metadata).includes('th: missing translation contact.meta.title'));
 });
 
-test('Home uses the owner-approved bilingual Munjai headline and matching tab titles', async () => {
+test('Home uses the final pitch slogan in both languages and matching tab titles', async () => {
   const { translations } = await import('../assets/js/content.js');
-  assert.equal(translations.en['hero.title'], 'Munjai with MUNMUN');
-  assert.equal(translations.th['hero.title'], 'มั่นใจกับมันมัน');
-  assert.equal(translations.en['meta.title'], 'Munjai with MUNMUN');
-  assert.equal(translations.th['meta.title'], 'มั่นใจกับมันมัน | MUNMUN');
+  assert.equal(translations.en['hero.title'], 'From oily hair to confidence');
+  assert.equal(translations.th['hero.title'], 'เปลี่ยนผมมัน เป็นมั่นใจ');
+  assert.equal(translations.en['meta.title'], 'From oily hair to confidence | MUNMUN');
+  assert.equal(translations.th['meta.title'], 'เปลี่ยนผมมัน เป็นมั่นใจ | MUNMUN');
 });
 
 test('mascot content validation detects missing Thai dynamic outfit labels', async () => {

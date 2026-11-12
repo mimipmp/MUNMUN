@@ -14,11 +14,11 @@ test('four Home groups describe the full reading order and produce six menu dest
   assert.deepEqual(navigationItems.map(item => item.href), expectedMenu);
 });
 
-test('ten Home sections retain approved content, image slots, actions and deep links', async () => {
+test('ten Home sections retain translation hooks, image slots, actions and deep links', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   let baseline = execFileSync('git', ['show', '05d5362:index.html'], { encoding: 'utf8' });
   const sections = source => [...source.matchAll(/<section id="([^"]+)"[\s\S]*?<\/section>/g)];
-  // Compare historical bodies after only the approved fragment/link rename.
+  // Compare historical structure after approved fragment renames and copy revisions.
   for (const oldSection of sections(baseline)) {
     const heading = oldSection[0].match(/aria-labelledby="([^"]+)"/)?.[1];
     const current = sections(html).find(section => section[0].includes('aria-labelledby="' + heading + '"'));
@@ -30,8 +30,9 @@ test('ten Home sections retain approved content, image slots, actions and deep l
   }
   assert.deepEqual(sections(html).map(match => match[1]), expectedSections);
   const normalize = source => source
-    // Approved photo replacements change figure content, not the surrounding Home copy/order.
+    // Approved photo replacements and pitch copy retain the surrounding hooks and structure.
     .replace(/<figure\b[^>]*data-asset-slot="(hero-product|meet-product|step-brush|step-go|moment-commute|moment-classes|moment-presentation|moment-friends|story-team)"[^>]*>[\s\S]*?<\/figure>/g, '<figure data-asset-slot="$1"></figure>')
+    .replace(/(<[^>]+\bdata-i18n="[^"]+"[^>]*>)[^<]*(<\/[^>]+>)/g, '$1COPY$2')
     .replace(/(<span class="section-number"[^>]*>)\d+(<\/span>)/g, '$1NUMBER$2')
     .replace(/<figcaption class="asset-signature"[\s\S]*?<\/figcaption>/g, '')
     .replace(/<span class="mini-wordmark"[\s\S]*?<\/span>/g, '')
