@@ -11,7 +11,7 @@ const crops = {
   bob: { x: 566, y: 371, width: 947, height: 774 },
   braids: { x: 652, y: 499, width: 818, height: 772 },
   'double-buns': { x: 644, y: 517, width: 785, height: 466 },
-  'long-hair': { x: 566, y: 371, width: 947, height: 914 },
+  'long-hair': { x: 566, y: 371, width: 947, height: 911 },
 };
 const makeStyle = (id, directory, slot, palette, crop) => ({
   id, labelKey: `munjai.style.${id}`, defaultColor: palette[0],

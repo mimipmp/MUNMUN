@@ -17,7 +17,7 @@
   {
     "source": "hair-long-black.png",
     "deployed": "assets/images/nmunjai/hair/long-hair-black.png",
-    "sha256": "1294e93865d0ac5ce2ed0546af76afa57c8e110742d74d16c826c763dcd8ab18"
+    "sha256": "937ffe83aa2488d29b63985a372946a813171ba93efd589a6aba43bd7a8dc2e7"
   },
   {
     "source": "hair-bob-brown.png",
@@ -37,7 +37,7 @@
   {
     "source": "hair-long-brown.png",
     "deployed": "assets/images/nmunjai/hair/long-hair-brown.png",
-    "sha256": "65a1647b99c21cf6300969a7d9ec23e98d8773a3a08ab5ce999b17825362ec9c"
+    "sha256": "decb846e9d52be84e506f3cccb22eb34d38bd90c943bf7761512af33266e1eee"
   },
   {
     "source": "hair-bob-light-brown.png",
@@ -57,7 +57,7 @@
   {
     "source": "hair-long-light-brown.png",
     "deployed": "assets/images/nmunjai/hair/long-hair-lightbrown.png",
-    "sha256": "52a396fbbc3d42fefe0d45697dade2f2b32ae11613ac09a6ecffb6fac74fcf80"
+    "sha256": "80f70666dda68cd0a5852f67fc80667bcc626c9b527bf28d781ba6246b9f7327"
   },
   {
     "source": "hair-bob-blonde.png",
@@ -77,7 +77,7 @@
   {
     "source": "hair-long-blonde.png",
     "deployed": "assets/images/nmunjai/hair/long-hair-blond.png",
-    "sha256": "6f735b229154b228d9b9888af645187a66684023e0f7baee61ea5745165ed52f"
+    "sha256": "f19875404b928c16ab75f831e927fcd006de034040c22899ceeed85f6d502ee9"
   },
   {
     "source": "hair-bob-red.png",
@@ -97,7 +97,7 @@
   {
     "source": "hair-long-red.png",
     "deployed": "assets/images/nmunjai/hair/long-hair-red.png",
-    "sha256": "4e05de6523c781c9e916523e9d8062c6853b11f1dc20159c409d37ecd93794ec"
+    "sha256": "2f2e4802b2ecdc47146aa67d63e3a5f8b4e6c007e1c35a363ae075d3a064e140"
   },
   {
     "source": "character-head.png",

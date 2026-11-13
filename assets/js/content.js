@@ -1,7 +1,7 @@
 // English and Thai copy aligned with the MUNMUN final pitch, 12 November 2026.
 export const translations = {
   "en": {
-    "meta.title": "From oily hair to confidence | MUNMUN",
+    "meta.title": "MUNMUN",
     "meta.description": "Meet MUNMUN, a refillable brush that brings oil-control powder and everyday styling together. Press. Comb. Fresh. Follow our launch.",
     "nav.home": "Home",
     "nav.why": "Why MUNMUN",
@@ -79,7 +79,7 @@ export const translations = {
     "story.quote": "Less worry. More living."
   },
   "th": {
-    "meta.title": "เปลี่ยนผมมัน เป็นมั่นใจ | MUNMUN",
+    "meta.title": "MUNMUN",
     "meta.description": "รู้จัก MUNMUN หวีแบบเติมแป้งได้ ที่รวมแป้งดูดซับความมันและการจัดทรงไว้ด้วยกัน กด หวี เฟรช พร้อมมั่นใจในทุกโมเมนต์ ติดตามการเปิดตัวของเรา",
     "nav.home": "หน้าแรก",
     "nav.why": "ทำไมต้อง MUNMUN",

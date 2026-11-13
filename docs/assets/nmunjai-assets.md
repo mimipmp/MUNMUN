@@ -1,5 +1,13 @@
 # N'Munjai artwork handoff
 
+## Update: 13 November long hair
+
+The owner supplied a redrawn long hair as `Munjaibrown.png` (2048×2048 RGBA, fill #302319, lines #211a14). It is copied byte-for-byte to `hair/long-hair-brown.png`. The new shape curls the ends inward instead of cutting them straight. Its brown is darker than the brown used by the other styles (#3d2d20) and the swatch (#3e2d21).
+
+The other four colors were not supplied. They are derived from the brown file by recoloring only. Each pixel's position on the source fill→line ramp is mapped onto the fill/line pair already used by the supplied set: black #000000/#211a14 (as in `bob-black.png`), light brown #90633d/#69492e, blond #fffcd9/#d3c699 and red #801f17/#4d130e. Alpha, shape and canvas registration are unchanged. The thumbnail crop height is now 911 to fit the new alpha bounds with the same 20px margin.
+
+The five `hair-long-*.png` hashes in `nmunjai-supplied-assets.json` and `nmunjai-source-renames.json` now describe these deployed files. The earlier long-hair copies in the external `nmunjai_element` folder are superseded and no longer match.
+
 ## Current: 2 November outfits with hands and source naming
 
 The four revised 2048×2048 PNGs replace the active mint/purple dress and pink/blue daisy shirt images without changing their pixels or canvas registration. Their previous filenames were `Dressori.png`, `Dresspurple.png`, `Untitled_Artwork 2.png`, and `Blueshirt.png`. All four now include the supplied hands. The temporary arms were removed from `body-support.svg`; it contains only the existing neck and legs.
