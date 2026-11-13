@@ -39,6 +39,14 @@ p { text-wrap: pretty; }
 .primary-navigation a:hover::after { transform: scaleX(1); }
 .primary-navigation [aria-current="page"] { font-weight: 700; }
 .primary-navigation [aria-current="page"]::after { transform: scaleX(1); }
+/* N'Munjai keeps its menu position but reads as a pink sticker that presses into its shadow. */
+.primary-navigation a[href="/nmunjai/"] { gap: .4rem; padding-inline: .85rem; border-radius: 999px; font-weight: 650; z-index: 0; transition: transform .15s ease; }
+.primary-navigation a[href="/nmunjai/"]::before { content: '\2733\FE0E'; content: '\2733\FE0E' / ''; font-size: .9em; line-height: 1; }
+.primary-navigation a[href="/nmunjai/"]::after { inset: .45rem 0; height: auto; z-index: -1; border: 1px solid var(--color-ink); border-radius: inherit; background: var(--color-pink); box-shadow: 3px 3px 0 var(--color-ink); transform: none; transition: box-shadow .15s ease; }
+.primary-navigation a[href="/nmunjai/"]:hover { transform: translate(2px, 2px); }
+.primary-navigation a[href="/nmunjai/"]:hover::after { transform: none; box-shadow: 1px 1px 0 var(--color-ink); }
+.primary-navigation a[href="/nmunjai/"]:active, .primary-navigation a[href="/nmunjai/"][aria-current="page"] { transform: translate(3px, 3px); }
+.primary-navigation a[href="/nmunjai/"]:active::after, .primary-navigation a[href="/nmunjai/"][aria-current="page"]::after { box-shadow: none; }
 .header-controls { display: flex; align-items: center; gap: .35rem; }
 .language-controls { display: flex; align-items: center; font-family: var(--font-english); }
 .language-controls button { min-width: 44px; min-height: 44px; padding: .3rem; background: transparent; border: 0; font-size: .78rem; }
@@ -95,7 +103,7 @@ p { text-wrap: pretty; }
 .moment-dot { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; border: 1px solid var(--color-ink); border-radius: 50%; flex-shrink: 0; font-size: .65rem; }
 .meet-section { padding-top: 1rem; }
 .meet-art { min-width: 0; padding: 1rem; background: var(--color-mint); border-radius: 1rem; }
-.meet-art .asset-meet-display { aspect-ratio: 783 / 626; border-radius: .5rem; }
+.meet-art .asset-meet-display { aspect-ratio: 3222 / 3235; border-radius: .5rem; }
 .asset-meet-display img { object-fit: contain; }
 .meet-copy .lead { margin-top: 1.5rem; }
 .benefit-list { padding: 0; margin: 1.8rem 0; list-style: none; }
